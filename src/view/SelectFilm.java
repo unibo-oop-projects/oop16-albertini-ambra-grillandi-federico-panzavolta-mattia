@@ -4,7 +4,7 @@ import javax.swing.JFrame;
 
 /**
  * 
- * This view is for the selection of the favorite movie.
+ * The view for the selection of the favorite movie.
  *
  */
 public class SelectFilm extends JFrame {

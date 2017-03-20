@@ -37,7 +37,7 @@ public class StartingView extends JFrame {
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
 
-        //Set text, layout and background color for the main panel
+        //Set layout and background color for the panel
         final JPanel panel = new JPanel();
         panel.setLayout(new FlowLayout());
         panel.setBackground(Color.WHITE);
@@ -49,15 +49,17 @@ public class StartingView extends JFrame {
         panel.setBorder(b2);
 
         //Add the two button to panel
-        panel.add(owner);
-        panel.add(client);
+        panel.add(this.owner);
+        panel.add(this.client);
 
-        //Set Text and its color for every button and display
+        //Set details for each button
         this.owner.setFont(new Font("Owner", Font.ITALIC, TEXT_DIMENSION));
         this.owner.setText("Owner");
+        this.owner.setToolTipText("Click here if you are the owner and want to manage the cinema");
         this.owner.setForeground(Color.BLACK);
         this.client.setFont(new Font("Client", Font.ITALIC, TEXT_DIMENSION));
         this.client.setText("Client");
+        this.client.setToolTipText("Click here if you want to book tickets for a specific movie");
         this.client.setForeground(Color.BLACK);
 
         //owner.addActionListener(e -> );
@@ -68,7 +70,6 @@ public class StartingView extends JFrame {
         final int  halfHeight = (int) ((screenSize.getHeight() / TWO) - (screenSize.getHeight() * HEIGHT_PERC) / TWO);
         this.setLocation(halfWidth, halfHeight);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-
         this.getContentPane().add(panel);
         this.setVisible(true);
     }
