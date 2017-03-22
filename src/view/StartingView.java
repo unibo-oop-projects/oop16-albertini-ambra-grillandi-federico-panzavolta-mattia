@@ -5,6 +5,7 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Toolkit;
+import java.awt.Window;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -22,10 +23,10 @@ public class StartingView extends JFrame {
     private static final long serialVersionUID = 5122287437018348209L;
     private static final double WIDTH_PERC = 0.3;
     private static final double HEIGHT_PERC = 0.15;
-    private static final int TWO = 2;
     private static final int TEXT_DIMENSION = 14;
-    private final JButton owner = new JButton();
-    private final JButton client = new JButton();
+    private final JPanel panel = new JPanel();
+    private final JButton owner = new JButton("Owner");
+    private final JButton client = new JButton("Client");
 
     /**
      * Builds a new GUI.
@@ -38,27 +39,24 @@ public class StartingView extends JFrame {
         this.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
 
         //Set layout and background color for the panel
-        final JPanel panel = new JPanel();
-        panel.setLayout(new FlowLayout());
-        panel.setBackground(Color.WHITE);
+        this.panel.setLayout(new FlowLayout());
+        this.panel.setBackground(Color.WHITE);
 
         //Set border of my panel
         final Border b1 = BorderFactory.createLineBorder(Color.black);
         final Border b2 = BorderFactory.createTitledBorder(b1, "Who you are? Owner or Client?",
                 TitledBorder.CENTER, TitledBorder.TOP);
-        panel.setBorder(b2);
+        this.panel.setBorder(b2);
 
         //Add the two button to panel
-        panel.add(this.owner);
-        panel.add(this.client);
+        this.panel.add(this.owner);
+        this.panel.add(this.client);
 
         //Set details for each button
         this.owner.setFont(new Font("Owner", Font.ITALIC, TEXT_DIMENSION));
-        this.owner.setText("Owner");
         this.owner.setToolTipText("Click here if you are the owner and want to manage the cinema");
         this.owner.setForeground(Color.BLACK);
         this.client.setFont(new Font("Client", Font.ITALIC, TEXT_DIMENSION));
-        this.client.setText("Client");
         this.client.setToolTipText("Click here if you want to book tickets for a specific movie");
         this.client.setForeground(Color.BLACK);
 
@@ -66,15 +64,15 @@ public class StartingView extends JFrame {
         //client.addActionListener(e -> );
 
         //Fix last setting
-        final int  halfWidth = (int) ((screenSize.getWidth() / TWO) - (screenSize.getWidth() * WIDTH_PERC) / TWO);
-        final int  halfHeight = (int) ((screenSize.getHeight() / TWO) - (screenSize.getHeight() * HEIGHT_PERC) / TWO);
-        this.setLocation(halfWidth, halfHeight);
+        this.setTitle("Role");
+        this.setType(Window.Type.UTILITY); //CONTROLLA SE VA BENE IL TIPO UTILITY
+        this.setLocationRelativeTo(null);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.getContentPane().add(panel);
         this.setVisible(true);
     }
 
-    public static void main(final String... args) {
+    /*public static void main(final String... args) {
         new StartingView();
-    }
+    }*/
 }
