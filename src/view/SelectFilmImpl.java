@@ -15,10 +15,10 @@ import javax.swing.border.TitledBorder;
 
 /**
  * 
- * The view for the selection of the favorite movie.
+ * The view for the selection of movie to watch.
  *
  */
-public class SelectFilm extends JFrame {
+public class SelectFilmImpl extends JFrame {
 
     private static final long serialVersionUID = 1273760231184206216L;
     private static final double WIDTH_PERC = 0.3;
@@ -27,7 +27,10 @@ public class SelectFilm extends JFrame {
     private JComboBox<JButton> cbox;
     private final JButton submit = new JButton("submit");
 
-    public SelectFilm() {
+    /**
+     * Build a new GUI for choose the movie to watch.
+     */
+    public SelectFilmImpl() {
         super();
 
         //Set dimension of the window
@@ -59,7 +62,7 @@ public class SelectFilm extends JFrame {
         this.setVisible(true);
     }
 
-    public static void main(final String... args) {
-        new SelectFilm();
-    }
+    /*public static void main(final String... args) {
+        new SelectFilmImpl();
+    }*/
 }
