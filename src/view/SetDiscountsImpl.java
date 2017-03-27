@@ -21,7 +21,7 @@ import javax.swing.border.TitledBorder;
  * The view for the setting of the ticket's discounts.
  *
  */
-public class SetDiscounts extends JFrame {
+public class SetDiscountsImpl extends JFrame {
 
     private static final long serialVersionUID = 2615200234610681003L;
     private static final double WIDTH_PERC = 0.5;
@@ -42,10 +42,11 @@ public class SetDiscounts extends JFrame {
     private final JLabel university = new JLabel("Number of university:");
     private final JTextField universityText = new JTextField(3);
     private final JLabel universityError = new JLabel(ERROR_MESSAGE);
+
     /**
      * Build a new GUI for setting the ticket's discounts.
      */
-    public SetDiscounts() {
+    public SetDiscountsImpl() {
         super();
 
         //Set dimension of the window
@@ -143,8 +144,8 @@ public class SetDiscounts extends JFrame {
         this.setVisible(true);
     }
 
-    public static void main(final String... args) {
-        new SetDiscounts();
-    }
+    /*public static void main(final String... args) {
+        new SetDiscountsImpl();
+    }*/
 
 }
