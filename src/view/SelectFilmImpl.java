@@ -24,7 +24,7 @@ public class SelectFilmImpl extends JFrame {
     private static final double WIDTH_PERC = 0.3;
     private static final double HEIGHT_PERC = 0.15;
     private final JPanel panel = new JPanel();
-    private JComboBox<JButton> cbox;
+    //private JComboBox<JButton> cbox;
     private final JButton submit = new JButton("submit");
 
     /**
