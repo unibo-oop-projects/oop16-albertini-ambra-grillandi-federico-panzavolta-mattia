@@ -1,7 +1,7 @@
 package model;
 
 /**
- * This interface represents a film.
+ * This interface represents a room.
  * 
  */
 
