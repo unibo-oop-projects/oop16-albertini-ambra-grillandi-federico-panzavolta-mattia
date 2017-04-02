@@ -6,6 +6,12 @@ package model;
  * 
  */
 public class RoomImpl implements Room {
+	
+	private final int MAX_SEATS = 400;
+	
+	public RoomImpl() {
+		
+	}
 
     @Override
     public String getFilm() {
