@@ -9,8 +9,6 @@ public class RoomImpl implements Room {
 
     @Override
     public String getFilm() {
-        // TODO Auto-generated method stub
-    return null;
     }
 
     @Override

@@ -17,27 +17,27 @@ public class FilmImpl implements Film {
     /**
      * Builds a new {@link FilmImpl}.
      * 
-     * @param n
+     * @param name
      *            the film name
-     * @param l
+     * @param length
      *            the film length
-     * @param g
+     * @param genre
      *            the film genre
-     * @param o
+     * @param over14
      *            the film is rated 14
-     * @param t
+     * @param threeDimensional
      *            the film is 3D
-     * @param c
+     * @param cost
      *            the film cost
      *
      */
-    public FilmImpl(final String n, final int l, final String g, final boolean o, final boolean t, final int c) {
-        this.name = n;
-        this.length = l;
-        this.genre = g;
-        this.over14 = o;
-        this.threeDimensional = t;
-        this.cost = c;
+    public FilmImpl(final String name, final int length, final String genre, final boolean over14, final boolean threeDimensional, final int cost) {
+        this.name = name;
+        this.length = length;
+        this.genre = genre;
+        this.over14 = over14;
+        this.threeDimensional = threeDimensional;
+        this.cost = cost;
     }
 
     @Override
