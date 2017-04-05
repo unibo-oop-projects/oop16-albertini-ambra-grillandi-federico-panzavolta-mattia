@@ -60,8 +60,9 @@ public class StartingView extends JFrame {
         this.client.setToolTipText("Click here if you want to book tickets for a specific movie");
         this.client.setForeground(Color.BLACK);
 
-        //owner.addActionListener(e -> );
-        //client.addActionListener(e -> );
+        //Add actionListner to the two button
+        this.owner.addActionListener(e -> new InsertPasswordImpl());
+        this.client.addActionListener(e -> new SetDiscountsImpl());
 
         //Fix last setting
         this.setTitle("Role");
@@ -72,7 +73,7 @@ public class StartingView extends JFrame {
         this.setVisible(true);
     }
 
-    /*public static void main(final String... args) {
+    public static void main(final String... args) {
         new StartingView();
-    }*/
+    }
 }
