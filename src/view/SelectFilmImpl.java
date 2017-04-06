@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Toolkit;
+import java.util.List;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -12,6 +13,8 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
+
+import controller.FilmControllerImpl;
 
 /**
  * 
@@ -24,7 +27,7 @@ public class SelectFilmImpl extends JFrame {
     private static final double WIDTH_PERC = 0.3;
     private static final double HEIGHT_PERC = 0.15;
     private final JPanel panel = new JPanel();
-    //private JComboBox<JButton> cbox;
+    private JComboBox<JButton> cbox;
     private final JButton submit = new JButton("submit");
 
     /**
@@ -36,10 +39,6 @@ public class SelectFilmImpl extends JFrame {
         //Set dimension of the window
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
-
-        /*String[] scelte = {"una", "due", "tre", "quattro"};
-        JComboBox<String> cbox = new JComboBox<>(scelte);
-        cbox.setSelectedItem(2);*/
 
         //Set layout and background color for the panel
         this.panel.setLayout(new BorderLayout());
@@ -62,7 +61,22 @@ public class SelectFilmImpl extends JFrame {
         this.setVisible(true);
     }
 
-    /*public static void main(final String... args) {
-        new SelectFilmImpl();
+    /*private void insertFilmList() {
+        List<String> film = new FilmControllerImpl().addFilmList();
+        List<JButton> button = new List<>;
+        //Dire ad ambra di togliere il parametro in imput oppure di fare un altro metodo apposta per la GUI
+        //crea pakege utility con le classi comuni per le tre view
+        //Cambia parametri Imput per SetUserImpl
+
+        for(int i = 0; i < film.size(); i++) {
+            JButton b = new JButton();
+        }
+        String[] scelte = {"una", "due", "tre", "quattro"};
+        JComboBox<String> cbox = new JComboBox<>(scelte);
+        cbox.setSelectedItem(2);
     }*/
+
+    public static void main(final String... args) {
+        new SelectFilmImpl();
+    }
 }
