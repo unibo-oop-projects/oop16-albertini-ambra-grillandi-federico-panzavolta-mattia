@@ -6,8 +6,8 @@ import java.awt.FlowLayout;
 import java.awt.Toolkit;
 
 import javax.swing.BorderFactory;
+import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.border.Border;
@@ -23,6 +23,7 @@ public class InsertPasswordImpl extends JFrame {
     private static final double HEIGHT_PERC = 0.15;
     private final JPanel panel = new JPanel();
     private final JTextField password = new JTextField(20);
+    private final JButton submit = new JButton("submit");
 
     /**
      * Build the verification GUI.
@@ -44,8 +45,11 @@ public class InsertPasswordImpl extends JFrame {
                 TitledBorder.CENTER, TitledBorder.TOP);
         this.panel.setBorder(b2);
 
-        //Add textfield to panel
+        this.submit.setToolTipText("Click here when you're sure for the entered password");
+
+        //Add component to panel
         this.panel.add(this.password);
+        this.panel.add(this.submit);
 
         //Fix last setting
         this.setTitle("Password");
