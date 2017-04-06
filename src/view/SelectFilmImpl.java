@@ -65,7 +65,7 @@ public class SelectFilmImpl extends JFrame {
 
     private void insertFilmList() {
         List<String> film = new FilmControllerImpl().addFilmList();
-        JButton[] button = new JButton[film.size()];
+        final JButton[] button = new JButton[film.size()];
         //Dire ad ambra di togliere il parametro in imput oppure di fare un altro metodo apposta per la GUI
         //crea pakege utility con le classi comuni per le tre view
         //Cambia parametri Imput per SetUserImpl
@@ -81,6 +81,10 @@ public class SelectFilmImpl extends JFrame {
 
     private void setSelectedFilm(final String selectedFilm) {
         this.selectedFilm = selectedFilm;
+    }
+
+    public String getSelectedFilm() {
+        return this.selectedFilm;
     }
 
     public static void main(final String... args) {
