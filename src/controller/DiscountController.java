@@ -8,8 +8,17 @@ public interface DiscountController {
     /**
      * It set the discount for the tickets.
      * @param nTickets the number of the tickets that he/she wants to book.
-     * @param age the age of the people that want to go to the cinema.
-     * @param isStudent if he/she is a student.
+     * @param nUnder14 the number of the people who want to go to the cinema that are under 14.
+     * @param nStudents the number of students who want to go to the cinema.
      */
-    void setDiscount(int nTickets, int age, boolean isStudent);
+    void setDiscount(int nTickets, int nUnder14, int nStudents);
+
+    /**
+     * 
+     * @param discount the discount created by the method setDiscount.
+     * @return false if the number of tickets are more than the max of tickets that can be booked,
+     *               if the number of people under 14 are more than the number of tickets,
+     *               if the students are more than the ticket that they are booking.
+     */
+    boolean checkDiscount(Discount discount);
 }
