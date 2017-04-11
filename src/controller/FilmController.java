@@ -18,4 +18,11 @@ public interface FilmController {
      * @return the list of the possible movies.
      */
     List<Film> addFilmList(Cinema cinema);
+
+    /**
+     * It is used to set the chosen film in the chosen room.
+     * @param cinema in which insert the film.
+     * @param film the film chosen by the owner for the room.
+     */
+    void setFilmInRoom(Cinema cinema, Film film);
 }

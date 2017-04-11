@@ -15,4 +15,8 @@ public class FilmControllerImpl implements FilmController {
         return cinema.getFilmList();
     }
 
+    @Override
+    public void setFilmInRoom(final Cinema cinema, final Film film) {
+    }
+
 }
