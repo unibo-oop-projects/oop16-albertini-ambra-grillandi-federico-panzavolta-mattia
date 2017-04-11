@@ -1,5 +1,7 @@
 package controller;
 
+import model.Cinema;
+import model.CinemaImpl;
 import model.Film;
 import view.StartingView;
 
