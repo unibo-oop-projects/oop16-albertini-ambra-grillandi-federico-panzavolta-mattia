@@ -7,7 +7,7 @@ package controller;
 public class BookingControllerImpl implements BookingController {
 
     @Override
-    public void setBooking(final boolean isOnline) {
+    public double setBooking(final boolean isOnline, final Balance balance) {
 
     }
 
