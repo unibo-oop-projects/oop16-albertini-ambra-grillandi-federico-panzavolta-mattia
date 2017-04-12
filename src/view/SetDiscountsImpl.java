@@ -6,6 +6,8 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -137,6 +139,7 @@ public class SetDiscountsImpl extends JFrame {
         gbc.anchor = GridBagConstraints.LINE_END;
         gbc.insets = new Insets(DISTANCE * DISTANCE, 0, 0, DISTANCE * 2);
         this.panel.add(this.submit, gbc);
+        this.submit.addActionListener();
 
         //Fix last setting
         this.setTitle("Discounts");
@@ -153,6 +156,16 @@ public class SetDiscountsImpl extends JFrame {
         return DiscountControllerImpl.checkDiscount(nTickets, nUnder14, nUniversity);
     }
 
+    private ActionListener listenerForSubmit() {
+
+        return new ActionListener(){
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                
+            }};  
+    }
+    
     public static void main(final String... args) {
         new SetDiscountsImpl();
     }
