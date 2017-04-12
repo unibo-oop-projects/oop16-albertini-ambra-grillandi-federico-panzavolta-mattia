@@ -23,10 +23,10 @@ public class ScreeningControllerImpl implements ScreeningController {
     }
 
     @Override
-    public List<List<Map<String, List<Integer>>>> getSeatsPosition(final List<Room> roomList) {
+    public List<List<Map<String, List<Boolean>>>> getSeatsPosition(final List<Room> roomList) {
         List<Integer> copy = this.getScreeningList(roomList);
-        List<List<Map<String, List<Integer>>>> seatsPositionList = new ArrayList<>();
-        List<Map<String, List<Integer>>> screenings = new ArrayList<>();
+        List<List<Map<String, List<Boolean>>>> seatsPositionList = new ArrayList<>();
+        List<Map<String, List<Boolean>>> screenings = new ArrayList<>();
         int j;
         copy.forEach(room -> {
             for (int i = 0; i < room; i++) {
@@ -38,4 +38,12 @@ public class ScreeningControllerImpl implements ScreeningController {
         return seatsPositionList;
     }
 
+    @Override
+    public void bookingSeat(final boolean seat) throws BookingException {
+        if (!seat) {
+            throw new BookingException();
+        } else {
+            seat = false;
+        }
+    }
 }

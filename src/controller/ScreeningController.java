@@ -24,5 +24,13 @@ public interface ScreeningController {
      * @return the list of the seats position in all the rooms of the cinema.
      *         The list contains the lists of seat maps because there is a map for each screening in a room.
      */
-    List<List<Map<String, List<Integer>>>> getSeatsPosition(List<Room> roomList);
+    //The list of Boolean is used to set the seat at false when it is booked.
+    List<List<Map<String, List<Boolean>>>> getSeatsPosition(List<Room> roomList);
+
+    /**
+     * 
+     * @param seat that the user wants to book.
+     * @throws BookingException if the seat is already booked.
+     */
+    void bookingSeat(boolean seat) throws BookingException;
 }
