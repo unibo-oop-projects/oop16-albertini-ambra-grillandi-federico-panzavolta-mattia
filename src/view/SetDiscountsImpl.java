@@ -144,8 +144,12 @@ public class SetDiscountsImpl extends JFrame {
         this.setVisible(true);
     }
 
-    /*public static void main(final String... args) {
+    private void controlDiscount() {
+        
+    }
+
+    public static void main(final String... args) {
         new SetDiscountsImpl();
-    }*/
+    }
 
 }

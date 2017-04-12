@@ -44,7 +44,6 @@ public class InsertPasswordImpl extends JFrame {
         final Border b2 = BorderFactory.createTitledBorder(b1, "Enter the owner password",
                 TitledBorder.CENTER, TitledBorder.TOP);
         this.panel.setBorder(b2);
-
         this.submit.setToolTipText("Click here when you're sure for the entered password");
 
         //Add component to panel
