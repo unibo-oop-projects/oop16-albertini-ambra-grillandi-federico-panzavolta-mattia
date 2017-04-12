@@ -16,6 +16,8 @@ import javax.swing.JTextField;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
+import controller.DiscountControllerImpl;
+
 /**
  * 
  * The view for the setting of the ticket's discounts.
@@ -144,8 +146,11 @@ public class SetDiscountsImpl extends JFrame {
         this.setVisible(true);
     }
 
-    private void controlDiscount() {
-        
+    private boolean controlDiscount() {
+        int nTickets = Integer.parseInt(this.ticketsText.getText());
+        int nUnder14 = Integer.parseInt(this.yearsText.getText());
+        int nUniversity = Integer.parseInt(this.universityText.getText());
+        return DiscountControllerImpl.checkDiscount(nTickets, nUnder14, nUniversity);
     }
 
     public static void main(final String... args) {
