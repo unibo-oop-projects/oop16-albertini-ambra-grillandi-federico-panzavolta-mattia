@@ -1,5 +1,7 @@
 package controller;
 
+import java.util.List;
+
 import model.Room;
 
 /**
@@ -10,8 +12,8 @@ public interface ScreeningController {
 
     /**
      * 
-     * @param room of the cinema.
-     * @return the number of screenings for that room.
+     * @param roomList the room list of the cinema.
+     * @return the list of screenings for all the rooms of the cinema.
      */
-    int getScreeningInRoom(Room room);
+    List<Integer> getScreeningList(List<Room> roomList);
 }

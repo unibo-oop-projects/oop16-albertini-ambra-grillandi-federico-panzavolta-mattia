@@ -1,5 +1,8 @@
 package controller;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import model.Room;
 
 /**
@@ -9,8 +12,12 @@ import model.Room;
 public class ScreeningControllerImpl implements ScreeningController {
 
     @Override
-    public int getScreeningInRoom(final Room room) {
-        return room.getScreening();
+    public List<Integer> getScreeningList(final List<Room> roomList) {
+        List<Integer> screeningList = new ArrayList<>();
+        roomList.forEach(room -> {
+            screeningList.add(room.getScreening());
+        });
+        return screeningList;
     }
 
 }
