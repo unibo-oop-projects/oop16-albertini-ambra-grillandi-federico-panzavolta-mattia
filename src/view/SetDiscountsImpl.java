@@ -139,7 +139,7 @@ public class SetDiscountsImpl extends JFrame {
         gbc.anchor = GridBagConstraints.LINE_END;
         gbc.insets = new Insets(DISTANCE * DISTANCE, 0, 0, DISTANCE * 2);
         this.panel.add(this.submit, gbc);
-        this.submit.addActionListener();
+        this.submit.addActionListener(this.listenerForSubmit());
 
         //Fix last setting
         this.setTitle("Discounts");
@@ -158,14 +158,24 @@ public class SetDiscountsImpl extends JFrame {
 
     private ActionListener listenerForSubmit() {
 
-        return new ActionListener(){
+        return new ActionListener() {
 
             @Override
-            public void actionPerformed(ActionEvent e) {
-                
-            }};  
+            public void actionPerformed(final ActionEvent e) {
+                boolean discount = controlDiscount();
+                if (discount) {
+                    new SelectFilmImpl();
+                } else {
+                    ticketsError.setVisible(true);
+                    ticketsText.setText(null);
+                    yearsError.setVisible(true);
+                    yearsText.setText(null);
+                    universityError.setVisible(true);
+                    universityError.setText(null);
+                }
+            }};
     }
-    
+
     public static void main(final String... args) {
         new SetDiscountsImpl();
     }
