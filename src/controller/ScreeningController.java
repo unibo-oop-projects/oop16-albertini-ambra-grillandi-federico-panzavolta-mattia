@@ -1,6 +1,7 @@
 package controller;
 
 import java.util.List;
+import java.util.Map;
 
 import model.Room;
 
@@ -16,4 +17,12 @@ public interface ScreeningController {
      * @return the list of screenings for all the rooms of the cinema.
      */
     List<Integer> getScreeningList(List<Room> roomList);
+
+    /**
+     * 
+     * @param roomList the room list of the cinema.
+     * @return the list of the seats position in all the rooms of the cinema.
+     *         The list contains the lists of seat maps because there is a map for each screening in a room.
+     */
+    List<List<Map<String, List<Integer>>>> getSeatsPosition(List<Room> roomList);
 }

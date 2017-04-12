@@ -1,7 +1,9 @@
 package controller;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import model.Room;
 
@@ -18,6 +20,22 @@ public class ScreeningControllerImpl implements ScreeningController {
             screeningList.add(room.getScreening());
         });
         return screeningList;
+    }
+
+    @Override
+    public List<List<Map<String, List<Integer>>>> getSeatsPosition(final List<Room> roomList) {
+        List<Integer> copy = this.getScreeningList(roomList);
+        List<List<Map<String, List<Integer>>>> seatsPositionList = new ArrayList<>();
+        List<Map<String, List<Integer>>> screenings = new ArrayList<>();
+        int j;
+        copy.forEach(room -> {
+            for (int i = 0; i < room; i++) {
+                screenings.add(roomList.get(j).getSeatsMap());
+            }
+            seatsPositionList.add(screenings);
+            j++;
+        });
+        return seatsPositionList;
     }
 
 }
