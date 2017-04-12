@@ -30,8 +30,15 @@ public interface FilmController {
     /**
      * It is used to buy a new movie and to insert it in the movie list of the cinema.
      * @param cinema in which add the movie.
+     * @param name of the movie.
+     * @param length of the movie.
+     * @param genre of the movie.
+     * @param over14 if this movie can't be seen from people that are less than 14.
+     * @param threeDim if this movie can be screening in 3D.
+     * @param cost of the movie for the cinema's owner that wants to buy it.
      */
-    void buyNewFilm(Cinema cinema);
+    void buyNewFilm(Cinema cinema, String name, int length, String genre, 
+            boolean over14, boolean threeDim, int cost);
 
     /**
      * It is used to set the chosen film in the chosen room.

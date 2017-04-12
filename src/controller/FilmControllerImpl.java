@@ -4,6 +4,7 @@ import java.util.List;
 
 import model.Cinema;
 import model.Film;
+import model.FilmImpl;
 import model.Room;
 
 /**
@@ -27,8 +28,9 @@ public class FilmControllerImpl implements FilmController {
     }
 
     @Override
-    public void buyNewFilm(final Cinema cinema) {
-        // TODO Auto-generated method stub
+    public void buyNewFilm(final Cinema cinema, final String name, final int length, 
+            final String genre, final boolean over14, final boolean threeDim, final int cost) {
+        Film newFilm = new FilmImpl(name, length, genre, over14, threeDim, cost);
     }
 
 }
