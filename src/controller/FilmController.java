@@ -36,9 +36,10 @@ public interface FilmController {
      * @param over14 if this movie can't be seen from people that are less than 14.
      * @param threeDim if this movie can be screening in 3D.
      * @param cost of the movie for the cinema's owner that wants to buy it.
+     * @throws NewFilmException if the film the owner wants to buy is already in the movie list.
      */
     void buyNewFilm(Cinema cinema, String name, int length, String genre, 
-            boolean over14, boolean threeDim, int cost);
+            boolean over14, boolean threeDim, int cost) throws NewFilmException;
 
     /**
      * It is used to set the chosen film in the chosen room.

@@ -24,13 +24,20 @@ public class FilmControllerImpl implements FilmController {
 
     @Override
     public void setFilmInRoom(final Room room, final Film film) {
-
+        room.setFilm(film);
     }
 
     @Override
     public void buyNewFilm(final Cinema cinema, final String name, final int length, 
-            final String genre, final boolean over14, final boolean threeDim, final int cost) {
+            final String genre, final boolean over14, final boolean threeDim, final int cost) 
+                    throws NewFilmException {
         Film newFilm = new FilmImpl(name, length, genre, over14, threeDim, cost);
+        cinema.getFilmList().forEach(film -> {
+            if (film.equals(newFilm)) {
+                throw new NewFilmException();
+            }
+        });
+        cinema.buyFilm(newFilm);
     }
 
 }
