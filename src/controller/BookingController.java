@@ -6,4 +6,10 @@ package controller;
  */
 public interface BookingController {
 
+    /**
+     * 
+     * @param isOnline is true if the booking is done by the client,
+     *        false if it is done by the owner.
+     */
+    void setBooking(boolean isOnline);
 }
