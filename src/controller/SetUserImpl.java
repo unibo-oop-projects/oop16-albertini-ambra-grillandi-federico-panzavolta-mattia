@@ -1,5 +1,6 @@
 package controller;
 
+import view.InsertPasswordImpl;
 import view.SetDiscountsImpl;
 
 /**
@@ -7,6 +8,11 @@ import view.SetDiscountsImpl;
  *
  */
 public class SetUserImpl implements SetUser {
+
+    @Override
+    public void setOwner() {
+        InsertPasswordImpl passwordGUI = new InsertPasswordImpl();
+    }
 
     /**
      * It looks at the owner's password.
@@ -25,9 +31,7 @@ public class SetUserImpl implements SetUser {
         }
     }
 
-    /**
-     * It start the GUI used to set the discount for the ticket.
-     */
+    @Override
     public void setClient() {
         SetDiscountsImpl discountGUI = new SetDiscountsImpl();
     }
