@@ -63,6 +63,17 @@ public class InsertPasswordImpl extends JFrame {
         this.setVisible(true);
     }
 
+    private ActionListener listenerForSubmit() {
+
+        return new ActionListener() {
+
+            @Override
+            public void actionPerformed(final ActionEvent e) {
+                
+            }
+        };
+    }
+
     public static void main(String[] args) {
         new InsertPasswordImpl();
     }
