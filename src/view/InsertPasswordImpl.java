@@ -4,6 +4,8 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -49,6 +51,9 @@ public class InsertPasswordImpl extends JFrame {
         //Add component to panel
         this.panel.add(this.password);
         this.panel.add(this.submit);
+
+        //Add actionListener to submit button
+        this.submit.addActionListener(this.listenerForSubmit());
 
         //Fix last setting
         this.setTitle("Password");

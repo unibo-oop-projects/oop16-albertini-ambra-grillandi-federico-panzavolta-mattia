@@ -139,6 +139,8 @@ public class SetDiscountsImpl extends JFrame {
         gbc.anchor = GridBagConstraints.LINE_END;
         gbc.insets = new Insets(DISTANCE * DISTANCE, 0, 0, DISTANCE * 2);
         this.panel.add(this.submit, gbc);
+
+        //Add actionListener to submit button
         this.submit.addActionListener(this.listenerForSubmit());
 
         //Fix last setting
@@ -150,10 +152,14 @@ public class SetDiscountsImpl extends JFrame {
     }
 
     private boolean controlDiscount() {
-        int nTickets = Integer.parseInt(this.ticketsText.getText());
-        int nUnder14 = Integer.parseInt(this.yearsText.getText());
-        int nUniversity = Integer.parseInt(this.universityText.getText());
-        return DiscountControllerImpl.checkDiscount(nTickets, nUnder14, nUniversity);
+        try {
+            final int nTickets = Integer.parseInt(this.ticketsText.getText());
+            final int nUnder14 = Integer.parseInt(this.yearsText.getText());
+            final int nUniversity = Integer.parseInt(this.universityText.getText());
+            return DiscountControllerImpl.checkDiscount(nTickets, nUnder14, nUniversity);
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     private ActionListener listenerForSubmit() {
@@ -162,18 +168,19 @@ public class SetDiscountsImpl extends JFrame {
 
             @Override
             public void actionPerformed(final ActionEvent e) {
-                boolean discount = controlDiscount();
-                if (discount) {
-                    new SelectFilmImpl();
-                } else {
+                final boolean discount = controlDiscount();
+                if (!discount) {
                     ticketsError.setVisible(true);
                     ticketsText.setText(null);
                     yearsError.setVisible(true);
                     yearsText.setText(null);
                     universityError.setVisible(true);
-                    universityError.setText(null);
+                    universityText.setText(null);
+                } else {
+                    new SelectFilmImpl();
                 }
-            }};
+            }
+        };
     }
 
     public static void main(final String... args) {
