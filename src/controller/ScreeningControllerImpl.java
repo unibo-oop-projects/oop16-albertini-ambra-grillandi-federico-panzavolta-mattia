@@ -48,7 +48,8 @@ public class ScreeningControllerImpl implements ScreeningController {
         return this.seatsPosition;
     }
 
-    Map<String, List<Boolean>> selectScreening(final int room, final int screening, 
+    @Override
+    public Map<String, List<Boolean>> selectScreening(final int room, final int screening, 
             final int nTickets) throws ScreeningException {
         Map<String, List<Boolean>> map = this.seatsPosition.get(room).get(screening + 1);
         if (nSeats.get(room).get(screening + 1) < nTickets) {
@@ -65,6 +66,26 @@ public class ScreeningControllerImpl implements ScreeningController {
         } else {
             seat = false;
         }
+    }
+
+    @Override
+    public void setNSeats() {
+        List<Integer> seats = new ArrayList<>();
+        int num;
+        this.seatsPosition.forEach(room -> {
+            room.forEach(screening -> {
+                for (final Map.Entry<String, List<Boolean>> entry : screening.entrySet()) {
+                    entry.getValue().forEach(seat -> {
+                        if (seat) {
+                            num++;
+                        }
+                    });
+                }
+                seats.add(num);
+                num = 0;
+            });
+            this.nSeats.add(seats);
+        });
     }
 
 }

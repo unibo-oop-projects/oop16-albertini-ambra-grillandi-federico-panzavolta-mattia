@@ -34,8 +34,24 @@ public interface ScreeningController {
 
     /**
      * 
+     * @param room the number of the room in which they want to go.
+     * @param screening they want to book.
+     * @param nTickets they want to buy.
+     * @return the seats map for that screening.
+     * @throws ScreeningException if there aren't enough empty seats.
+     */
+    Map<String, List<Boolean>> selectScreening(int room, int screening, int nTickets) 
+           throws ScreeningException;
+
+    /**
+     * 
      * @param seat that the user wants to book.
      * @throws BookingException if the seat is already booked.
      */
     void bookingSeat(boolean seat) throws BookingException;
+
+    /**
+     * It count the number of empty seats for each screening.
+     */
+    void setNSeats();
 }
