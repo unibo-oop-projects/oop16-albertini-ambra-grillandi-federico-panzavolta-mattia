@@ -13,6 +13,12 @@ import model.Room;
  */
 public class ScreeningControllerImpl implements ScreeningController {
 
+    private List<List<Map<String, List<Boolean>>>> seatsPosition;
+    /**
+     * The number of empty seats for each screening.
+     */
+    private List<List<Integer>> nSeats;
+
     @Override
     public List<Integer> getScreeningList(final List<Room> roomList) {
         List<Integer> screeningList = new ArrayList<>();
@@ -23,19 +29,33 @@ public class ScreeningControllerImpl implements ScreeningController {
     }
 
     @Override
-    public List<List<Map<String, List<Boolean>>>> getSeatsPosition(final List<Room> roomList) {
+    public void setSeatsPosition(final List<Room> roomList) {
         List<Integer> copy = this.getScreeningList(roomList);
-        List<List<Map<String, List<Boolean>>>> seatsPositionList = new ArrayList<>();
+        this.seatsPosition = new ArrayList<>();
         List<Map<String, List<Boolean>>> screenings = new ArrayList<>();
         int j;
         copy.forEach(room -> {
             for (int i = 0; i < room; i++) {
                 screenings.add(roomList.get(j).getSeatsMap());
             }
-            seatsPositionList.add(screenings);
+            this.seatsPosition.add(screenings);
             j++;
         });
-        return seatsPositionList;
+    }
+
+    @Override 
+    public List<List<Map<String, List<Boolean>>>> getSeatsPosition() {
+        return this.seatsPosition;
+    }
+
+    Map<String, List<Boolean>> selectScreening(final int room, final int screening, 
+            final int nTickets) throws ScreeningException {
+        Map<String, List<Boolean>> map = this.seatsPosition.get(room).get(screening + 1);
+        if (nSeats.get(room).get(screening + 1) < nTickets) {
+            throw new ScreeningException();
+        } else {
+            return map;
+        }
     }
 
     @Override
@@ -46,4 +66,5 @@ public class ScreeningControllerImpl implements ScreeningController {
             seat = false;
         }
     }
+
 }
