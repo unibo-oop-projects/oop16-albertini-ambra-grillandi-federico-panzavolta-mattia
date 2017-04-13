@@ -54,4 +54,9 @@ public interface ScreeningController {
      * It count the number of empty seats for each screening.
      */
     void setNSeats();
+
+    /**
+     * @return the number of empty seats for each screening.
+     */
+    List<List<Integer>> getNSeats();
 }

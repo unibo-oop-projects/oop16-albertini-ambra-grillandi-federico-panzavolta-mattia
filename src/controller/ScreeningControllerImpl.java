@@ -88,4 +88,8 @@ public class ScreeningControllerImpl implements ScreeningController {
         });
     }
 
+    @Override
+    public List<List<Integer>> getNSeats() {
+        return this.nSeats;
+    }
 }
