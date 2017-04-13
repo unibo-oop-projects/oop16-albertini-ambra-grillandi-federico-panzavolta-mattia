@@ -24,6 +24,11 @@ public class FilmControllerImpl implements FilmController {
 
     @Override
     public void setFilmInRoom(final Room room, final Film film) {
+        if (!room.is3DAllowed() && film.is3D()) {
+            Film film2 = new FilmImpl(film.getName(), film.getLenght(),
+                    film.getGenre(), film.isOver14(), !film.is3D(), film.getCost());
+            room.setFilm(film2);
+        }
         room.setFilm(film);
     }
 
