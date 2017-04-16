@@ -1,5 +1,6 @@
 package view;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -10,10 +11,13 @@ import java.awt.event.ActionListener;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
+
+import controller.SetUserImpl;
 
 /**
  * The GUI to check if the user is really the owner.
@@ -23,8 +27,10 @@ public class InsertPasswordImpl extends JFrame {
     private static final long serialVersionUID = -7992526992229229393L;
     private static final double WIDTH_PERC = 0.3;
     private static final double HEIGHT_PERC = 0.15;
+    private static final String ERROR_MESSAGE = "Invalid Imput";
     private final JPanel panel = new JPanel();
     private final JTextField password = new JTextField(20);
+    private final JLabel passwordError = new JLabel(ERROR_MESSAGE);
     private final JButton submit = new JButton("submit");
 
     /**
@@ -33,13 +39,18 @@ public class InsertPasswordImpl extends JFrame {
     public InsertPasswordImpl() {
         super();
 
+        //Create centralPanel
+        final JPanel centralPanel = new JPanel();
+
         //Set dimension of the window
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
 
-        //Set layout and background color for the panel
-        this.panel.setLayout(new FlowLayout());
+        //Set layout and background color for the panels
+        this.panel.setLayout(new BorderLayout());
         this.panel.setBackground(Color.WHITE);
+        centralPanel.setLayout(new FlowLayout());
+        centralPanel.setBackground(Color.WHITE);
 
         //Set border of my panel
         final Border b1 = BorderFactory.createLineBorder(Color.black);
@@ -48,9 +59,15 @@ public class InsertPasswordImpl extends JFrame {
         this.panel.setBorder(b2);
         this.submit.setToolTipText("Click here when you're sure for the entered password");
 
+        //Set passwordError' setting
+        this.passwordError.setForeground(Color.RED);
+        this.passwordError.setVisible(false);
+
         //Add component to panel
-        this.panel.add(this.password);
-        this.panel.add(this.submit);
+        centralPanel.add(this.password);
+        centralPanel.add(this.passwordError);
+        this.panel.add(centralPanel, BorderLayout.CENTER);
+        this.panel.add(this.submit, BorderLayout.SOUTH);
 
         //Add actionListener to submit button
         this.submit.addActionListener(this.listenerForSubmit());
@@ -69,7 +86,13 @@ public class InsertPasswordImpl extends JFrame {
 
             @Override
             public void actionPerformed(final ActionEvent e) {
-                
+                final boolean verifyPassword = false; //SetUserImpl.ownerPassword(password.getText());
+                if (verifyPassword) {
+                    //chiama gui sucessiva
+                } else {
+                    password.setText(null);
+                    passwordError.setVisible(true);
+                }
             }
         };
     }
