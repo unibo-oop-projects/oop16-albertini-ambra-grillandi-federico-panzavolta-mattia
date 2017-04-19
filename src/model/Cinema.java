@@ -1,6 +1,7 @@
 package model;
 
 import java.util.List;
+import java.util.Set;
 
 /**
  * This interface represents a cinema.
@@ -9,14 +10,21 @@ import java.util.List;
 public interface Cinema {
 
      /**
+     * 
+     *  @param name
+     *          the name of the film.
+     *
      *  remove a film from the list.
      */
-    void removeFilm();
+    void removeFilm(String name);
 
      /**
+     * @param name
+     *          the name of the film.
+     *
      *  add a film in the list.
      */
-    void buyFilm();
+    void buyFilm(String name);
 
      /**
      *  add a film to watch in a room.
@@ -28,7 +36,7 @@ public interface Cinema {
      * 
      * @return the list of film bought by the director.
      */
-    List<?> getFilmList();
+    Set<String> getFilmList();
 
      /**
      * Return a list of rooms.

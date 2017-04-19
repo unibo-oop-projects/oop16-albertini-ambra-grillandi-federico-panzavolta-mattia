@@ -9,13 +9,16 @@ public class CinemaImpl implements Cinema {
 
     private final Set<String> rooms = new HashSet<>();
     private final Set<String> films = new HashSet<>();
+
     @Override
-    public void removeFilm() {
+    public void removeFilm(final String name) {
+       films.remove(films.indexOf(name));
 
     }
 
     @Override
-    public void buyFilm() {
+    public void buyFilm(final String name) {
+       films.add(name);
 
     }
 
@@ -25,8 +28,8 @@ public class CinemaImpl implements Cinema {
     }
 
     @Override
-    public List<?> getFilmList() {
-        return null;
+    public Set<String> getFilmList() {
+        return this.films;
     }
 
     @Override
