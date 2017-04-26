@@ -9,10 +9,10 @@ import view.SetDiscountsImpl;
  */
 public class SetUserImpl implements SetUser {
 
-    @Override
+    /*@Override
     public void setOwner() {
         InsertPasswordImpl passwordGUI = new InsertPasswordImpl();
-    }
+    }*/
 
     /**
      * It looks at the owner's password.
@@ -31,10 +31,10 @@ public class SetUserImpl implements SetUser {
         }
     }
 
-    @Override
+    /*@Override
     public void setClient() {
         SetDiscountsImpl discountGUI = new SetDiscountsImpl();
-    }
+    }*/
 
 
 }

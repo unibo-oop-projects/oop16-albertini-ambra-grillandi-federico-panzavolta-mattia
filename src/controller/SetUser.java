@@ -6,10 +6,10 @@ package controller;
  */
 public interface SetUser {
 
-    /**
+   /* /**
      * It start the GUI used to set the owner's password.
-     */
-    void setOwner();
+     *
+    void setOwner();*/
 
     /**
      * @param owner the cinema's owner
@@ -18,8 +18,8 @@ public interface SetUser {
      */
     void ownerPassword(Owner owner, String password) throws PasswordException;
 
-    /**
+    /*/**
      * It start the GUI used to set the discount for the ticket.
-     */
-    void setClient();
+     *
+    void setClient();*/
 }
