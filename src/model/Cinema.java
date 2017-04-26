@@ -1,6 +1,5 @@
 package model;
 
-import java.util.List;
 import java.util.Set;
 
 /**
@@ -43,6 +42,6 @@ public interface Cinema {
      * 
      * @return the list of rooms inside the cinema.
      */
-    List<?> getRoomList();
+    Set<String> getRoomList();
 
 }

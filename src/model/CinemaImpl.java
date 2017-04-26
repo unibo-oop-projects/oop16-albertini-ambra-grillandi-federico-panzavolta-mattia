@@ -33,8 +33,8 @@ public class CinemaImpl implements Cinema {
     }
 
     @Override
-    public List<?> getRoomList() {
-        return null;
+    public Set<String> getRoomList() {
+        return this.rooms;
     }
 
 }
