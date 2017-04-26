@@ -47,11 +47,12 @@ public interface ScreeningController {
      * 
      * @param seat that the user wants to book.
      * @throws BookingException if the seat is already booked.
+     * @return true if the seat can be booked.
      */
-    void bookingSeat(boolean seat) throws BookingException;
+    boolean bookingSeat(boolean seat) throws BookingException;
 
     /**
-     * It count the number of empty seats for each screening.
+     * It counts the number of empty seats for each screening.
      */
     void setNSeats();
 

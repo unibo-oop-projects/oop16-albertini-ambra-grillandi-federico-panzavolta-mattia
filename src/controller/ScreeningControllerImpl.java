@@ -1,7 +1,6 @@
 package controller;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -19,6 +18,14 @@ public class ScreeningControllerImpl implements ScreeningController {
      */
     private List<List<Integer>> nSeats;
 
+    /**
+     * This is the constructor of the class ScreeningImpl.
+     */
+    public ScreeningControllerImpl() {
+        this.seatsPosition = new ArrayList<>();
+        this.nSeats = new ArrayList<>();
+    }
+
     @Override
     public List<Integer> getScreeningList(final List<Room> roomList) {
         List<Integer> screeningList = new ArrayList<>();
@@ -30,16 +37,12 @@ public class ScreeningControllerImpl implements ScreeningController {
 
     @Override
     public void setSeatsPosition(final List<Room> roomList) {
-        List<Integer> copy = this.getScreeningList(roomList);
-        this.seatsPosition = new ArrayList<>();
         List<Map<String, List<Boolean>>> screenings = new ArrayList<>();
-        int j;
-        copy.forEach(room -> {
-            for (int i = 0; i < room; i++) {
-                screenings.add(roomList.get(j).getSeatsMap());
+        roomList.forEach(room -> {
+            for (int i = 0; i < room.getScreening(); i++) {
+                screenings.add(getSeatsMap(room));
             }
             this.seatsPosition.add(screenings);
-            j++;
         });
     }
 
@@ -54,35 +57,25 @@ public class ScreeningControllerImpl implements ScreeningController {
         Map<String, List<Boolean>> map = this.seatsPosition.get(room).get(screening + 1);
         if (nSeats.get(room).get(screening + 1) < nTickets) {
             throw new ScreeningException();
-        } else {
-            return map;
         }
+        return map;
     }
 
     @Override
-    public void bookingSeat(final boolean seat) throws BookingException {
+    public boolean bookingSeat(final boolean seat) throws BookingException {
         if (!seat) {
             throw new BookingException();
         } else {
-            seat = false;
+            return false;
         }
     }
 
     @Override
     public void setNSeats() {
         List<Integer> seats = new ArrayList<>();
-        int num;
         this.seatsPosition.forEach(room -> {
             room.forEach(screening -> {
-                for (final Map.Entry<String, List<Boolean>> entry : screening.entrySet()) {
-                    entry.getValue().forEach(seat -> {
-                        if (seat) {
-                            num++;
-                        }
-                    });
-                }
-                seats.add(num);
-                num = 0;
+                seats.add(emptySeats(screening));
             });
             this.nSeats.add(seats);
         });
@@ -91,5 +84,21 @@ public class ScreeningControllerImpl implements ScreeningController {
     @Override
     public List<List<Integer>> getNSeats() {
         return this.nSeats;
+    }
+
+    private Map<String, List<Boolean>> getSeatsMap(final Room room) {
+        return null;
+    }
+
+    private int emptySeats(final Map<String, List<Boolean>> screening) {
+        int num = 0;
+        for (final Map.Entry<String, List<Boolean>> entry : screening.entrySet()) {
+            for (final boolean seat : entry.getValue()) {
+                if (seat) {
+                    num++;
+                }
+            }
+        }
+        return num;
     }
 }
