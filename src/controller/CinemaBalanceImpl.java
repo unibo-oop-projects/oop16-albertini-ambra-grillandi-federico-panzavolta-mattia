@@ -1,5 +1,7 @@
 package controller;
 
+import model.Balance;
+
 /**
  * It implements CinemaBalance.
  *
@@ -13,7 +15,7 @@ public class CinemaBalanceImpl implements CinemaBalance {
 
     @Override
     public double getCinemaGain(final Balance balance) {
-        return balance.getGain();
+        return balance.getBoxOffice();
     }
 
     @Override

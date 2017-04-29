@@ -1,5 +1,7 @@
 package controller;
 
+import model.Balance;
+
 /**
  * It is the interface used to get the balance to the GUI.
  *
