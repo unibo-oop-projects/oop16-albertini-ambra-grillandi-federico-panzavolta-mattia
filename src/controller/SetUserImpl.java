@@ -1,5 +1,6 @@
 package controller;
 
+import utilities.CreateCinema;
 import view.InsertPassword;
 import view.SetDiscounts;
 
@@ -15,20 +16,20 @@ public class SetUserImpl implements SetUser {
     }*/
 
     @Override
-    public void ownerPassword(final Owner owner, final String password) throws PasswordException {
+    public void ownerPassword(final String password) throws PasswordException {
         String pwd = new String();
-        if (owner.getPassword().equals(null)) {
-            owner.setPassword(password);
+        if (CreateCinema.getOwner().getPassword().equals(null)) {
+            CreateCinema.getOwner().setPassword(password);
         } else {
-            if (!owner.getPassword().equals(password)) {
+            if (!CreateCinema.getOwner().getPassword().equals(password)) {
                 throw new PasswordException();
             }
         }
     }
 
     @Override
-    public boolean checkPassword(final Owner owner) {
-        if (owner.getPassword().equals(null)) {
+    public boolean checkPassword() {
+        if (CreateCinema.getOwner().getPassword().equals(null)) {
             return false;
         }
         return true;
