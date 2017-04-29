@@ -62,7 +62,7 @@ public class StartingView extends JFrame {
 
         //Add actionListner to the two button
         this.owner.addActionListener(e -> new InsertPasswordImpl());
-        this.client.addActionListener(e -> new SetDiscountsImpl());
+        this.client.addActionListener(e -> new SetDiscounts());
 
         //Fix last setting
         this.setTitle("Role");

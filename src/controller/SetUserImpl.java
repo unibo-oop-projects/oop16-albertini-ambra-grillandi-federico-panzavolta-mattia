@@ -1,7 +1,7 @@
 package controller;
 
 import view.InsertPasswordImpl;
-import view.SetDiscountsImpl;
+import view.SetDiscounts;
 
 /**
  * Implementation of SetUser.

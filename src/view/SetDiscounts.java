@@ -25,7 +25,7 @@ import controller.DiscountControllerImpl;
  * The view for the setting of the ticket's discounts.
  *
  */
-public class SetDiscountsImpl extends JFrame {
+public class SetDiscounts extends JFrame {
 
     private static final long serialVersionUID = 2615200234610681003L;
     private static final double WIDTH_PERC = 0.5;
@@ -50,7 +50,7 @@ public class SetDiscountsImpl extends JFrame {
     /**
      * Build a new GUI for setting the ticket's discounts.
      */
-    public SetDiscountsImpl() {
+    public SetDiscounts() {
         super();
 
         //Set dimension of the window
@@ -186,7 +186,7 @@ public class SetDiscountsImpl extends JFrame {
     }
 
     public static void main(final String... args) {
-        new SetDiscountsImpl();
+        new SetDiscounts();
     }
 
 }
