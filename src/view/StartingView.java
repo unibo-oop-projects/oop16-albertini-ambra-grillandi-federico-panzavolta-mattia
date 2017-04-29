@@ -73,7 +73,7 @@ public class StartingView extends JFrame {
 
         //Fix last setting
         this.setTitle("Role");
-        this.setType(Window.Type.UTILITY); //CONTROLLA SE VA BENE IL TIPO UTILITY
+        this.setType(Window.Type.UTILITY);
         this.setLocationRelativeTo(null);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.getContentPane().add(this.panel);

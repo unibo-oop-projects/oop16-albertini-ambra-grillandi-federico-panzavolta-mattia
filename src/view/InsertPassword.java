@@ -28,6 +28,7 @@ public class InsertPassword extends JFrame {
     private static final double WIDTH_PERC = 0.3;
     private static final double HEIGHT_PERC = 0.15;
     private static final String ERROR_MESSAGE = "Invalid Imput";
+    private static String TITLE_MESSAGE;
     private final JPanel panel = new JPanel();
     private final JTextField password = new JTextField(20);
     private final JLabel passwordError = new JLabel(ERROR_MESSAGE);
@@ -38,6 +39,13 @@ public class InsertPassword extends JFrame {
      */
     public InsertPassword() {
         super();
+
+        //Set GUI's Title
+        if (!new SetUserImpl().checkPassword()) {
+            InsertPassword.TITLE_MESSAGE = "Enter a password to be set as owner's password";
+        } else {
+            InsertPassword.TITLE_MESSAGE = "Enter the correct owner password";
+        }
 
         //Create centralPanel
         final JPanel centralPanel = new JPanel();
@@ -83,19 +91,26 @@ public class InsertPassword extends JFrame {
     private ActionListener listenerForSubmit() {
 
         return new ActionListener() {
-            //quando creo la password, se il testo è null, non lo accetto!
             @Override
             public void actionPerformed(final ActionEvent e) {
-                final boolean verifyPassword = false; //SetUserImpl.ownerPassword(password.getText());
-                if (verifyPassword) {
-                    InsertPassword.this.setVisible(false);
-                    //chiama gui sucessiva
+                if (password.getText() != null) {
+                    try {
+                        new SetUserImpl().ownerPassword(password.getText());
+                        InsertPassword.this.setVisible(false);
+                        new OwnerMenu();
+                    } catch (Exception exc) {
+                        InsertPassword.this.passwordNotCorrect();
+                    }
                 } else {
-                    password.setText(null);
-                    passwordError.setVisible(true);
+                    InsertPassword.this.passwordNotCorrect();
                 }
             }
         };
+    }
+
+    private void passwordNotCorrect() {
+        password.setText(null);
+        passwordError.setVisible(true);
     }
 
     public static void main(String[] args) {

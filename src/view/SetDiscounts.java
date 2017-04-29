@@ -157,8 +157,7 @@ public class SetDiscounts extends JFrame {
             final int nUnder14 = Integer.parseInt(this.yearsText.getText());
             final int nStudents = Integer.parseInt(this.studentsText.getText());
 
-            final DiscountControllerImpl discount = new DiscountControllerImpl();
-            return discount.checkDiscount(nTickets, nUnder14, nStudents);
+            return new DiscountControllerImpl().checkDiscount(nTickets, nUnder14, nStudents);
         } catch (Exception e) {
             return false;
         }

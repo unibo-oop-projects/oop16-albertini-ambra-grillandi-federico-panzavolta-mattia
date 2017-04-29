@@ -4,11 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.util.ArrayList;
 import java.util.List;
-
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -32,7 +28,7 @@ public class SelectFilmImpl extends JFrame {
     private final JPanel panel = new JPanel();
     private JComboBox<JButton> cbox;
     private final JButton submit = new JButton("submit");
-    private String selectedFilm = null;
+    private String selectedFilm;
 
     /**
      * Build a new GUI for choose the movie to watch.
