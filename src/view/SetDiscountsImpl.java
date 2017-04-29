@@ -43,9 +43,9 @@ public class SetDiscountsImpl extends JFrame {
     private final JTextField yearsText = new JTextField(3);
     private final JLabel yearsError = new JLabel(ERROR_MESSAGE);
 
-    private final JLabel university = new JLabel("Number of university:");
-    private final JTextField universityText = new JTextField(3);
-    private final JLabel universityError = new JLabel(ERROR_MESSAGE);
+    private final JLabel students = new JLabel("Number of University' students:");
+    private final JTextField studentsText = new JTextField(3);
+    private final JLabel studentsError = new JLabel(ERROR_MESSAGE);
 
     /**
      * Build a new GUI for setting the ticket's discounts.
@@ -117,21 +117,21 @@ public class SetDiscountsImpl extends JFrame {
         gbc.gridy = 2;
         gbc.insets = new Insets(DISTANCE * 3, 0, 0, DISTANCE * 2);
         gbc.anchor = GridBagConstraints.LINE_END;
-        this.panel.add(this.university, gbc);
+        this.panel.add(this.students, gbc);
 
         //Set position of component universityText
         gbc.gridx = 1;
         gbc.gridy = 2;
         gbc.anchor = GridBagConstraints.LINE_START;
-        this.panel.add(this.universityText, gbc);
+        this.panel.add(this.studentsText, gbc);
 
         //Set position of component universityError
-        this.universityError.setForeground(Color.RED);
-        this.universityError.setVisible(false);
+        this.studentsError.setForeground(Color.RED);
+        this.studentsError.setVisible(false);
         gbc.gridx = 2;
         gbc.gridy = 2;
         gbc.anchor = GridBagConstraints.LINE_START;
-        this.panel.add(this.universityError, gbc);
+        this.panel.add(this.studentsError, gbc);
 
         //Set position of component submit
         gbc.gridx = 0;
@@ -155,8 +155,10 @@ public class SetDiscountsImpl extends JFrame {
         try {
             final int nTickets = Integer.parseInt(this.ticketsText.getText());
             final int nUnder14 = Integer.parseInt(this.yearsText.getText());
-            final int nUniversity = Integer.parseInt(this.universityText.getText());
-            return DiscountControllerImpl.checkDiscount(nTickets, nUnder14, nUniversity);
+            final int nStudents = Integer.parseInt(this.studentsText.getText());
+
+            final DiscountControllerImpl discount = new DiscountControllerImpl();
+            return discount.checkDiscount(nTickets, nUnder14, nStudents);
         } catch (Exception e) {
             return false;
         }
@@ -174,8 +176,8 @@ public class SetDiscountsImpl extends JFrame {
                     ticketsText.setText(null);
                     yearsError.setVisible(true);
                     yearsText.setText(null);
-                    universityError.setVisible(true);
-                    universityText.setText(null);
+                    studentsError.setVisible(true);
+                    studentsText.setText(null);
                 } else {
                     new SelectFilmImpl();
                 }
