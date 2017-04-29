@@ -3,7 +3,6 @@ package controller;
 import java.util.List;
 import java.util.Map;
 
-import model.Room;
 
 /**
  * It is the interface used to set the screenings.
@@ -12,17 +11,15 @@ import model.Room;
 public interface ScreeningController {
 
     /**
-     * 
-     * @param roomList the room list of the cinema.
      * @return the list of screenings for all the rooms of the cinema.
      */
-    List<Integer> getScreeningList(List<Room> roomList);
+    List<Integer> getScreeningList();
 
     /**
      * 
-     * @param roomList the room list of the cinema.
+     * It sets the position of the seats in the room for all the screenings.
      */
-    void setSeatsPosition(List<Room> roomList);
+    void setSeatsPosition();
 
     /**
      * 

@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import model.Room;
+import utilities.CreateCinema;
 
 /**
  * It implements ScreeningController.
@@ -27,7 +28,8 @@ public class ScreeningControllerImpl implements ScreeningController {
     }
 
     @Override
-    public List<Integer> getScreeningList(final List<Room> roomList) {
+    public List<Integer> getScreeningList() {
+        List<Room> roomList = CreateCinema.getCinema().getRoomList();
         List<Integer> screeningList = new ArrayList<>();
         roomList.forEach(room -> {
             screeningList.add(room.getScreening());
@@ -36,7 +38,8 @@ public class ScreeningControllerImpl implements ScreeningController {
     }
 
     @Override
-    public void setSeatsPosition(final List<Room> roomList) {
+    public void setSeatsPosition() {
+        List<Room> roomList = CreateCinema.getCinema().getRoomList();
         List<Map<String, List<Boolean>>> screenings = new ArrayList<>();
         roomList.forEach(room -> {
             for (int i = 0; i < room.getScreening(); i++) {
@@ -87,6 +90,7 @@ public class ScreeningControllerImpl implements ScreeningController {
     }
 
     private Map<String, List<Boolean>> getSeatsMap(final Room room) {
+        //TODO
         return null;
     }
 
