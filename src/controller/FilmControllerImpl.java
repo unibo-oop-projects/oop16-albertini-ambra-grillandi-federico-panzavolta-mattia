@@ -6,6 +6,7 @@ import model.Cinema;
 import model.Film;
 import model.FilmImpl;
 import model.Room;
+import utilities.CreateCinema;
 
 /**
  * Implementation for FilmController.
@@ -13,13 +14,26 @@ import model.Room;
 public class FilmControllerImpl implements FilmController {
 
     @Override
-    public List<Film> addFilmList(final Cinema cinema) {
-        return cinema.getFilmList();
+    public List<Film> addFilmList() {
+        return CreateCinema.getCinema().getFilmList();
     }
 
     @Override
-    public List<Room> addRoomList(final Cinema cinema) {
-        return cinema.getRoomList();
+    public List<Room> addRoomList() {
+        return CreateCinema.getCinema().getRoomList();
+    }
+
+    @Override
+    public void buyNewFilm(final String name, final int length, 
+            final String genre, final boolean over14, final boolean threeDim, final int cost) 
+                    throws NewFilmException {
+        Film newFilm = new FilmImpl(name, length, genre, over14, threeDim, cost);
+        CreateCinema.getCinema().getFilmList().forEach(film -> {
+            if (film.equals(newFilm)) {
+                throw new NewFilmException();
+            }
+        });
+        CreateCinema.getCinema().buyFilm(newFilm);
     }
 
     @Override
@@ -31,18 +45,4 @@ public class FilmControllerImpl implements FilmController {
         }
         room.setFilm(film);
     }
-
-    @Override
-    public void buyNewFilm(final Cinema cinema, final String name, final int length, 
-            final String genre, final boolean over14, final boolean threeDim, final int cost) 
-                    throws NewFilmException {
-        Film newFilm = new FilmImpl(name, length, genre, over14, threeDim, cost);
-        cinema.getFilmList().forEach(film -> {
-            if (film.equals(newFilm)) {
-                throw new NewFilmException();
-            }
-        });
-        cinema.buyFilm(newFilm);
-    }
-
 }

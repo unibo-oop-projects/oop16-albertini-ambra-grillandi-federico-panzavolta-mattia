@@ -2,7 +2,6 @@ package controller;
 
 import java.util.List;
 
-import model.Cinema;
 import model.Film;
 import model.Room;
 
@@ -15,21 +14,18 @@ public interface FilmController {
 
     /**
      * It is used to show the movie list.
-     * @param cinema the cinema in which add movies
      * @return the list of the possible movies.
      */
-    List<Film> addFilmList(Cinema cinema);
+    List<Film> addFilmList();
 
     /**
      * It is used to show the room list.
-     * @param cinema which contains that list of room.
      * @return the list of room in the cinema.
      */
-    List<Room> addRoomList(Cinema cinema);
+    List<Room> addRoomList();
 
     /**
      * It is used to buy a new movie and to insert it in the movie list of the cinema.
-     * @param cinema in which add the movie.
      * @param name of the movie.
      * @param length of the movie.
      * @param genre of the movie.
@@ -38,7 +34,7 @@ public interface FilmController {
      * @param cost of the movie for the cinema's owner that wants to buy it.
      * @throws NewFilmException if the film the owner wants to buy is already in the movie list.
      */
-    void buyNewFilm(Cinema cinema, String name, int length, String genre, 
+    void buyNewFilm(String name, int length, String genre, 
             boolean over14, boolean threeDim, int cost) throws NewFilmException;
 
     /**
