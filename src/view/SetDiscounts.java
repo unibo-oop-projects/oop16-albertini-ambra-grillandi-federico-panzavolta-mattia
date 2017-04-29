@@ -147,7 +147,7 @@ public class SetDiscounts extends JFrame {
         this.setTitle("Discounts");
         this.setLocationRelativeTo(null);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-        this.getContentPane().add(panel);
+        this.getContentPane().add(this.panel);
         this.setVisible(true);
     }
 

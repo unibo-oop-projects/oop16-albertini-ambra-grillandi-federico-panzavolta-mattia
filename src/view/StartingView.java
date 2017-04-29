@@ -48,7 +48,7 @@ public class StartingView extends JFrame {
                 TitledBorder.CENTER, TitledBorder.TOP);
         this.panel.setBorder(b2);
 
-        //Add the two button to panel
+        //Add the two buttons to panel
         this.panel.add(this.owner);
         this.panel.add(this.client);
 
@@ -76,7 +76,7 @@ public class StartingView extends JFrame {
         this.setType(Window.Type.UTILITY); //CONTROLLA SE VA BENE IL TIPO UTILITY
         this.setLocationRelativeTo(null);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-        this.getContentPane().add(panel);
+        this.getContentPane().add(this.panel);
         this.setVisible(true);
     }
 

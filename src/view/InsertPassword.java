@@ -76,14 +76,14 @@ public class InsertPassword extends JFrame {
         this.setTitle("Password");
         this.setLocationRelativeTo(null);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-        this.getContentPane().add(panel);
+        this.getContentPane().add(this.panel);
         this.setVisible(true);
     }
 
     private ActionListener listenerForSubmit() {
 
         return new ActionListener() {
-
+            //quando creo la password, se il testo è null, non lo accetto!
             @Override
             public void actionPerformed(final ActionEvent e) {
                 final boolean verifyPassword = false; //SetUserImpl.ownerPassword(password.getText());
