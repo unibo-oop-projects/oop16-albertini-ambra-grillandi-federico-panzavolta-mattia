@@ -88,6 +88,7 @@ public class InsertPassword extends JFrame {
             public void actionPerformed(final ActionEvent e) {
                 final boolean verifyPassword = false; //SetUserImpl.ownerPassword(password.getText());
                 if (verifyPassword) {
+                    InsertPassword.this.setVisible(false);
                     //chiama gui sucessiva
                 } else {
                     password.setText(null);

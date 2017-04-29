@@ -179,6 +179,7 @@ public class SetDiscounts extends JFrame {
                     studentsError.setVisible(true);
                     studentsText.setText(null);
                 } else {
+                    SetDiscounts.this.setVisible(false);
                     new SelectFilmImpl();
                 }
             }
