@@ -61,7 +61,7 @@ public class StartingView extends JFrame {
         this.client.setForeground(Color.BLACK);
 
         //Add actionListner to the two button
-        this.owner.addActionListener(e -> new InsertPasswordImpl());
+        this.owner.addActionListener(e -> new InsertPassword());
         this.client.addActionListener(e -> new SetDiscounts());
 
         //Fix last setting

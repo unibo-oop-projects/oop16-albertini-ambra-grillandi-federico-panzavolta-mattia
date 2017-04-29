@@ -22,7 +22,7 @@ import controller.SetUserImpl;
 /**
  * The GUI to check if the user is really the owner.
  */
-public class InsertPasswordImpl extends JFrame {
+public class InsertPassword extends JFrame {
 
     private static final long serialVersionUID = -7992526992229229393L;
     private static final double WIDTH_PERC = 0.3;
@@ -36,7 +36,7 @@ public class InsertPasswordImpl extends JFrame {
     /**
      * Build the verification GUI.
      */
-    public InsertPasswordImpl() {
+    public InsertPassword() {
         super();
 
         //Create centralPanel
@@ -98,6 +98,6 @@ public class InsertPasswordImpl extends JFrame {
     }
 
     public static void main(String[] args) {
-        new InsertPasswordImpl();
+        new InsertPassword();
     }
 }

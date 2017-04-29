@@ -1,6 +1,6 @@
 package controller;
 
-import view.InsertPasswordImpl;
+import view.InsertPassword;
 import view.SetDiscounts;
 
 /**
