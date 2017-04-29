@@ -1,6 +1,6 @@
 package controller;
 
-import model.Balance;
+import utilities.CreateCinema;
 
 /**
  * It implements CinemaBalance.
@@ -9,17 +9,17 @@ import model.Balance;
 public class CinemaBalanceImpl implements CinemaBalance {
 
     @Override
-    public double getTotBalance(final Balance balance) {
-        return balance.getBudget();
+    public double getTotBalance() {
+        return CreateCinema.getBalance().getBudget();
     }
 
     @Override
-    public double getCinemaGain(final Balance balance) {
-        return balance.getBoxOffice();
+    public double getCinemaBoxOffice() {
+        return CreateCinema.getBalance().getBoxOffice();
     }
 
     @Override
-    public double getCinemaExpense(final Balance balance) {
-        return balance.getExpense();
+    public double getCinemaExpense() {
+        return CreateCinema.getBalance().getExpense();
     }
 }
