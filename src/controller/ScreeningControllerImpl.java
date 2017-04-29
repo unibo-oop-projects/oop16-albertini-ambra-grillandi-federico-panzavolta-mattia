@@ -96,12 +96,8 @@ public class ScreeningControllerImpl implements ScreeningController {
 
     private int emptySeats(final Map<String, List<Boolean>> screening) {
         int num = 0;
-        for (final Map.Entry<String, List<Boolean>> entry : screening.entrySet()) {
-            for (final boolean seat : entry.getValue()) {
-                if (seat) {
-                    num++;
-                }
-            }
+        for (Map.Entry<String, List<Boolean>> entry : screening.entrySet()) {
+            num += entry.getValue().stream().filter(seat -> seat).count();
         }
         return num;
     }
