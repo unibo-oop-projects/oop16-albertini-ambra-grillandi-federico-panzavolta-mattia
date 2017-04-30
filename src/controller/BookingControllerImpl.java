@@ -6,6 +6,7 @@ import java.util.List;
 import model.Booking;
 import model.Cinema;
 import model.Room;
+import model.RoomImpl;
 import utilities.CreateCinema;
 
 /**
@@ -14,21 +15,22 @@ import utilities.CreateCinema;
  */
 public class BookingControllerImpl implements BookingController {
 
-    // Al posto di cinema passerò direttamente quello creato nella classe utility.
+    private Room bookedRoom = new RoomImpl();
+
     @Override
-    public Room searchRoom(final String filmTitle) throws IllegalArgumentException {
+    public void searchRoom(final String filmTitle) throws IllegalArgumentException {
         List<Room> roomList = CreateCinema.getCinema().getRoomList();
         roomList.forEach(room -> {
-            if (room.getFilm().getName().equals(filmTitle)) {
-                return room;
+            if (room.getFilm()/*.getName()*/.equals(filmTitle)) {
+                this.bookedRoom = room;
             }
         });
         throw new IllegalArgumentException();
     }
 
     @Override
-    public double setBooking(final boolean isOnline, final Room room, final int nTickets, final Discount dis) {
-        Booking booking = new BookingImpl(isOnline, room, nTickets);
+    public double setBooking(final boolean isOnline, final int nTickets, final Discount dis) {
+        Booking booking = new BookingImpl(isOnline, this.BookedRoom, nTickets);
         return booking.computePrice(dis);
     }
 
