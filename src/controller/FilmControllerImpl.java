@@ -1,5 +1,6 @@
 package controller;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import model.Cinema;
@@ -44,5 +45,14 @@ public class FilmControllerImpl implements FilmController {
             room.setFilm(film2);
         }
         room.setFilm(film);
+    }
+
+    @Override
+    public List<String> returnTitle() {
+        List<String> titlesList = new ArrayList<>();
+        CreateCinema.getCinema().getFilmList().stream()
+                                              .map(film -> film.getName())
+                                              .forEach(s -> titlesList.add(s));
+        return titlesList;
     }
 }

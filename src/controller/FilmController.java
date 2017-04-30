@@ -43,4 +43,9 @@ public interface FilmController {
      * @param film the film chosen by the owner for the room.
      */
     void setFilmInRoom(Room room, Film film);
+
+    /**
+     * @return the list of titles of all the movies bought by the cinema.
+     */
+    List<String> returnTitle();
 }
