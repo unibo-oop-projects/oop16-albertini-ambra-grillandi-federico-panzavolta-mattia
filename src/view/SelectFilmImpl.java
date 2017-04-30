@@ -51,7 +51,7 @@ public class SelectFilmImpl extends JFrame {
         this.panel.setBorder(b2);
 
         //Insert the component to the panel
-        this.insertFilmList();
+        this.insertFilmList(); //VALUTA SE FAR RITORNARE AL METODO CBOX IN MODO DA INSERIRE IL METODO DENTRO L'ADD DI PANEL
         this.panel.add(cbox, BorderLayout.CENTER);
         this.panel.add(this.submit, BorderLayout.SOUTH);
 
