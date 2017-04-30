@@ -1,24 +1,26 @@
 package model;
 
-import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
-public class CinemaImpl implements Cinema {
+/**@param <C>
+ *            Specific user type
+ */
+public class CinemaImpl<C> implements Cinema<C> {
 
 
-    private final Set<String> rooms = new HashSet<>();
-    private final Set<String> films = new HashSet<>();
+    private final List<C> rooms = new ArrayList<>();
+    private final List<C> films = new ArrayList<>();
 
     @Override
-    public void removeFilm(final String name) {
-       films.remove(films.indexOf(name));
+    public void removeFilm(final C film) {
+       this.films.remove(this.films.indexOf(film));
 
     }
 
     @Override
-    public void buyFilm(final String name) {
-       films.add(name);
+    public void buyFilm(final C film) {
+       this.films.add(film);
 
     }
 
@@ -28,12 +30,12 @@ public class CinemaImpl implements Cinema {
     }
 
     @Override
-    public Set<String> getFilmList() {
+    public List<C> getFilmList() {
         return this.films;
     }
 
     @Override
-    public Set<String> getRoomList() {
+    public List<C> getRoomList() {
         return this.rooms;
     }
 
