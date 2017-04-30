@@ -22,6 +22,10 @@ public class RoomManagment extends JFrame {
     public RoomManagment() {
     }
 
+    private JPanel eastPanel() {
+        
+    }
+
     private JPanel northPanel() {
         //Create the norther panel
         JPanel panel = new JPanel();
