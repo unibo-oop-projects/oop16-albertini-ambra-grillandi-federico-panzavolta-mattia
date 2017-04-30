@@ -28,7 +28,7 @@ public class InsertPassword extends JFrame {
     private static final double WIDTH_PERC = 0.3;
     private static final double HEIGHT_PERC = 0.15;
     private static final String ERROR_MESSAGE = "Invalid Imput";
-    private static String TITLE_MESSAGE;
+    private String title = "Enter a password to be set as owner's password";
     private final JPanel panel = new JPanel();
     private final JTextField password = new JTextField(20);
     private final JLabel passwordError = new JLabel(ERROR_MESSAGE);
@@ -41,10 +41,8 @@ public class InsertPassword extends JFrame {
         super();
 
         //Set GUI's Title
-        if (!new SetUserImpl().checkPassword()) {
-            InsertPassword.TITLE_MESSAGE = "Enter a password to be set as owner's password";
-        } else {
-            InsertPassword.TITLE_MESSAGE = "Enter the correct owner password";
+        if (new SetUserImpl().checkPassword()) {
+            this.title = "Enter the correct owner password";
         }
 
         //Create centralPanel
@@ -62,7 +60,7 @@ public class InsertPassword extends JFrame {
 
         //Set border of my panel
         final Border b1 = BorderFactory.createLineBorder(Color.black);
-        final Border b2 = BorderFactory.createTitledBorder(b1, "Enter the owner password",
+        final Border b2 = BorderFactory.createTitledBorder(b1, this.title,
                 TitledBorder.CENTER, TitledBorder.TOP);
         this.panel.setBorder(b2);
         this.submit.setToolTipText("Click here when you're sure for the entered password");
