@@ -17,6 +17,7 @@ public class RoomManagment extends JFrame {
 
     private static final long serialVersionUID = -3605077778726372444L;
     private String selectedRoom;
+    private String selectedFilm;
     private JPanel northPanel = new JPanel();
 
     public RoomManagment() {
@@ -46,6 +47,10 @@ public class RoomManagment extends JFrame {
         this.selectedRoom = selectedRoom;
     }
 
+    private void setSelectedFilm(final String selectedFilm) {
+        this.selectedFilm = selectedFilm;
+    }
+
     private JPanel southPanel() {
         //Create the souther panel
         JPanel panel = new JPanel();
@@ -53,6 +58,16 @@ public class RoomManagment extends JFrame {
         //Set layout and background color for the panel
         panel.setLayout(new FlowLayout());
         panel.setBackground(Color.WHITE);
+
+        //Insert one button for each film in panel
+        List<String> films = new FilmControllerImpl().addFilmList();
+        for (String film : films) {
+            JButton button = new JButton();
+            button.setText(film);
+            button.addActionListener(e -> this.setSelectedFilm(film));
+            panel.add(button);
+        }
+        return panel;
     }
 
     public static void main(String[] args) {
