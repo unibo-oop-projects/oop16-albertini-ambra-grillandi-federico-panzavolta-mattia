@@ -22,10 +22,6 @@ public class RoomManagment extends JFrame {
     public RoomManagment() {
     }
 
-    private JPanel eastPanel() {
-        
-    }
-
     private JPanel northPanel() {
         //Create the norther panel
         JPanel panel = new JPanel();
@@ -34,6 +30,7 @@ public class RoomManagment extends JFrame {
         panel.setLayout(new FlowLayout());
         panel.setBackground(Color.WHITE);
 
+        //Insert one button for each room in panel
         List<String> rooms = new FilmControllerImpl().addRoomList();
         //GUARDA IN CLASSI DI AMBRA COME USARE FOREACH E VALUTA SE USARLO IN TUTTE LE CLASSI VIEW
         for (String room : rooms) {
@@ -47,6 +44,15 @@ public class RoomManagment extends JFrame {
 
     private void setSelectedRoom(final String selectedRoom) {
         this.selectedRoom = selectedRoom;
+    }
+
+    private JPanel southPanel() {
+        //Create the souther panel
+        JPanel panel = new JPanel();
+
+        //Set layout and background color for the panel
+        panel.setLayout(new FlowLayout());
+        panel.setBackground(Color.WHITE);
     }
 
     public static void main(String[] args) {
