@@ -7,14 +7,15 @@ import java.awt.Toolkit;
 
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
 /**
- *This is the GUI for view the cinema's balance
+ *This is the GUI for view the cinema's balance.
  */
-public class CinemaBalance extends JFrame {
+public class CinemaBalance extends JOptionPane {
 
     private static final long serialVersionUID = -2585360265374396684L;
     private static final double WIDTH_PERC = 0.3;
