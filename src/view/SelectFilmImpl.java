@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Toolkit;
+import java.util.ArrayList;
 import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -13,6 +14,7 @@ import javax.swing.JPanel;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
+import controller.BookingControllerImpl;
 import controller.FilmControllerImpl;
 
 /**
@@ -26,7 +28,7 @@ public class SelectFilmImpl extends JFrame {
     private static final double WIDTH_PERC = 0.3;
     private static final double HEIGHT_PERC = 0.15;
     private final JPanel panel = new JPanel();
-    private JComboBox<JButton> cbox;
+    private JComboBox<JButton> cbox = new JComboBox<>();
     private final JButton submit = new JButton("submit");
     private String selectedFilm;
 
@@ -57,7 +59,7 @@ public class SelectFilmImpl extends JFrame {
 
         //Add actionListener to submit button
         this.submit.addActionListener(e -> {
-            //metodo a cui passare il film(SelectFilmImpl.this.getSelectedFilm());
+            new BookingControllerImpl().searchRoom(SelectFilmImpl.this.getSelectedFilm());
             SelectFilmImpl.this.setVisible(false);
             //chiama gui sucessiva
         });
@@ -76,19 +78,17 @@ public class SelectFilmImpl extends JFrame {
     }
 
     private void insertFilmList() {
-        List<String> film = new FilmControllerImpl().addFilmList();
-        final JButton[] button = new JButton[film.size()];
+        final List<String> film = new FilmControllerImpl().returnTitle();
 
         for (int i = 0; i < film.size(); i++) {
-            button[i].setText(film.get(i));
-            button[i].addActionListener(e -> {
-                this.setSelectedFilm(button[i].getText());
+            final JButton button = new JButton(film.get(i));
+            button.addActionListener(e -> {
+                this.setSelectedFilm(button.getText());
                 this.submit.setEnabled(true);
             });
+            this.cbox.addItem(button);
         }
-
-        this.cbox = new JComboBox<>(button);
-        cbox.setSelectedItem(2);
+        cbox.setSelectedItem(null);
     }
 
     private void setSelectedFilm(final String selectedFilm) {
