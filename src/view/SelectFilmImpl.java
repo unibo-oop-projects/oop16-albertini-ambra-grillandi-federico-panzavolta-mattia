@@ -3,6 +3,7 @@ package view;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,7 +29,7 @@ public class SelectFilmImpl extends JFrame {
     private static final double WIDTH_PERC = 0.3;
     private static final double HEIGHT_PERC = 0.15;
     private final JPanel panel = new JPanel();
-    private JComboBox<JButton> cbox = new JComboBox<>();
+    private JComboBox<String> cbox;
     private final JButton submit = new JButton("submit");
     private String selectedFilm;
 
@@ -43,7 +44,7 @@ public class SelectFilmImpl extends JFrame {
         this.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
 
         //Set layout and background color for the panel
-        this.panel.setLayout(new BorderLayout());
+        this.panel.setLayout(new FlowLayout());
         this.panel.setBackground(Color.WHITE);
 
         //Set border of my panel
@@ -53,9 +54,9 @@ public class SelectFilmImpl extends JFrame {
         this.panel.setBorder(b2);
 
         //Insert the component to the panel
-        this.insertFilmList(); //VALUTA SE FAR RITORNARE AL METODO CBOX IN MODO DA INSERIRE IL METODO DENTRO L'ADD DI PANEL
-        this.panel.add(cbox, BorderLayout.CENTER);
-        this.panel.add(this.submit, BorderLayout.SOUTH);
+        this.insertFilmList();
+        this.panel.add(this.cbox);
+        this.panel.add(this.submit);
 
         //Add actionListener to submit button
         this.submit.addActionListener(e -> {
@@ -79,16 +80,26 @@ public class SelectFilmImpl extends JFrame {
 
     private void insertFilmList() {
         final List<String> film = new FilmControllerImpl().returnTitle();
+        /*final List<String> film = new ArrayList<>();
+        film.add(0, "Avatar");
+        film.add(1, "BoxOffice");
+        film.add(2, "Rocky");
+        film.add(3, "Rambo");
+        film.add(4, "Ava Addams: The Story");*/
+        final String[] jb = new String[film.size()];
 
         for (int i = 0; i < film.size(); i++) {
-            final JButton button = new JButton(film.get(i));
-            button.addActionListener(e -> {
-                this.setSelectedFilm(button.getText());
-                this.submit.setEnabled(true);
-            });
-            this.cbox.addItem(button);
+            jb[i] = film.get(i);
         }
-        cbox.setSelectedItem(null);
+
+        this.cbox = new JComboBox<>(jb);
+        this.cbox.addActionListener(e -> {
+            this.setSelectedFilm((String) cbox.getSelectedItem());
+            this.submit.setEnabled(true);
+        });
+
+        this.cbox.setBackground(Color.WHITE);
+        this.cbox.setSelectedItem(0);
     }
 
     private void setSelectedFilm(final String selectedFilm) {
