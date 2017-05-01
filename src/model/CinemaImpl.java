@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**@param <C>
- *            Specific user type
+ *            Specific cinema type
  */
 public class CinemaImpl<C> implements Cinema<C> {
 
