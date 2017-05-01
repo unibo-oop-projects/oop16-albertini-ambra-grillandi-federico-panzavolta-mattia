@@ -12,7 +12,7 @@ public interface CinemaBalance {
     double getTotBalance();
 
     /**
-     * @return the gain of the cinema considering how much is earned with the tickets saled.
+     * @return the gain of the cinema considering how much is earned with the tickets sold.
      */
     double getCinemaBoxOffice();
 
