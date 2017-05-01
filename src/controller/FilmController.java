@@ -42,8 +42,9 @@ public interface FilmController {
      * It is used to set the chosen film in the chosen room.
      * @param roomNumber the position of the room in the roomList.
      * @param title of the film chosen by the owner for the room.
+     * @throws TitleException if the title is not the one of a film in the film list.
      */
-    void setFilmInRoom(int roomNumber, String title);
+    void setFilmInRoom(int roomNumber, String title) throws TitleException;
 
     /**
      * @return the list of titles of all the movies bought by the cinema.

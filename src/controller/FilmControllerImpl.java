@@ -39,7 +39,8 @@ public class FilmControllerImpl implements FilmController {
     }
 
     @Override
-    public void setFilmInRoom(final int roomNumber, final String title) {
+    public void setFilmInRoom(final int roomNumber, final String title) throws TitleException {
+        Film film = this.findFilm(title);
         if (!this.addFilmList().get(roomNumber).is3DAllowed() && film.is3D()) {
             Film film2 = new FilmImpl(film.getName(), film.getLenght(),
                     film.getGenre(), film.isOver14(), !film.is3D(), film.getCost());
@@ -55,5 +56,20 @@ public class FilmControllerImpl implements FilmController {
                                               .map(film -> film.getName())
                                               .forEach(s -> titlesList.add(s));
         return titlesList;
+    }
+
+    /**
+     * It finds the film that has the title passed as argument.
+     * @param title the title of the film researched.
+     * @return the film.
+     * @throws IllegalArgumentException if the film with that title is not in the film list.
+     */
+    private Film findFilm(final String title) throws TitleException {
+        CreateCinema.getCinema().getFilmList().forEach(film -> {
+            if (film.getName().equals(title)) {
+                return film;
+            }
+        });
+        throw new TitleException();
     }
 }
