@@ -26,6 +26,7 @@ public interface FilmController {
 
     /**
      * It is used to buy a new movie and to insert it in the movie list of the cinema.
+     * @param roomNumber the position of the room in the roomList.
      * @param name of the movie.
      * @param length of the movie.
      * @param genre of the movie.
@@ -34,18 +35,19 @@ public interface FilmController {
      * @param cost of the movie for the cinema's owner that wants to buy it.
      * @throws NewFilmException if the film the owner wants to buy is already in the movie list.
      */
-    void buyNewFilm(String name, int length, String genre, 
+    void buyNewFilm(int roomNumber, String name, int length, String genre, 
             boolean over14, boolean threeDim, int cost) throws NewFilmException;
 
     /**
      * It is used to set the chosen film in the chosen room.
-     * @param room in which insert the film.
-     * @param film the film chosen by the owner for the room.
+     * @param roomNumber the position of the room in the roomList.
+     * @param title of the film chosen by the owner for the room.
+     * @throws TitleException if the title is not the one of a film in the film list.
      */
-    void setFilmInRoom(Room room, Film film);
+    void setFilmInRoom(int roomNumber, String title) throws TitleException;
 
     /**
      * @return the list of titles of all the movies bought by the cinema.
      */
-    List<String> returnTitle();
+    List<String> returnTitles();
 }

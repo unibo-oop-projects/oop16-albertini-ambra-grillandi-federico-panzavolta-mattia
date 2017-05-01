@@ -1,12 +1,12 @@
 package view;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Toolkit;
-import java.util.ArrayList;
+
 import java.util.List;
+
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -79,7 +79,7 @@ public class SelectFilmImpl extends JFrame {
     }
 
     private void insertFilmList() {
-        final List<String> film = new FilmControllerImpl().returnTitle();
+        final List<String> film = new FilmControllerImpl().returnTitles();
         /*final List<String> film = new ArrayList<>();
         film.add(0, "Avatar");
         film.add(1, "BoxOffice");

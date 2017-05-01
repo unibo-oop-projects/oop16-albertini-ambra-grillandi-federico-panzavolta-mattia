@@ -25,7 +25,7 @@ public class FilmControllerImpl implements FilmController {
     }
 
     @Override
-    public void buyNewFilm(final String name, final int length, 
+    public void buyNewFilm(final int roomNumber, final String name, final int length, 
             final String genre, final boolean over14, final boolean threeDim, final int cost) 
                     throws NewFilmException {
         Film newFilm = new FilmImpl(name, length, genre, over14, threeDim, cost);
@@ -35,24 +35,41 @@ public class FilmControllerImpl implements FilmController {
             }
         });
         CreateCinema.getCinema().buyFilm(newFilm);
+        this.setFilmInRoom(roomNumber, newFilm.getName());
     }
 
     @Override
-    public void setFilmInRoom(final Room room, final Film film) {
-        if (!room.is3DAllowed() && film.is3D()) {
+    public void setFilmInRoom(final int roomNumber, final String title) throws TitleException {
+        Film film = this.findFilm(title);
+        if (!this.addFilmList().get(roomNumber).is3DAllowed() && film.is3D()) {
             Film film2 = new FilmImpl(film.getName(), film.getLenght(),
                     film.getGenre(), film.isOver14(), !film.is3D(), film.getCost());
-            room.setFilm(film2);
+            this.addFilmList().get(roomNumber).setFilm(film2);
         }
-        room.setFilm(film);
+        this.addFilmList().get(roomNumber).setFilm(film);
     }
 
     @Override
-    public List<String> returnTitle() {
+    public List<String> returnTitles() {
         List<String> titlesList = new ArrayList<>();
         CreateCinema.getCinema().getFilmList().stream()
                                               .map(film -> film.getName())
                                               .forEach(s -> titlesList.add(s));
         return titlesList;
+    }
+
+    /**
+     * It finds the film that has the title passed as argument.
+     * @param title the title of the film researched.
+     * @return the film.
+     * @throws IllegalArgumentException if the film with that title is not in the film list.
+     */
+    private Film findFilm(final String title) throws TitleException {
+        CreateCinema.getCinema().getFilmList().forEach(film -> {
+            if (film.getName().equals(title)) {
+                return film;
+            }
+        });
+        throw new TitleException();
     }
 }
