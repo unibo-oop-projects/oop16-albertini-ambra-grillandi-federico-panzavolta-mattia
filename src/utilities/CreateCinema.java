@@ -1,6 +1,7 @@
 package utilities;
 
 import model.Balance;
+import model.BalanceImpl;
 import model.Cinema;
 import model.CinemaImpl;
 

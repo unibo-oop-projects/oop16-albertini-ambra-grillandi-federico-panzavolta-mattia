@@ -5,13 +5,21 @@ package controller;
  */
 public class DiscountControllerImpl implements DiscountController {
 
+    private Discount discount;
+
+    @Override
+    public Discount getDiscount() {
+        return this.discount;
+    }
+
     /**
      * It set the discount for the tickets.
      */
     @Override
     public void setDiscount(final int nTickets, final int nUnder14, final int nStudents) {
         // costruttore della classe innestata in BookingImpl
-        Discount dis = new Discount(nTickets, nUnder14, nStudents);
+        this.discount = new Discount(nTickets, nUnder14, nStudents);
+        /*return new BookingControllerImpl().setBooking(isOnline, nTickets, dis);*/
     }
 
     /**

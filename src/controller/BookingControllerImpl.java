@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import model.Booking;
+import model.BookingImpl;
 import model.Cinema;
 import model.Room;
 import model.RoomImpl;
@@ -29,8 +30,9 @@ public class BookingControllerImpl implements BookingController {
     }
 
     @Override
-    public double setBooking(final boolean isOnline, final int nTickets, final Discount dis) {
-        Booking booking = new BookingImpl(isOnline, this.BookedRoom, nTickets);
+    public double setBooking(final boolean isOnline, final int nTickets, final int nUnder14, final int nStudents) {
+        Discount dis = new DiscountControllerImpl().setDiscount(nTickets, nUnder14, nStudents);
+        Booking booking = new BookingImpl(isOnline, this.bookedRoom, nTickets);
         return booking.computePrice(dis);
     }
 
