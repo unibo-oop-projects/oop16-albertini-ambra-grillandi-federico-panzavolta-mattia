@@ -4,7 +4,6 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Toolkit;
-import java.awt.Window;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -54,12 +53,12 @@ public class OwnerMenu extends JFrame {
         //Add actionListner to the buttons
         this.roomManagment.addActionListener(e -> {
             this.setVisible(false);
-            //GUI sucessiva
+            new RoomManagment();
         });
 
         this.balance.addActionListener(e -> {
             this.setVisible(false);
-            //GUI sucessiva
+            new CinemaBalance();
         });
 
         this.booking.addActionListener(e -> {
