@@ -57,7 +57,7 @@ public class OwnerMenu extends JFrame {
         });
 
         this.balance.addActionListener(e -> {
-            this.setVisible(false);
+            this.setVisible(true);
             new CinemaBalance();
         });
 
