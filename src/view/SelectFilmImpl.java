@@ -79,7 +79,7 @@ public class SelectFilmImpl extends JFrame {
     }
 
     private void insertFilmList() {
-        final List<String> film = new FilmControllerImpl().returnTitle();
+        final List<String> film = new FilmControllerImpl().returnTitles();
         /*final List<String> film = new ArrayList<>();
         film.add(0, "Avatar");
         film.add(1, "BoxOffice");

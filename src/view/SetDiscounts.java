@@ -112,20 +112,20 @@ public class SetDiscounts extends JFrame {
         gbc.anchor = GridBagConstraints.LINE_START;
         this.panel.add(this.yearsError, gbc);
 
-        //Set position of component university
+        //Set position of component students
         gbc.gridx = 0;
         gbc.gridy = 2;
         gbc.insets = new Insets(DISTANCE * 3, 0, 0, DISTANCE * 2);
         gbc.anchor = GridBagConstraints.LINE_END;
         this.panel.add(this.students, gbc);
 
-        //Set position of component universityText
+        //Set position of component studentsText
         gbc.gridx = 1;
         gbc.gridy = 2;
         gbc.anchor = GridBagConstraints.LINE_START;
         this.panel.add(this.studentsText, gbc);
 
-        //Set position of component universityError
+        //Set position of component studentsError
         this.studentsError.setForeground(Color.RED);
         this.studentsError.setVisible(false);
         gbc.gridx = 2;
