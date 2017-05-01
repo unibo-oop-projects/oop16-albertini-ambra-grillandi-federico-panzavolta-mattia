@@ -48,5 +48,5 @@ public interface FilmController {
     /**
      * @return the list of titles of all the movies bought by the cinema.
      */
-    List<String> returnTitle();
+    List<String> returnTitles();
 }

@@ -49,7 +49,7 @@ public class FilmControllerImpl implements FilmController {
     }
 
     @Override
-    public List<String> returnTitle() {
+    public List<String> returnTitles() {
         List<String> titlesList = new ArrayList<>();
         CreateCinema.getCinema().getFilmList().stream()
                                               .map(film -> film.getName())
