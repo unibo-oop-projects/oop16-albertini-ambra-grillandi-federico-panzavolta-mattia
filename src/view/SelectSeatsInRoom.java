@@ -3,13 +3,10 @@ package view;
 import java.awt.Color;
 import java.awt.FlowLayout;
 
-import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
-import javax.swing.border.Border;
-import javax.swing.border.TitledBorder;
 
 import controller.ScreeningControllerImpl;
 
@@ -41,7 +38,10 @@ public class SelectSeatsInRoom extends JFrame {
         for (int i = 0; i < projection; i++) {
             final JRadioButton button = new JRadioButton("Serata n° " + (i + 1), false);
             button.setName(String.valueOf(i));
-            button.addActionListener(e -> this.setSelectedProjection(Integer.parseInt(button.getName())));
+            button.addActionListener(e -> {
+                this.setSelectedProjection(Integer.parseInt(button.getName()));
+                this.centerPanel();
+            });
             bg.add(button);
             panel.add(button);
         }
