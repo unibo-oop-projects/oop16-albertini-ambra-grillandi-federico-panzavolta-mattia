@@ -46,12 +46,12 @@ public class CinemaBalance extends JDialog {
         //Set layout and add components to it
         this.getContentPane().setLayout(new BorderLayout());
         this.setBalanceVariable();
-        final JPanel pannelloInterno = new JPanel();
-        this.getContentPane().add(pannelloInterno, BorderLayout.CENTER);
-        pannelloInterno.setLayout(new GridLayout(3, 1));
-        pannelloInterno.add(new JLabel("Balance: " + this.balance));
-        pannelloInterno.add(new JLabel("BoxOffice: " + this.boxOffice));
-        pannelloInterno.add(new JLabel("CinemaExpanse: " + this.cinemaExpanse));
+        final JPanel centralPanel = new JPanel();
+        this.getContentPane().add(centralPanel, BorderLayout.CENTER);
+        centralPanel.setLayout(new GridLayout(3, 1));
+        centralPanel.add(new JLabel("Balance: " + this.balance));
+        centralPanel.add(new JLabel("BoxOffice: " + this.boxOffice));
+        centralPanel.add(new JLabel("CinemaExpanse: " + this.cinemaExpanse));
 
         //Fix Setting of this JDialog
         this.setModal(true);

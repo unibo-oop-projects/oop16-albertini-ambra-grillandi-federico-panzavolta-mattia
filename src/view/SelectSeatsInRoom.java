@@ -1,13 +1,22 @@
 package view;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.List;
+import java.util.Map;
 
 import javax.swing.ButtonGroup;
+import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 
+import controller.DiscountControllerImpl;
 import controller.ScreeningControllerImpl;
 
 /**
@@ -21,7 +30,7 @@ public class SelectSeatsInRoom extends JFrame {
     private int selectedProjection;
     private final JPanel panel = new JPanel();
 
-    public SelectSeatsInRoom(final int selectedRoom) {
+    public SelectSeatsInRoom(final int selectedRoom) { // deve passarmi anche il numero di posti selezionati oppure richiamo un metodo apposta
         this.panel.add(this.northPanel(selectedRoom));
 
         //Fix last setting
@@ -33,7 +42,41 @@ public class SelectSeatsInRoom extends JFrame {
     }
 
     private JPanel centerPanel() {
-        
+        //Create the central panel
+        final JPanel centralPanel = new JPanel();
+
+        //Ottengo la lista di mappe di posti per ogni serata con un metodo che non so e salvo in una variabile
+        final Map<String, List<Boolean>> selectedProjection = null; //= Metodo da cui ottengo la lista.get(this.selectedProjection);
+        final int x = selectedProjection.size();
+        final int y = selectedProjection.get(selectedProjection.keySet().iterator().next()).size();
+        centralPanel.setLayout(new GridLayout(x, y));
+
+        for (final Map.Entry<String, List<Boolean>> entry : selectedProjection.entrySet()) {
+            final String fila = new String("F" + entry/*.getKey()*/);
+            for (int i = 0; i < y; i++) {
+                final JButton button = new JButton(fila + "\nP" + i);
+                button.setForeground(Color.WHITE);
+                if (entry.getValue().get(i).booleanValue()) {
+                    button.addActionListener(new ActionListener() {
+
+                        @Override
+                        public void actionPerformed(final ActionEvent arg0) {
+                            final List<Boolean> newValue = entry.getValue();
+                            newValue.set(i, !newValue.get(i).booleanValue());
+                            if (!newValue.get(i).booleanValue()) {
+                                button.setForeground(Color.RED);
+                            } else {
+                                button.setForeground(Color.WHITE);
+                            }
+                            entry.setValue(newValue);
+                        }
+                    });
+                } else {
+                    button.setEnabled(false);
+                }
+                centralPanel.add(button);
+            }
+        }
     }
 
     private JPanel northPanel(final int selectedRoom) {
