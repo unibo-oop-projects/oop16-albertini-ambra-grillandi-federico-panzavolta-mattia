@@ -18,10 +18,10 @@ public class SelectSeatsInRoom extends JFrame {
     private static final long serialVersionUID = 7378179324290462602L;
     private static final double WIDTH_PERC = 0.5;
     private static final double HEIGHT_PERC = 0.5;
+    private int selectedProjection;
     private final JPanel panel = new JPanel();
 
     public SelectSeatsInRoom(final int selectedRoom) {
-        
     }
 
     private JPanel northPanel(final int selectedRoom) {
@@ -33,9 +33,9 @@ public class SelectSeatsInRoom extends JFrame {
         panel.setBackground(Color.WHITE);
 
         //Insert one button for each projection in panel
-        final int projection = /*new ScreeningControllerImpl().getScreeningList().get(selectedRoom)*/2;
+        final int numProjections = /*new ScreeningControllerImpl().getScreeningList().get(selectedRoom)*/2;
         final ButtonGroup bg = new ButtonGroup();
-        for (int i = 0; i < projection; i++) {
+        for (int i = 0; i < numProjections; i++) {
             final JRadioButton button = new JRadioButton("Serata n° " + (i + 1), false);
             button.setName(String.valueOf(i));
             button.addActionListener(e -> {
@@ -47,6 +47,11 @@ public class SelectSeatsInRoom extends JFrame {
         }
         return panel;
     }
+
+    private void setSelectedProjection(final int selectedProjection) {
+        this.selectedProjection = selectedProjection;
+    }
+
     public static void main(String[] args) {
     }
 
