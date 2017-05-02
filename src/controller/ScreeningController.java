@@ -18,8 +18,9 @@ public interface ScreeningController {
     /**
      * 
      * It sets the position of the seats in the room for all the screenings.
+     * @param maps a new list with the position of the seats created after booking other seats.
      */
-    void setSeatsPosition();
+    void setSeatsPosition(List<List<Map<String, List<Boolean>>>> maps);
 
     /**
      * 
