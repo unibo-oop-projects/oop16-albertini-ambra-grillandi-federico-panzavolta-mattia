@@ -38,7 +38,9 @@ public class ScreeningControllerImpl implements ScreeningController {
     }
 
     @Override
-    public void setSeatsPosition() {
+    public void setSeatsPosition(final List<List<Map<String, List<Boolean>>>> maps) {
+        this.seatsPosition = maps;
+        /* Nel caso serva per un altro metodo
         List<Room> roomList = CreateCinema.getCinema().getRoomList();
         List<Map<String, List<Boolean>>> screenings = new ArrayList<>();
         roomList.forEach(room -> {
@@ -46,7 +48,7 @@ public class ScreeningControllerImpl implements ScreeningController {
                 screenings.add(getSeatsMap(room));
             }
             this.seatsPosition.add(screenings);
-        });
+        });*/
     }
 
     @Override 
