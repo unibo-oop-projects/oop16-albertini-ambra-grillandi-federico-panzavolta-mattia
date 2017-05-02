@@ -22,6 +22,18 @@ public class SelectSeatsInRoom extends JFrame {
     private final JPanel panel = new JPanel();
 
     public SelectSeatsInRoom(final int selectedRoom) {
+        this.panel.add(this.northPanel(selectedRoom));
+
+        //Fix last setting
+        this.setTitle("Select Seats");
+        this.setLocationRelativeTo(null);
+        this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+        this.getContentPane().add(this.panel);
+        this.setVisible(true);
+    }
+
+    private JPanel centerPanel() {
+        
     }
 
     private JPanel northPanel(final int selectedRoom) {
@@ -40,7 +52,7 @@ public class SelectSeatsInRoom extends JFrame {
             button.setName(String.valueOf(i));
             button.addActionListener(e -> {
                 this.setSelectedProjection(Integer.parseInt(button.getName()));
-                this.centerPanel();
+                //this.centerPanel();
             });
             bg.add(button);
             panel.add(button);
@@ -50,9 +62,11 @@ public class SelectSeatsInRoom extends JFrame {
 
     private void setSelectedProjection(final int selectedProjection) {
         this.selectedProjection = selectedProjection;
+        System.out.println(this.selectedProjection);
     }
 
     public static void main(String[] args) {
+        new SelectSeatsInRoom(0);
     }
 
 }
