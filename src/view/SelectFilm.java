@@ -23,7 +23,7 @@ import controller.FilmControllerImpl;
  * The view for the selection of movie to watch.
  *
  */
-public class SelectFilmImpl extends JFrame {
+public class SelectFilm extends JFrame {
 
     private static final long serialVersionUID = 1273760231184206216L;
     private static final double WIDTH_PERC = 0.3;
@@ -36,7 +36,7 @@ public class SelectFilmImpl extends JFrame {
     /**
      * Build a new GUI for choose the movie to watch.
      */
-    public SelectFilmImpl() {
+    public SelectFilm() {
         super();
 
         //Set dimension of the window
@@ -60,8 +60,8 @@ public class SelectFilmImpl extends JFrame {
 
         //Add actionListener to submit button
         this.submit.addActionListener(e -> {
-            new BookingControllerImpl().searchRoom(SelectFilmImpl.this.getSelectedFilm());
-            SelectFilmImpl.this.setVisible(false);
+            new BookingControllerImpl().searchRoom(SelectFilm.this.getSelectedFilm());
+            SelectFilm.this.setVisible(false);
             //chiama gui sucessiva
         });
 
@@ -107,6 +107,6 @@ public class SelectFilmImpl extends JFrame {
     }
 
     public static void main(final String... args) {
-        new SelectFilmImpl();
+        new SelectFilm();
     }
 }
