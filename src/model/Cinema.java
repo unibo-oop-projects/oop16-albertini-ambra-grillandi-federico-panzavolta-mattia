@@ -4,11 +4,8 @@ import java.util.List;
 
 /**
  * This interface represents a cinema.
- * 
- * @param <C>
- *            Specific cinema type
  */
-public interface Cinema<C> {
+public interface Cinema {
 
      /**
      * 
@@ -17,7 +14,7 @@ public interface Cinema<C> {
      *
      *  remove a film from the list.
      */
-    void removeFilm(C film);
+    void removeFilm(Film film);
 
      /**
      * @param film
@@ -25,7 +22,7 @@ public interface Cinema<C> {
      *
      *  add a film in the list.
      */
-    void buyFilm(C film);
+    void buyFilm(Film film);
 
      /**
      *  add a film to watch in a room.
@@ -37,13 +34,13 @@ public interface Cinema<C> {
      * 
      * @return the list of film bought by the director.
      */
-    List<C> getFilmList();
+    List<Film> getFilmList();
 
      /**
      * Return a list of rooms.
      * 
      * @return the list of rooms inside the cinema.
      */
-    List<C> getRoomList();
+    List<Room> getRoomList();
 
 }

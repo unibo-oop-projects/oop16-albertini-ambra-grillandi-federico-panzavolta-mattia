@@ -12,7 +12,7 @@ public interface Room {
      * 
      * @return this film details
      */
-    String getFilm();
+    Film getFilm();
 
     /**
      *  set the film in the room.
@@ -36,6 +36,6 @@ public interface Room {
      * 
      * @return the number of seats in this room.
      */
-    int seats();
+    int getSeats();
 
 }

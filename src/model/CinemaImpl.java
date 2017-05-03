@@ -3,23 +3,31 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-/**@param <C>
- *            Specific cinema type
- */
-public class CinemaImpl<C> implements Cinema<C> {
+
+public class CinemaImpl implements Cinema {
 
 
-    private final List<C> rooms = new ArrayList<>();
-    private final List<C> films = new ArrayList<>();
+    private final List<Room> rooms = new ArrayList<>();
+    private final List<Film> films = new ArrayList<>();
+    private static final int MIN_ROOMS = 2;
+    private static final int MAX_ROOMS = 8;
+
+    private final int nRooms;
+
+    public CinemaImpl(int final nRooms) {
+        if (nRooms > MIN_ROOMS && nRooms < MAX_ROOMS) {
+            nRooms = this.nRooms;
+        }
+    }
 
     @Override
-    public void removeFilm(final C film) {
+    public void removeFilm(final Film film) {
        this.films.remove(this.films.indexOf(film));
 
     }
 
     @Override
-    public void buyFilm(final C film) {
+    public void buyFilm(final Film film) {
        this.films.add(film);
 
     }
@@ -30,12 +38,12 @@ public class CinemaImpl<C> implements Cinema<C> {
     }
 
     @Override
-    public List<C> getFilmList() {
+    public List<Film> getFilmList() {
         return this.films;
     }
 
     @Override
-    public List<C> getRoomList() {
+    public List<Room> getRoomList() {
         return this.rooms;
     }
 

@@ -1,6 +1,16 @@
 package model;
 
-public class BookingImpl implements Booking{
+public class BookingImpl implements Booking {
+
+    private Boolean online;
+    private int nTickets;
+
+    public BookingImpl(Boolean online, Room room, int nTickets) {
+        online = this.online;
+        room = this.room;
+        nTickets = this.nTickets;
+
+    }
 
     @Override
     public Boolean setOnline() {
