@@ -91,6 +91,11 @@ public class ScreeningControllerImpl implements ScreeningController {
         return this.nSeats;
     }
 
+    @Override
+    public List<Map<String, List<Boolean>>> getScreeningListForRoom(final int pos) {
+        return this.seatsPosition.get(pos);
+    }
+
     private Map<String, List<Boolean>> getSeatsMap(final Room room) {
         //TODO
         return null;

@@ -58,4 +58,12 @@ public interface ScreeningController {
      * @return the number of empty seats for each screening.
      */
     List<List<Integer>> getNSeats();
+
+    /**
+     * It is used to return at the user the screenings for a specified room.
+     * @param pos the room in which they want to book seats.
+     * @return the list of screenings for that room.
+     */
+    List<Map<String, List<Boolean>>> getScreeningListForRoom(int pos);
+
 }
