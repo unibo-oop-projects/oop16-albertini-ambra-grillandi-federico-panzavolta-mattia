@@ -54,7 +54,7 @@ public class CinemaBalance extends JDialog {
         centralPanel.add(new JLabel("CinemaExpanse: " + this.cinemaExpanse));
 
         //Fix Setting of this JDialog
-        this.setModal(true);
+        this.setModalityType(JDialog.DEFAULT_MODALITY_TYPE);
         this.setTitle("Cinema Balance");
         this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         this.setLocationRelativeTo(null);
