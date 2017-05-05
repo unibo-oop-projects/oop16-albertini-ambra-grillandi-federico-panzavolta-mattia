@@ -10,9 +10,9 @@ import controller.SetUserImpl;
  * An extension of SetPassword for setting the owner's password.
  */
 public class SetOwnerPassword extends SetPassword {
-    private static final String TITLE = "Set password for the owner";
 
     private static final long serialVersionUID = -4567583918142918752L;
+    private static final String TITLE = "Set password for the owner";
 
     /**
      * Build a GUI to set a password for the owner.
