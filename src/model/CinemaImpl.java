@@ -12,12 +12,13 @@ public class CinemaImpl implements Cinema {
     private static final int MIN_ROOMS = 2;
     private static final int MAX_ROOMS = 8;
 
-    private final int nRooms;
+    private int nRooms;
 
-    public CinemaImpl(int final nRooms) {
-        if (nRooms > MIN_ROOMS && nRooms < MAX_ROOMS) {
-            nRooms = this.nRooms;
+    public CinemaImpl(int nRooms) {
+        if (nRooms < MIN_ROOMS || nRooms > MAX_ROOMS) {
+            throw new IllegalArgumentException();
         }
+        this.nRooms = nRooms;
     }
 
     @Override
