@@ -62,7 +62,7 @@ public class StartingView extends JFrame {
 
         //Add actionListner to the two button
         this.owner.addActionListener(e -> {
-            new SetPassword();
+            new SetOwnerPassword();
         });
 
         this.client.addActionListener(e -> {
@@ -77,10 +77,6 @@ public class StartingView extends JFrame {
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.getContentPane().add(this.panel);
         this.setVisible(true);
-    }
-
-    private void verifyIdentity() {
-        
     }
 
     public static void main(final String... args) {

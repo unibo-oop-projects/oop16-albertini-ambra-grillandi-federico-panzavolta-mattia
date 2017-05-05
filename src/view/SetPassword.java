@@ -3,7 +3,6 @@ package view;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
@@ -12,17 +11,13 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 
-import controller.PasswordException;
-import controller.SetUserImpl;
-
 /**
- * The GUI to initialize the owner's password.
+ * The Abstract class to initialize passwords.
  */
-public class SetPassword extends JDialog {
+public abstract class SetPassword extends JDialog {
 
     private static final long serialVersionUID = -7992526992229229393L;
     private static final String ERROR_MESSAGE = "Invalid Imput";
-    private static final String TITLE = "Set password for the owner";
 
     private final JLabel textOne = new JLabel("Enter password:");
     private final JLabel textTwo = new JLabel("Re-enter password:");
@@ -36,13 +31,12 @@ public class SetPassword extends JDialog {
     private final JButton submit = new JButton("submit");
 
     /**
-     * Build the standard GUI.
+     * Build the standard GUI to set passwords.
+     * This constructor is without the application of method setVisible;
+     * if you want your extension of this GUI became visible, call that method.
      */
     public SetPassword() {
         super();
-
-        //Set dialog's title
-        this.setTitle(TITLE);
 
         //Set layout and background color for the dialog
         this.setLayout(new BorderLayout());
@@ -60,27 +54,28 @@ public class SetPassword extends JDialog {
         this.setModalityType(JDialog.DEFAULT_MODALITY_TYPE);
         this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         this.setLocationRelativeTo(null);
-        this.setVisible(true);
     }
 
-    private ActionListener listenerForSubmit() {
-        return new ActionListener() {
-
-            @Override
-            public void actionPerformed(final ActionEvent arg0) {
-                if (password.getPassword() == verifyPassword.getPassword()) {
-                    try {
-                        new SetUserImpl().ownerPassword(new String(password.getPassword()));
-                        setVisible(false);
-                    } catch (PasswordException e) {
-                        passwordNotCorrect();
-                    }
-                } else {
-                    passwordNotCorrect();
-                }
-            }
-        };
+    /**
+     * @return the verifyPassword
+     */
+    public JPasswordField getVerifyPassword() {
+        final JPasswordField copyPassword = this.verifyPassword;
+        return copyPassword;
     }
+
+    /**
+     * @return the password
+     */
+    public JPasswordField getPassword() {
+        final JPasswordField copyPassword = this.password;
+        return copyPassword;
+    }
+
+    /**
+     * @return the ActionListener for the submit button
+     */
+    protected abstract ActionListener listenerForSubmit();
 
     private JPanel centralPanel() {
         final JPanel centralPanel = new JPanel();
@@ -105,14 +100,13 @@ public class SetPassword extends JDialog {
         return centralPanel;
     }
 
-    private void passwordNotCorrect() {
-        this.password.setText(null);
-        this.verifyPassword.setText(null);
+    /**
+     * This method set null the JPasswordText area and set true the error message, if the passwords is not equally.
+     */
+    protected void passwordNotCorrect() {
+        this.getPassword().setText(null);
+        this.getVerifyPassword().setText(null);
         this.passwordError.setVisible(true);
         this.verifyPasswordError.setVisible(true);
-    }
-
-    public static void main(String[] args) {
-        new SetPassword();
     }
 }
