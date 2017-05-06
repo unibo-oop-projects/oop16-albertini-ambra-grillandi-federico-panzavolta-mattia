@@ -17,7 +17,7 @@ public class RoomImpl implements Room {
     private static final int FILM_LENGHT_FOR_SCREENING = 150;
 
     private String roomName;
-    private int seats;
+    private final int seats;
     private int nScreenings;
     private int rows;
     private final List<Film> filmsScreened;
@@ -36,19 +36,16 @@ public class RoomImpl implements Room {
 
     @Override
     public List<Film> getFilm() {
-		return this.filmsScreened;
+        return this.filmsScreened;
     }
 
     @Override
     public void setFilm(final Film film) {
-    	
-    	
-
+        this.filmsScreened.add(film);
     }
 
     @Override
     public void setScreening() {
-    	
 
     }
 

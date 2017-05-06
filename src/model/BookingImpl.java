@@ -1,9 +1,16 @@
 package model;
 
+/**
+ * 
+ * This is an implementation of {@link model.Booking}.
+ * 
+ */
 public class BookingImpl implements Booking {
+
 
     private Boolean online;
     private int nTickets;
+    private Room room;
 
     public BookingImpl(Boolean online, Room room, int nTickets) {
         online = this.online;
@@ -24,12 +31,12 @@ public class BookingImpl implements Booking {
 
     @Override
     public int computePrice() {
-        return 0;
+        
     }
 
     @Override
     public Boolean isFull() {
-        return null;
+        return true;
     }
 
 }

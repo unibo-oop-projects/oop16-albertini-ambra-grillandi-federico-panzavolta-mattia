@@ -32,7 +32,7 @@ public interface Balance {
      * 
      * @return the calculated the box office
      */
-    int incBoxOffice();
+    void incBoxOffice(int nTickets);
 
     /**
      * Calculate the cost of the film.
