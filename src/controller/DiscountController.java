@@ -6,7 +6,7 @@ package controller;
  */
 public interface DiscountController {
     /**
-     * It set the discount for the tickets.
+     * It sets the discount for the tickets.
      * @param nTickets the number of the tickets that he/she wants to book.
      * @param nUnder14 the number of the people who want to go to the cinema that are under 14.
      * @param nStudents the number of students who want to go to the cinema.

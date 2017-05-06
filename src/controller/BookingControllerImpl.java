@@ -16,13 +16,15 @@ import utilities.CreateCinema;
  */
 public class BookingControllerImpl implements BookingController {
 
-    private Room bookedRoom = new RoomImpl();
+    // The room in which they want to book the film.
+    private Room bookedRoom;
 
     @Override
     public void searchRoom(final String filmTitle) throws IllegalArgumentException {
         List<Room> roomList = CreateCinema.getCinema().getRoomList();
         roomList.forEach(room -> {
-            if (room.getFilm()/*.getName()*/.equals(filmTitle)) {
+            // The room with the film "filmTitle" is saved in the field bookedRoom.
+            if (room.getFilm().getName().equals(filmTitle)) {
                 this.bookedRoom = room;
             }
         });
@@ -31,7 +33,9 @@ public class BookingControllerImpl implements BookingController {
 
     @Override
     public double setBooking(final boolean isOnline, final int nTickets, final int nUnder14, final int nStudents) {
-        Discount dis = new DiscountControllerImpl().setDiscount(nTickets, nUnder14, nStudents);
+        // Creation of the discount for this booking.
+    	Discount dis = new DiscountControllerImpl().setDiscount(nTickets, nUnder14, nStudents);
+    	// Creation of the booking.
         Booking booking = new BookingImpl(isOnline, this.bookedRoom, nTickets);
         return booking.computePrice(dis);
     }
