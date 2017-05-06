@@ -11,7 +11,11 @@ import model.CinemaImpl;
  */
 public final class CreateCinema {
 
-    private static Cinema multiplexCinema = new CinemaImpl();
+    /**
+     * It is the number of rooms that the cinema will contain.
+     */
+    private static final int N_ROOM = 4;
+    private static Cinema multiplexCinema = new CinemaImpl(N_ROOM);
     private static Owner owner = new OwnerImpl();
     private static Balance balance = new BalanceImpl();
 
