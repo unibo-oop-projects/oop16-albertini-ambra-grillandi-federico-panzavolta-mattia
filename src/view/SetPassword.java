@@ -52,7 +52,7 @@ public abstract class SetPassword extends JDialog {
         //Fix last setting
         this.pack();
         this.setModalityType(JDialog.DEFAULT_MODALITY_TYPE);
-        this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        this.setDefaultCloseOperation(DISPOSE_ON_CLOSE); //DO_NOTHING_ON_CLOSE
         this.setLocationRelativeTo(null);
     }
 
@@ -60,16 +60,14 @@ public abstract class SetPassword extends JDialog {
      * @return the verifyPassword
      */
     public JPasswordField getVerifyPassword() {
-        final JPasswordField copyPassword = this.verifyPassword;
-        return copyPassword;
+        return this.verifyPassword;
     }
 
     /**
      * @return the password
      */
     public JPasswordField getPassword() {
-        final JPasswordField copyPassword = this.password;
-        return copyPassword;
+        return this.password;
     }
 
     /**

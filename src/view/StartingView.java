@@ -9,8 +9,11 @@ import java.awt.Window;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JPasswordField;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
@@ -26,6 +29,7 @@ public class StartingView extends JFrame {
     private static final int TEXT_DIMENSION = 14;
     private final JPanel panel = new JPanel();
     private final JButton owner = new JButton("Owner");
+    private final JButton staff = new JButton("Staff");
     private final JButton client = new JButton("Client");
 
     /**
@@ -38,36 +42,41 @@ public class StartingView extends JFrame {
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
 
-        //Set layout and background color for the panel
-        this.panel.setLayout(new FlowLayout());
+        //Set background color for the panel
         this.panel.setBackground(Color.WHITE);
 
         //Set border of my panel
         final Border b1 = BorderFactory.createLineBorder(Color.black);
-        final Border b2 = BorderFactory.createTitledBorder(b1, "Who you are? Owner or Client?",
+        final Border b2 = BorderFactory.createTitledBorder(b1, "Who you are? Owner, Staff or Client?",
                 TitledBorder.CENTER, TitledBorder.TOP);
         this.panel.setBorder(b2);
 
-        //Add the two buttons to panel
+        //Add the three buttons to panel
         this.panel.add(this.owner);
+        this.panel.add(this.staff);
         this.panel.add(this.client);
 
         //Set details for each button
-        this.owner.setFont(new Font("Owner", Font.ITALIC, TEXT_DIMENSION));
+        final Font button = new Font("Button", Font.ITALIC, TEXT_DIMENSION);
+        this.owner.setFont(button);
         this.owner.setToolTipText("Click here if you are the owner and want to manage the cinema");
-        this.owner.setForeground(Color.BLACK);
-        this.client.setFont(new Font("Client", Font.ITALIC, TEXT_DIMENSION));
+        this.staff.setFont(button);
+        this.staff.setToolTipText("Click here if you are a memeber of the staff and want to sell tickets");
+        this.client.setFont(button);
         this.client.setToolTipText("Click here if you want to book tickets for a specific movie");
-        this.client.setForeground(Color.BLACK);
 
-        //Add actionListner to the two button
+        //Add actionListner to the three button
         this.owner.addActionListener(e -> {
-            new SetOwnerPassword();
+            this.verifyPassword();
+        });
+
+        this.staff.addActionListener(e -> {
+            this.verifyPassword();
         });
 
         this.client.addActionListener(e -> {
             this.setVisible(false);
-            new SetDiscounts();
+            new SetDiscounts(true);
         });
 
         //Fix last setting
@@ -77,6 +86,35 @@ public class StartingView extends JFrame {
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.getContentPane().add(this.panel);
         this.setVisible(true);
+
+        new SetOwnerPassword();
+        new SetStaffPassword();
+    }
+
+    private JDialog verifyPassword() {
+        final JDialog dialog = new JDialog();
+        final JLabel text = new JLabel("Insert the correct password:");
+        final JPasswordField password = new JPasswordField(15);
+        final JLabel errorMessage = new JLabel("Invalid Imput");
+
+        //Set dimension and background color
+        dialog.pack();
+        dialog.setBackground(Color.WHITE);
+
+        //Set errorMessage's setting
+        errorMessage.setForeground(Color.RED);
+        errorMessage.setVisible(false);
+
+        //Add component to dialog
+        dialog.add(text);
+        dialog.add(password);
+        dialog.add(errorMessage);
+
+        //Fix last setting
+        dialog.setTitle("Enter the correct password");
+        dialog.setLocationRelativeTo(null);
+        dialog.setDefaultCloseOperation(DISPOSE_ON_CLOSE); //DO_NOTHING_ON_CLOSE
+        dialog.setVisible(true);
     }
 
     public static void main(final String... args) {
