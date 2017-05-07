@@ -29,7 +29,7 @@ public class RoomManagment extends JFrame {
 
     private static final long serialVersionUID = -3605077778726372444L;
     private static final double WIDTH_PERC = 0.5;
-    private static final double HEIGHT_PERC = 0.5;
+    private static final double HEIGHT_PERC = 0.4;
     private static final int ROWS = 5;
     private static final int COLS = 3;
     private static final String ERROR_MESSAGE = "Invalid Imput";
@@ -78,7 +78,6 @@ public class RoomManagment extends JFrame {
 
         //Fix last setting
         this.setTitle("Manage Cinema");
-        this.pack();
         this.setLocationRelativeTo(null);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.getContentPane().add(this.panel);
@@ -126,12 +125,14 @@ public class RoomManagment extends JFrame {
         //Insert JRadioButton Yes of Over14
         final JRadioButton b1 = new JRadioButton("Yes", false);
         b1.addActionListener(e -> this.isOver14 = true);
+        b1.setBackground(Color.WHITE);
         bgOver14.add(b1);
         panel.add(b1);
 
         //Insert JRadioButton No of Over14
         final JRadioButton b2 = new JRadioButton("No", true);
         b2.addActionListener(e -> this.isOver14 = false);
+        b2.setBackground(Color.WHITE);
         bgOver14.add(b2);
         panel.add(b2);
 
@@ -144,11 +145,14 @@ public class RoomManagment extends JFrame {
         //Insert JRadioButton Yes of threeDim
         final JRadioButton b3 = new JRadioButton("Yes", false);
         b3.addActionListener(e -> this.is3D = true);
+        b3.setBackground(Color.WHITE);
+        bg3D.add(b3);
         panel.add(b3);
 
         //Insert JRadioButton No of threeDim
         final JRadioButton b4 = new JRadioButton("No", true);
         b4.addActionListener(e -> this.is3D = false);
+        b4.setBackground(Color.WHITE);
         bg3D.add(b4);
         panel.add(b4);
 
