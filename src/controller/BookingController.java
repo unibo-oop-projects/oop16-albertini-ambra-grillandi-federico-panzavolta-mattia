@@ -1,5 +1,7 @@
 package controller;
 
+import model.Room;
+
 /**
  * It is the interface used to book seats in the cinema.
  *
@@ -23,4 +25,10 @@ public interface BookingController {
      * @return the total price of the booking.
      */
     double setBooking(boolean isOnline, int nTickets, int nUnder14, int nStudents);
+
+    /**
+     * It gets the value of the field bookedRoom.
+     * @return the booked room.
+     */
+    Room getBookedRoom();
 }

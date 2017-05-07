@@ -40,4 +40,9 @@ public class BookingControllerImpl implements BookingController {
         return booking.computePrice(dis);
     }
 
+    @Override
+    public Room getBookedRoom() {
+        return this.bookedRoom;
+    }
+
 }
