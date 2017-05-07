@@ -3,17 +3,14 @@ package view;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
+import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
-import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -23,6 +20,7 @@ import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
 import controller.FilmControllerImpl;
+import utilities.Genre;
 
 /**
  * This is the GUI for change a movie into a room.
@@ -32,10 +30,13 @@ public class RoomManagment extends JFrame {
     private static final long serialVersionUID = -3605077778726372444L;
     private static final double WIDTH_PERC = 0.5;
     private static final double HEIGHT_PERC = 0.5;
-    private static final int DISTANCE = 5;
+    private static final int ROWS = 5;
+    private static final int COLS = 3;
     private static final String ERROR_MESSAGE = "Invalid Imput";
+    private JComboBox<Genre> cbox;
     private int selectedRoom;
     private String selectedFilm;
+    private Genre selectedGenre;
     private boolean is3D;
     private boolean isOver14;
 
@@ -48,16 +49,11 @@ public class RoomManagment extends JFrame {
     private final JLabel lengthError = new JLabel(ERROR_MESSAGE);
 
     private final JLabel genre = new JLabel("Film's genre:");
-    private final JTextField genreText = new JTextField(15);
     private final JLabel genreError = new JLabel(ERROR_MESSAGE);
 
-    private final JLabel over14 = new JLabel("Film is over14?:"); //usa JRadioButton
+    private final JLabel over14 = new JLabel("Film is over14?:");
 
-    private final JLabel threeDim = new JLabel("Film is 3D?:"); //usa JRadioButton
-
-    private final JLabel cost = new JLabel("Film's cost (Integer number):");
-    private final JTextField costText = new JTextField(12);
-    private final JLabel costError = new JLabel(ERROR_MESSAGE);
+    private final JLabel threeDim = new JLabel("Film is 3D?:");
 
     private final JPanel panel = new JPanel();
 
@@ -82,6 +78,7 @@ public class RoomManagment extends JFrame {
 
         //Fix last setting
         this.setTitle("Manage Cinema");
+        this.pack();
         this.setLocationRelativeTo(null);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.getContentPane().add(this.panel);
@@ -99,153 +96,86 @@ public class RoomManagment extends JFrame {
         panel.setBorder(border);
 
         //Set layout and background color for the panel
-        panel.setLayout(new GridBagLayout());
+        panel.setLayout(new GridLayout(ROWS, COLS));
         panel.setBackground(Color.WHITE);
 
-        //Set the Component's position in GridBagLayout
-        final GridBagConstraints gbc = new GridBagConstraints();
+        //Insert components for setting name
+        panel.add(this.name);
+        panel.add(this.nameText);
+        panel.add(this.nameError);
 
-        //Set position of component name
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        gbc.anchor = GridBagConstraints.LINE_END;
-        gbc.insets = new Insets(DISTANCE, 0, 0, DISTANCE * 2);
-        panel.add(this.name, gbc);
-
-        //Set position of component nameText
-        gbc.gridx = 1;
-        gbc.gridy = 0;
-        gbc.anchor = GridBagConstraints.LINE_START;
-        panel.add(this.nameText, gbc);
-
-        //Set position of component nameError
+        //Fix nameError's setting
         this.nameError.setForeground(Color.RED);
         this.nameError.setVisible(false);
-        gbc.gridx = 2;
-        gbc.gridy = 0;
-        gbc.anchor = GridBagConstraints.LINE_START;
-        panel.add(this.nameError, gbc);
 
-        //Set position of component length
-        gbc.gridx = 0;
-        gbc.gridy = 1;
-        gbc.insets = new Insets(DISTANCE * 3, 0, 0, DISTANCE * 2);
-        gbc.anchor = GridBagConstraints.LINE_END;
-        panel.add(this.length, gbc);
+        //Insert components for setting length
+        panel.add(this.length);
+        panel.add(this.lengthText);
+        panel.add(this.lengthError);
 
-        //Set position of component lengthText
-        gbc.gridx = 1;
-        gbc.gridy = 1;
-        gbc.anchor = GridBagConstraints.LINE_START;
-        panel.add(this.lengthText, gbc);
-
-        //Set position of component lengthError
+        //Fix lengthError's setting
         this.lengthError.setForeground(Color.RED);
         this.lengthError.setVisible(false);
-        gbc.gridx = 2;
-        gbc.gridy = 1;
-        gbc.anchor = GridBagConstraints.LINE_START;
-        panel.add(this.lengthError, gbc);
 
-        //Set position of component genre
-        gbc.gridx = 0;
-        gbc.gridy = 2;
-        gbc.insets = new Insets(DISTANCE * 3, 0, 0, DISTANCE * 2);
-        gbc.anchor = GridBagConstraints.LINE_END;
-        panel.add(this.genre, gbc);
-
-        //Set position of component genreText
-        gbc.gridx = 1;
-        gbc.gridy = 2;
-        gbc.anchor = GridBagConstraints.LINE_START;
-        panel.add(this.genreText, gbc);
-
-        //Set position of component genreError
-        this.genreError.setForeground(Color.RED);
-        this.genreError.setVisible(false);
-        gbc.gridx = 2;
-        gbc.gridy = 2;
-        gbc.anchor = GridBagConstraints.LINE_START;
-        panel.add(this.genreError, gbc);
-
-        //Set position of component over14
-        gbc.gridx = 0;
-        gbc.gridy = 3;
-        gbc.anchor = GridBagConstraints.LINE_END;
-        gbc.insets = new Insets(DISTANCE, 0, 0, DISTANCE * 2);
-        panel.add(this.over14, gbc);
+        //Insert component over14
+        panel.add(this.over14);
 
         //Create ButtonGroup for Over14
         final ButtonGroup bgOver14 = new ButtonGroup();
 
-        //Set position of JRadioButton Yes of Over14
+        //Insert JRadioButton Yes of Over14
         final JRadioButton b1 = new JRadioButton("Yes", false);
-        b1.addActionListener(e -> this.setOver14(true));
+        b1.addActionListener(e -> this.isOver14 = true);
         bgOver14.add(b1);
-        gbc.gridx = 1;
-        gbc.gridy = 3;
-        gbc.anchor = GridBagConstraints.LINE_END;
-        panel.add(b1, gbc);
+        panel.add(b1);
 
-        //Set position of JRadioButton No of Over14
-        final JRadioButton b2 = new JRadioButton("No", false);
-        b2.addActionListener(e -> this.setOver14(false));
+        //Insert JRadioButton No of Over14
+        final JRadioButton b2 = new JRadioButton("No", true);
+        b2.addActionListener(e -> this.isOver14 = false);
         bgOver14.add(b2);
-        gbc.gridx = 2;
-        gbc.gridy = 3;
-        gbc.anchor = GridBagConstraints.LINE_START;
-        panel.add(b2, gbc);
+        panel.add(b2);
 
-        //Set position of component threeDim
-        gbc.gridx = 0;
-        gbc.gridy = 4;
-        gbc.anchor = GridBagConstraints.LINE_END;
-        gbc.insets = new Insets(DISTANCE, 0, 0, DISTANCE * 2);
-        panel.add(this.threeDim, gbc);
+        //Insert component threeDim
+        panel.add(this.threeDim);
 
         //Create ButtonGroup for threeDim
         final ButtonGroup bg3D = new ButtonGroup();
 
-        //Set position of JRadioButton Yes of threeDim
+        //Insert JRadioButton Yes of threeDim
         final JRadioButton b3 = new JRadioButton("Yes", false);
-        b3.addActionListener(e -> this.set3D(true));
-        bg3D.add(b3);
-        gbc.gridx = 1;
-        gbc.gridy = 4;
-        gbc.anchor = GridBagConstraints.LINE_END;
-        panel.add(b3, gbc);
+        b3.addActionListener(e -> this.is3D = true);
+        panel.add(b3);
 
-        //Set position of JRadioButton No of threeDim
-        final JRadioButton b4 = new JRadioButton("No", false);
-        b4.addActionListener(e -> this.set3D(false));
+        //Insert JRadioButton No of threeDim
+        final JRadioButton b4 = new JRadioButton("No", true);
+        b4.addActionListener(e -> this.is3D = false);
         bg3D.add(b4);
-        gbc.gridx = 2;
-        gbc.gridy = 4;
-        gbc.anchor = GridBagConstraints.LINE_START;
-        panel.add(b4, gbc);
+        panel.add(b4);
 
-        //Set position of component cost
-        gbc.gridx = 0;
-        gbc.gridy = 5;
-        gbc.insets = new Insets(DISTANCE * 3, 0, 0, DISTANCE * 2);
-        gbc.anchor = GridBagConstraints.LINE_END;
-        panel.add(this.cost, gbc);
+        //Insert components for setting genre
+        panel.add(this.genre);
+        this.insertInComboBox();
+        panel.add(this.cbox);
+        panel.add(this.genreError);
 
-        //Set position of component costText
-        gbc.gridx = 1;
-        gbc.gridy = 5;
-        gbc.anchor = GridBagConstraints.LINE_START;
-        panel.add(this.costText, gbc);
-
-        //Set position of component costError
-        this.costError.setForeground(Color.RED);
-        this.costError.setVisible(false);
-        gbc.gridx = 2;
-        gbc.gridy = 5;
-        gbc.anchor = GridBagConstraints.LINE_START;
-        panel.add(this.costError, gbc);
+        //Fix genreError's setting
+        this.genreError.setForeground(Color.RED);
+        this.genreError.setVisible(false);
 
         return panel;
+    }
+
+    private void insertInComboBox() {
+        //Create Array with every type of genre
+        final Genre[] genres = Genre.values();
+
+        //Insert in JComboBox genres and actionListener
+        this.cbox = new JComboBox<>(genres);
+        this.cbox.addActionListener(e -> this.selectedGenre = (Genre) this.cbox.getSelectedItem());
+
+        //Fix last setting
+        this.cbox.setBackground(Color.WHITE);
+        this.cbox.setSelectedItem(0);
     }
 
     private JPanel northPanel() {
@@ -258,8 +188,7 @@ public class RoomManagment extends JFrame {
                 TitledBorder.CENTER, TitledBorder.TOP);
         panel.setBorder(b2);
 
-        //Set layout and background color for the panel
-        panel.setLayout(new FlowLayout());
+        //Set background color for the panel
         panel.setBackground(Color.WHITE);
 
         //Insert one button for each room in panel
@@ -268,31 +197,11 @@ public class RoomManagment extends JFrame {
         for (int room = 0; room < rooms; room++) {
             final JRadioButton button = new JRadioButton("Sala n° " + (room + 1), false);
             button.setName(String.valueOf(room));
-            button.addActionListener(e -> this.setSelectedRoom(Integer.parseInt(button.getName())));
+            button.addActionListener(e -> this.selectedRoom = Integer.parseInt(button.getName()));
             bg.add(button);
             panel.add(button);
         }
         return panel;
-    }
-
-    private void setSelectedRoom(final int selectedRoom) {
-        this.selectedRoom = selectedRoom;
-        System.out.println(this.selectedRoom);
-    }
-
-    private void set3D(final boolean is3D) {
-        this.is3D = is3D;
-        System.out.println(this.is3D);
-    }
-
-    private void setOver14(final boolean isOver14) {
-        this.isOver14 = isOver14;
-        System.out.println(this.isOver14);
-    }
-
-    private void setSelectedFilm(final String selectedFilm) {
-        this.selectedFilm = selectedFilm;
-        System.out.println(this.selectedFilm);
     }
 
     private JPanel southPanel() {
@@ -306,8 +215,7 @@ public class RoomManagment extends JFrame {
                 TitledBorder.CENTER, TitledBorder.TOP);
         panel.setBorder(b2);
 
-        //Set layout and background color for the panel
-        panel.setLayout(new FlowLayout());
+        //Set background color for the panel
         panel.setBackground(Color.WHITE);
 
         //Insert one button for each film in panel
@@ -322,7 +230,7 @@ public class RoomManagment extends JFrame {
 
         for (final String film : films) {
             final JRadioButton button = new JRadioButton(film, false);
-            button.addActionListener(e -> this.setSelectedFilm(film));
+            button.addActionListener(e -> this.selectedFilm = film);
             bg.add(button);
             panel.add(button);
         }
@@ -332,5 +240,4 @@ public class RoomManagment extends JFrame {
     public static void main(String[] args) {
         new RoomManagment();
     }
-
 }

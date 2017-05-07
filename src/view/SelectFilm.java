@@ -94,16 +94,12 @@ public class SelectFilm extends JFrame {
 
         this.cbox = new JComboBox<>(jb);
         this.cbox.addActionListener(e -> {
-            this.setSelectedFilm((String) cbox.getSelectedItem());
+            this.selectedFilm = (String) cbox.getSelectedItem();
             this.submit.setEnabled(true);
         });
 
         this.cbox.setBackground(Color.WHITE);
         this.cbox.setSelectedItem(0);
-    }
-
-    private void setSelectedFilm(final String selectedFilm) {
-        this.selectedFilm = selectedFilm;
     }
 
     public static void main(final String... args) {

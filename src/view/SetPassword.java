@@ -89,7 +89,7 @@ public abstract class SetPassword extends JDialog {
         centralPanel.add(this.verifyPassword);
         centralPanel.add(this.verifyPasswordError);
 
-        //Set passwordError and verifyPasswordError' setting
+        //Fix passwordError and verifyPasswordError' setting
         this.passwordError.setForeground(Color.RED);
         this.verifyPasswordError.setForeground(Color.RED);
         this.passwordError.setVisible(false);
