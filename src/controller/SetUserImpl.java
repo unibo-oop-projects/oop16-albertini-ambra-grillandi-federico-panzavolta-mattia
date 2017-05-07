@@ -7,7 +7,18 @@ package controller;
 public abstract class SetUserImpl implements SetUser {
 
     // It checks the password: if is null, the check is false.
-    private boolean check = false;
+    private boolean check;
+
+    /**
+     * It is the constructor of this class.
+     */
+    public SetUserImpl() {
+        if (this.getPassword() == null) {
+            this.check = false;
+        } else {
+            this.check = true;
+        }
+    }
 
     @Override
     public void insertPassword(final String password) throws PasswordException {
@@ -15,7 +26,7 @@ public abstract class SetUserImpl implements SetUser {
             // The password is null, so it is to set.
             this.setPassword(password);
             // After setting the password the check is to turn in true.
-            this.setCheck(true);
+            this.check = true;
         } else {
             if (!this.getPassword().equals(password)) {
                 // There is a password but the user inserted the wrong string.
@@ -41,13 +52,6 @@ public abstract class SetUserImpl implements SetUser {
      */
     protected abstract void setPassword(String password);
 
-    /**
-     * It is used to set the check for the password.
-     * @param check the value passed to the field check.
-     */
-    protected void setCheck(final boolean check) {
-        this.check = check;
-    }
 
 
 }
