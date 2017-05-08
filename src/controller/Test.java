@@ -2,6 +2,7 @@ package controller;
 
 import static org.junit.Assert.*;
 
+import model.BalanceImpl;
 import model.FilmImpl;
 import utilities.CreateCinema;
 import utilities.Genre;
@@ -56,7 +57,8 @@ public class Test {
      */
     @org.junit.Test
     public void testCinemaBalance() {
-
+        Double balance = CinemaBalance.getTotBalance();
+        assertTrue(balance.equals(000));
     }
 
     /**
