@@ -4,7 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import controller.PasswordException;
-import controller.SetUserImpl;
+import controller.SetOwner;
 
 /**
  * An extension of SetPassword for setting the owner's password.
@@ -33,7 +33,7 @@ public class SetOwnerPassword extends SetPassword {
             public void actionPerformed(final ActionEvent arg0) {
                 if (getPassword().getPassword() == getVerifyPassword().getPassword()) {
                     try {
-                        new SetUserImpl().ownerPassword(new String(getPassword().getPassword()));
+                        new SetOwner().insertPassword(new String(getPassword().getPassword()));
                         setVisible(false);
                     } catch (PasswordException e) {
                         passwordNotCorrect();

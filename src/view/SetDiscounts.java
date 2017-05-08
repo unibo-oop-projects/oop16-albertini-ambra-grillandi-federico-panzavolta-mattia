@@ -18,6 +18,7 @@ import javax.swing.JTextField;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
+import controller.BookingControllerImpl;
 import controller.DiscountControllerImpl;
 
 /**
@@ -32,6 +33,7 @@ public class SetDiscounts extends JFrame {
     private static final double HEIGHT_PERC = 0.3;
     private static final int DISTANCE = 5;
     private static final String ERROR_MESSAGE = "Invalid Imput";
+    private final boolean online;
     private final JPanel panel = new JPanel();
     private final JButton submit = new JButton("Submit");
 
@@ -50,8 +52,10 @@ public class SetDiscounts extends JFrame {
     /**
      * Build a new GUI for setting the ticket's discounts.
      */
-    public SetDiscounts() {
+    public SetDiscounts(final boolean online) {
         super();
+
+        this.online = online;
 
         //Set dimension of the window
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -156,8 +160,8 @@ public class SetDiscounts extends JFrame {
             final int nTickets = Integer.parseInt(this.ticketsText.getText());
             final int nUnder14 = Integer.parseInt(this.yearsText.getText());
             final int nStudents = Integer.parseInt(this.studentsText.getText());
-
-            return new DiscountControllerImpl().checkDiscount(nTickets, nUnder14, nStudents);
+            new BookingControllerImpl().setBooking(this.online, nTickets, nUnder14, nStudents);
+            return true;
         } catch (Exception e) {
             return false;
         }
@@ -186,7 +190,7 @@ public class SetDiscounts extends JFrame {
     }
 
     public static void main(final String... args) {
-        new SetDiscounts();
+        new SetDiscounts(true);
     }
 
 }

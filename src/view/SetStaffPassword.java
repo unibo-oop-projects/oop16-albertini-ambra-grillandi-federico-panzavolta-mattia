@@ -4,7 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import controller.PasswordException;
-import controller.SetUserImpl;
+import controller.SetStaff;
 
 /**
  * An extension of SetPassword for setting the staff's password.
@@ -33,7 +33,7 @@ public class SetStaffPassword extends SetPassword {
             public void actionPerformed(final ActionEvent arg0) {
                 if (getPassword().getPassword() == getVerifyPassword().getPassword()) {
                     try {
-                        new SetUserImpl().staffPassword(new String(getPassword().getPassword()));
+                        new SetStaff().insertPassword(new String(getPassword().getPassword()));
                         setVisible(false);
                     } catch (PasswordException e) {
                         passwordNotCorrect();

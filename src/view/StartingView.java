@@ -2,7 +2,6 @@ package view;
 
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Toolkit;
 import java.awt.Window;
@@ -72,6 +71,7 @@ public class StartingView extends JFrame {
 
         this.staff.addActionListener(e -> {
             this.verifyPassword();
+            new SetDiscounts(false);
         });
 
         this.client.addActionListener(e -> {
@@ -91,14 +91,14 @@ public class StartingView extends JFrame {
         new SetStaffPassword();
     }
 
-    private JDialog verifyPassword() {
+    private void verifyPassword() {
         final JDialog dialog = new JDialog();
+        final JPanel panel = new JPanel();
         final JLabel text = new JLabel("Insert the correct password:");
         final JPasswordField password = new JPasswordField(15);
         final JLabel errorMessage = new JLabel("Invalid Imput");
 
         //Set dimension and background color
-        dialog.pack();
         dialog.setBackground(Color.WHITE);
 
         //Set errorMessage's setting
@@ -106,12 +106,14 @@ public class StartingView extends JFrame {
         errorMessage.setVisible(false);
 
         //Add component to dialog
-        dialog.add(text);
-        dialog.add(password);
-        dialog.add(errorMessage);
+        dialog.getContentPane().add(panel);
+        panel.add(text);
+        panel.add(password);
+        panel.add(errorMessage);
 
         //Fix last setting
         dialog.setTitle("Enter the correct password");
+        dialog.setModalityType(JDialog.DEFAULT_MODALITY_TYPE);
         dialog.setLocationRelativeTo(null);
         dialog.setDefaultCloseOperation(DISPOSE_ON_CLOSE); //DO_NOTHING_ON_CLOSE
         dialog.setVisible(true);
