@@ -16,6 +16,9 @@ import javax.swing.JPasswordField;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
+import controller.SetOwner;
+import utilities.CreateCinema;
+
 /**
  * The View launched at the start of application.
  *
@@ -87,8 +90,10 @@ public class StartingView extends JFrame {
         this.getContentPane().add(this.panel);
         this.setVisible(true);
 
-        new SetOwnerPassword();
-        new SetStaffPassword();
+        if (!new SetOwner().checkPassword()) {
+            new SetOwnerPassword();
+            new SetStaffPassword();
+        }
     }
 
     private void verifyPassword() {
