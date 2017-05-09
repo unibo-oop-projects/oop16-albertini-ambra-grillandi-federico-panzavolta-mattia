@@ -2,6 +2,7 @@ package view;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
@@ -10,10 +11,14 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 
+import controller.PasswordException;
+import controller.SetOwner;
+import controller.SetStaff;
+
 /**
  * The Abstract class to verify passwords.
  */
-public abstract class VerifyPassword extends JDialog {
+public class VerifyPassword extends JDialog {
 
     private static final long serialVersionUID = 6142786591543372289L;
 
@@ -37,9 +42,6 @@ public abstract class VerifyPassword extends JDialog {
         //Add component to dialog
         this.getContentPane().add(this.centralPanel(), BorderLayout.CENTER);
         this.getContentPane().add(this.submit, BorderLayout.SOUTH);
-
-        //this.submit.addActionListener(this.listenerForSubmit());
-        this.submit.addActionListener(this.listenerForSubmit());
 
         //Fix last setting
         this.setTitle("Enter the correct password");
@@ -66,22 +68,45 @@ public abstract class VerifyPassword extends JDialog {
     }
 
     /**
-     * @return the password
+     * This method set the action listener for control the staff's password.
      */
-    protected JPasswordField getPassword() {
-        return this.password;
+    public void listenerForOwner() {
+        this.submit.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(final ActionEvent e) {
+                try {
+                    new SetOwner().insertPassword(new String(password.getPassword()));
+                    setVisible(false);
+                    new RoomManagment();
+                } catch (PasswordException e1) {
+                    passwordNotCorrect();
+                }
+            }
+        });
     }
 
     /**
-     * @return the ActionListener for the submit button
+     * This method set the action listener for control the owner's password.
      */
-    protected abstract ActionListener listenerForSubmit();
+    public void listenerForStaff() {
+        this.submit.addActionListener(new ActionListener() {
 
-    /**
-     * This method set null the JPasswordText area and set true the error message, if the passwords is not equally.
-     */
-    protected void passwordNotCorrect() {
-        this.getPassword().setText(null);
+            @Override
+            public void actionPerformed(final ActionEvent e) {
+                try {
+                    new SetStaff().insertPassword(new String(password.getPassword()));
+                    setVisible(false);
+                    new SetDiscounts(false);
+                } catch (PasswordException e1) {
+                    passwordNotCorrect();
+                }
+            }
+        });
+    }
+
+    private void passwordNotCorrect() {
+        this.password.setText(null);
         this.passwordError.setVisible(true);
     }
 }

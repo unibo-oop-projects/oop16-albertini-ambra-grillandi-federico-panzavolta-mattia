@@ -71,12 +71,11 @@ public class StartingView extends JFrame {
 
         //Add actionListner to the three button
         this.owner.addActionListener(e -> {
-            this.verifyPassword();
+            new VerifyPassword().listenerForOwner();
         });
 
         this.staff.addActionListener(e -> {
-            this.verifyPassword();
-            new SetDiscounts(false);
+            new VerifyPassword().listenerForStaff();
         });
 
         this.client.addActionListener(e -> {
@@ -98,45 +97,6 @@ public class StartingView extends JFrame {
         if (!new SetStaff().checkPassword()) {
             new SetStaffPassword();
         }
-    }
-
-    private void verifyPassword() {
-        final JDialog dialog = new JDialog();
-        final JPanel panel = new JPanel();
-        final JLabel text = new JLabel("Insert the correct password:");
-        final JPasswordField password = new JPasswordField(15);
-        final JLabel errorMessage = new JLabel("Invalid Imput");
-        final JButton submit = new JButton("Submit");
-
-        //Set dimension and background color
-        dialog.setBackground(Color.WHITE);
-
-        //Set errorMessage's setting
-        errorMessage.setForeground(Color.RED);
-        errorMessage.setVisible(false);
-
-        //Add component to dialog
-        dialog.getContentPane().add(panel);
-        panel.add(text);
-        panel.add(password);
-        panel.add(errorMessage);
-        panel.add(submit);
-
-        submit.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(ActionEvent arg0) {
-                
-            }
-        });
-
-        //Fix last setting
-        dialog.setTitle("Enter the correct password");
-        dialog.setModalityType(JDialog.DEFAULT_MODALITY_TYPE);
-        dialog.setLocationRelativeTo(null);
-        dialog.setDefaultCloseOperation(DISPOSE_ON_CLOSE); //DO_NOTHING_ON_CLOSE
-        dialog.pack();
-        dialog.setVisible(true);
     }
 
     public static void main(final String... args) {
