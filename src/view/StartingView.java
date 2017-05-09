@@ -5,6 +5,8 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Toolkit;
 import java.awt.Window;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -119,6 +121,14 @@ public class StartingView extends JFrame {
         panel.add(password);
         panel.add(errorMessage);
         panel.add(submit);
+
+        submit.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent arg0) {
+                
+            }
+        });
 
         //Fix last setting
         dialog.setTitle("Enter the correct password");

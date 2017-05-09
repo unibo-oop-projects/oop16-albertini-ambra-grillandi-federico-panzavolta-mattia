@@ -59,14 +59,14 @@ public abstract class SetPassword extends JDialog {
     /**
      * @return the verifyPassword
      */
-    public JPasswordField getVerifyPassword() {
+    protected JPasswordField getVerifyPassword() {
         return this.verifyPassword;
     }
 
     /**
      * @return the password
      */
-    public JPasswordField getPassword() {
+    protected JPasswordField getPassword() {
         return this.password;
     }
 
