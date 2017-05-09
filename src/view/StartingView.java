@@ -17,7 +17,7 @@ import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
 import controller.SetOwner;
-import utilities.CreateCinema;
+import controller.SetStaff;
 
 /**
  * The View launched at the start of application.
@@ -92,6 +92,8 @@ public class StartingView extends JFrame {
 
         if (!new SetOwner().checkPassword()) {
             new SetOwnerPassword();
+        }
+        if (!new SetStaff().checkPassword()) {
             new SetStaffPassword();
         }
     }
@@ -102,6 +104,7 @@ public class StartingView extends JFrame {
         final JLabel text = new JLabel("Insert the correct password:");
         final JPasswordField password = new JPasswordField(15);
         final JLabel errorMessage = new JLabel("Invalid Imput");
+        final JButton submit = new JButton("Submit");
 
         //Set dimension and background color
         dialog.setBackground(Color.WHITE);
@@ -115,12 +118,14 @@ public class StartingView extends JFrame {
         panel.add(text);
         panel.add(password);
         panel.add(errorMessage);
+        panel.add(submit);
 
         //Fix last setting
         dialog.setTitle("Enter the correct password");
         dialog.setModalityType(JDialog.DEFAULT_MODALITY_TYPE);
         dialog.setLocationRelativeTo(null);
         dialog.setDefaultCloseOperation(DISPOSE_ON_CLOSE); //DO_NOTHING_ON_CLOSE
+        dialog.pack();
         dialog.setVisible(true);
     }
 
