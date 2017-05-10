@@ -24,7 +24,7 @@ public interface Room {
     /**
      *  set the number of screening inside the room.
      */
-    void setScreening(Film film);
+    int setScreening(int filmLength);
 
     /**
      * Return the number of film screened.

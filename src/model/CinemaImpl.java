@@ -3,15 +3,14 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class CinemaImpl implements Cinema {
 
 
-    private final List<Room> rooms = new ArrayList<>();
-    private final List<Film> films = new ArrayList<>();
     private static final int MIN_ROOMS = 2;
     private static final int MAX_ROOMS = 8;
-
+    
+    private final List<Room> rooms = new ArrayList<>();
+    private final List<Film> films = new ArrayList<>();
     private int nRooms;
 
     public CinemaImpl(int nRooms) {
@@ -28,9 +27,9 @@ public class CinemaImpl implements Cinema {
     }
 
     @Override
-    public void buyFilm(final Film film) {
+    public void buyFilm(final Film film, final Balance b) {
        this.films.add(film);
-
+       b.incExpense(film);
     }
 
     @Override

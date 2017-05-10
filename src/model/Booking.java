@@ -16,7 +16,7 @@ public interface Booking {
      /**
      * Choose the film that you want to see.
      */
-    void setFilm();
+    void setFilm(Film film);
 
      /**
      * Return the price of the tickets.

@@ -9,13 +9,14 @@ public class BalanceImpl implements Balance {
 
     private static final int INITIAL_BUDGET = 10000;
 
-    private final int totalBudget = INITIAL_BUDGET;
+    private final int totalBudget;
     private int boxOffice;
     private int expense;
     private final int ticketCost;
     
     public BalanceImpl(final int ticketCost) {
     	this.ticketCost = ticketCost;
+    	this.totalBudget = INITIAL_BUDGET;
     }
     
     @Override
@@ -39,7 +40,7 @@ public class BalanceImpl implements Balance {
     }
 
     @Override
-    public int incExpense() {
+    public int incExpense(Film film) {
         return 0;
     }
 

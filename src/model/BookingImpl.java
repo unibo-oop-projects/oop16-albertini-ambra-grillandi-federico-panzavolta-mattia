@@ -11,6 +11,8 @@ public class BookingImpl implements Booking {
     private Boolean online;
     private int nTickets;
     private Room room;
+    private Film film;
+    private int seatsLeft;
 
     public BookingImpl(Boolean online, Room room, int nTickets) {
         online = this.online;
@@ -25,8 +27,8 @@ public class BookingImpl implements Booking {
     }
 
     @Override
-    public void setFilm() {
-
+    public void setFilm(final Film film) {
+        this.film = film;
     }
 
     @Override
@@ -36,7 +38,11 @@ public class BookingImpl implements Booking {
 
     @Override
     public Boolean isFull() {
-        return true;
+    	if (this.seatsLeft - nTickets <= 0) {
+            throw 
+    	}
+    	return true;
+		
     }
 
 }

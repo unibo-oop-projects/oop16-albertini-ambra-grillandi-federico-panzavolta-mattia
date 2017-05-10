@@ -18,8 +18,10 @@ public class RoomImpl implements Room {
     private static final int FOURTH_DIVISOR = 25;
     private static final int MIN_SEATS = 100;
     private static final int MAX_SEATS = 400;
-    private static final int FILM_LENGHT_FOR_SCREENING = 150;
-
+    private static final int FILM_LENGHT_FOR_ONE_MORE_SCREENING = 150;
+    private static final int ONE_MORE_FILM = 1;
+    private static final int TWO_MORE_FILM = 2;
+    
     private String roomName;
     private final int seats;
     private int nScreenings;
@@ -73,12 +75,35 @@ public class RoomImpl implements Room {
 
     @Override
     public void setFilm(final Film film) {
-        this.filmsScreened.add(film);
+    	if (this.filmsScreened == null) {
+    		 this.filmsScreened.add(film);
+    		 this.nScreenings = setScreening (film.getLenght());
+    	}
+    	else {
+    		if (this.nScreenings == TWO_MORE_FILM) {
+    			this.filmsScreened.add(film);
+    			this.nScreenings--;
+    		}
+    		else {
+    			if (this.nScreenings == ONE_MORE_FILM) {
+    				this.filmsScreened.add(film);
+        			this.nScreenings--;
+    			}
+    			else {
+    				System.out.println("You can't add any more films to this room");
+    			}
+    		}
+    	}
     }
 
     @Override
-    public void setScreening(final Film film) {
-        
+    public int setScreening(final int filmLength) {
+		if (filmLength > FILM_LENGHT_FOR_ONE_MORE_SCREENING) {
+			return this.nScreenings = ONE_MORE_FILM;
+		}
+		else {
+			return this.nScreenings = TWO_MORE_FILM;
+		}
     }
 
     @Override

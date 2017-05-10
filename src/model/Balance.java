@@ -39,7 +39,7 @@ public interface Balance {
      * 
      * @return the calculated cost of the film.
      */
-    int incExpense();
+    int incExpense(Film film);
 
     /**
      * Calculate the total budget of the multiplex.
