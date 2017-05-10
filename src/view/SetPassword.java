@@ -69,6 +69,7 @@ public class SetPassword extends JDialog {
             public void actionPerformed(final ActionEvent arg0) {
                 if (password.getPassword() == verifyPassword.getPassword()) {
                     try {
+                        System.out.println("Owner");
                         new SetOwner().insertPassword(new String(password.getPassword()));
                         setVisible(false);
                     } catch (PasswordException e) {
@@ -93,6 +94,7 @@ public class SetPassword extends JDialog {
             @Override
             public void actionPerformed(final ActionEvent arg0) {
                 if (password.getPassword() == verifyPassword.getPassword()) {
+                    System.out.println("Staff");
                     try {
                         new SetStaff().insertPassword(new String(password.getPassword()));
                         setVisible(false);
