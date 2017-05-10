@@ -19,7 +19,6 @@ import javax.swing.JTextField;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
-import controller.FilmControllerImpl;
 import utilities.Genre;
 
 /**

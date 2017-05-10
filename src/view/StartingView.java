@@ -5,21 +5,13 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Toolkit;
 import java.awt.Window;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JDialog;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JPasswordField;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
-
-import controller.SetOwner;
-import controller.SetStaff;
 
 /**
  * The View launched at the start of application.
@@ -71,11 +63,11 @@ public class StartingView extends JFrame {
 
         //Add actionListner to the three button
         this.owner.addActionListener(e -> {
-            new VerifyPassword().listenerForOwner();
+            new VerifyPasswordImpl().listenerForOwner();
         });
 
         this.staff.addActionListener(e -> {
-            new VerifyPassword().listenerForStaff();
+            new VerifyPasswordImpl().listenerForStaff();
         });
 
         this.client.addActionListener(e -> {
