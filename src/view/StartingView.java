@@ -84,10 +84,10 @@ public class StartingView extends JFrame {
         this.setVisible(true);
 
         if (true/*!new SetOwner().checkPassword()*/) {
-            new SetPassword().listenerForOwner();
+            new SetPasswordImpl().listenerForOwner();
         }
         if (true/*!new SetStaff().checkPassword()*/) {
-            new SetPassword().listenerForStaff();
+            new SetPasswordImpl().listenerForStaff();
         }
     }
 
