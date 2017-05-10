@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
+import java.awt.GridLayout;
 import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
@@ -11,6 +12,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -19,7 +21,6 @@ import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
 import controller.BookingControllerImpl;
-import controller.DiscountControllerImpl;
 
 /**
  * 
@@ -34,6 +35,7 @@ public class SetDiscounts extends JFrame {
     private static final int DISTANCE = 5;
     private static final String ERROR_MESSAGE = "Invalid Imput";
     private final boolean online;
+    private double price;
     private final JPanel panel = new JPanel();
     private final JButton submit = new JButton("Submit");
 
@@ -51,6 +53,7 @@ public class SetDiscounts extends JFrame {
 
     /**
      * Build a new GUI for setting the ticket's discounts.
+     * @param online the parameter to know if the booking is online or not.
      */
     public SetDiscounts(final boolean online) {
         super();
@@ -160,7 +163,7 @@ public class SetDiscounts extends JFrame {
             final int nTickets = Integer.parseInt(this.ticketsText.getText());
             final int nUnder14 = Integer.parseInt(this.yearsText.getText());
             final int nStudents = Integer.parseInt(this.studentsText.getText());
-            new BookingControllerImpl().setBooking(this.online, nTickets, nUnder14, nStudents);
+            this.price = new BookingControllerImpl().setBooking(this.online, nTickets, nUnder14, nStudents);
             return true;
         } catch (Exception e) {
             return false;
@@ -182,11 +185,34 @@ public class SetDiscounts extends JFrame {
                     studentsError.setVisible(true);
                     studentsText.setText(null);
                 } else {
+                    new CheckUp();
                     SetDiscounts.this.setVisible(false);
                     new SelectFilm();
                 }
             }
         };
+    }
+
+    private final class CheckUp {
+        CheckUp() {
+            final JDialog dialog = new JDialog();
+
+            //Set layout for JDialog
+            dialog.getContentPane().setLayout(new GridLayout(3, 1));
+
+            //Add components to the JDialog
+            dialog.getContentPane().add(new JLabel("The price amounts to " + price + "."));
+            dialog.getContentPane().add(new JLabel("You will pay this amount to the box office"
+                    + " at the entrance of the cinema"));
+
+            //Fix Setting of this JDialog
+            dialog.setBackground(Color.WHITE);
+            dialog.setModalityType(JDialog.DEFAULT_MODALITY_TYPE);
+            dialog.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+            dialog.setLocationRelativeTo(null);
+            dialog.pack();
+            dialog.setVisible(true);
+        }
     }
 
     public static void main(final String... args) {

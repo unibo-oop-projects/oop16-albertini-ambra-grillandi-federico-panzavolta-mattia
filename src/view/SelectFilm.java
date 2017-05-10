@@ -2,9 +2,8 @@ package view;
 
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Toolkit;
-
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.BorderFactory;
@@ -16,7 +15,6 @@ import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
 import controller.BookingControllerImpl;
-import controller.FilmControllerImpl;
 
 /**
  * 
@@ -61,7 +59,7 @@ public class SelectFilm extends JFrame {
         this.submit.addActionListener(e -> {
             new BookingControllerImpl().searchRoom(SelectFilm.this.getSelectedFilm());
             SelectFilm.this.setVisible(false);
-            //chiama gui sucessiva
+            new SelectSeatsInRoom();
         });
 
         //Fix last setting
@@ -78,13 +76,13 @@ public class SelectFilm extends JFrame {
     }
 
     private void insertFilmList() {
-        final List<String> film = new FilmControllerImpl().returnTitles();
-        /*final List<String> film = new ArrayList<>();
+        //final List<String> film = new FilmControllerImpl().returnTitles();
+        final List<String> film = new ArrayList<>();
         film.add(0, "Avatar");
         film.add(1, "BoxOffice");
         film.add(2, "Rocky");
         film.add(3, "Rambo");
-        film.add(4, "Ava Addams: The Story");*/
+        film.add(4, "Ava Addams: The Story");
         final String[] jb = new String[film.size()];
 
         for (int i = 0; i < film.size(); i++) {
