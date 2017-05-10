@@ -23,9 +23,7 @@ public class CinemaBalance extends JDialog {
      * Create the JDialog for view the cinema balance.
      */
     public CinemaBalance() {
-        super(); //CENTRA IL TESTO,
-        //VALUTA SE USARE IN QUALCHE CLASSE DISPOSE_ON_CLOSE IN setDefaultCloseOperation PER TORNARE INDIETRO DI VIEW
-        //SENZA DOVERLA RICHIAMARE
+        super();
 
         //Set dimension of the window
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -33,7 +31,7 @@ public class CinemaBalance extends JDialog {
 
         //Set layout and add components to it
         this.setBalanceVariable();
-        this.getContentPane().setLayout(new GridLayout(3, 1));
+        this.getContentPane().setLayout(new GridLayout(1, 3));
         this.getContentPane().add(new JLabel("Balance: " + this.balance));
         this.getContentPane().add(new JLabel("BoxOffice: " + this.boxOffice));
         this.getContentPane().add(new JLabel("CinemaExpanse: " + this.cinemaExpanse));

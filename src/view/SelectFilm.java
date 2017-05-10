@@ -59,7 +59,7 @@ public class SelectFilm extends JFrame {
         this.submit.addActionListener(e -> {
             new BookingControllerImpl().searchRoom(SelectFilm.this.getSelectedFilm());
             SelectFilm.this.setVisible(false);
-            //chiama gui sucessiva
+            new SelectSeatsInRoom();
         });
 
         //Fix last setting

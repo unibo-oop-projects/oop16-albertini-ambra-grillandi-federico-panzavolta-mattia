@@ -62,11 +62,7 @@ public class OwnerMenu extends JFrame {
 
         this.booking.addActionListener(e -> {
             this.setVisible(false);
-            new SetDiscounts();
-            /*potrei mettere parametro in ingresso in SetDiscount per chiedere se prenotazione è online o no!
-             * da tasto booking di OwnerMenu passo false mentre da tasto Client di StartingView passo true!
-             * poi al controller gli passo anche questo ulteriore valore!!!
-            */
+            new SetDiscounts(false);
         });
 
         //Fix last setting
