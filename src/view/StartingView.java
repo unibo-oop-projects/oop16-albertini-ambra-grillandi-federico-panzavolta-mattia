@@ -91,10 +91,10 @@ public class StartingView extends JFrame {
         this.getContentPane().add(this.panel);
         this.setVisible(true);
 
-        if (!new SetOwner().checkPassword()) {
+        if (true/*!new SetOwner().checkPassword()*/) {
             new SetOwnerPassword();
         }
-        if (!new SetStaff().checkPassword()) {
+        if (true/*!new SetStaff().checkPassword()*/) {
             new SetStaffPassword();
         }
     }

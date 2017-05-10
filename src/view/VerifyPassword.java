@@ -23,14 +23,18 @@ public class VerifyPassword extends JDialog {
     private static final long serialVersionUID = 6142786591543372289L;
 
     private final JLabel text = new JLabel("Insert the correct password:");
+
     private final JPasswordField password = new JPasswordField(15);
+
     private final JLabel passwordError = new JLabel("Invalid Imput");
+
     private final JButton submit = new JButton("Submit");
 
     /**
      * Build the standard GUI to verify passwords.
      * This constructor is without the application of method setVisible;
-     * if you want your extension of this GUI became visible, call that method.
+     * if you want that this GUI became visible, call one method of this class,
+     * to associate an action listener at submit button.
      */
     public VerifyPassword() {
         super();
@@ -49,7 +53,6 @@ public class VerifyPassword extends JDialog {
         this.setLocationRelativeTo(null);
         this.setDefaultCloseOperation(DISPOSE_ON_CLOSE); //DO_NOTHING_ON_CLOSE
         this.pack();
-        this.setVisible(true);
     }
 
     private JPanel centralPanel() {
@@ -68,7 +71,7 @@ public class VerifyPassword extends JDialog {
     }
 
     /**
-     * This method set the action listener for control the staff's password.
+     * This method set the action listener for control the owner's password.
      */
     public void listenerForOwner() {
         this.submit.addActionListener(new ActionListener() {
@@ -76,6 +79,7 @@ public class VerifyPassword extends JDialog {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 try {
+                    System.out.println("Owner");
                     new SetOwner().insertPassword(new String(password.getPassword()));
                     setVisible(false);
                     new RoomManagment();
@@ -84,10 +88,11 @@ public class VerifyPassword extends JDialog {
                 }
             }
         });
+        this.setVisible(true);
     }
 
     /**
-     * This method set the action listener for control the owner's password.
+     * This method set the action listener for control the staff's password.
      */
     public void listenerForStaff() {
         this.submit.addActionListener(new ActionListener() {
@@ -95,6 +100,7 @@ public class VerifyPassword extends JDialog {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 try {
+                    System.out.println("Staff");
                     new SetStaff().insertPassword(new String(password.getPassword()));
                     setVisible(false);
                     new SetDiscounts(false);
@@ -103,6 +109,7 @@ public class VerifyPassword extends JDialog {
                 }
             }
         });
+        this.setVisible(true);
     }
 
     private void passwordNotCorrect() {

@@ -3,6 +3,7 @@ package view;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
@@ -11,10 +12,14 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 
+import controller.PasswordException;
+import controller.SetOwner;
+import controller.SetStaff;
+
 /**
  * The Abstract class to initialize passwords.
  */
-public abstract class SetPassword extends JDialog {
+public class SetPassword extends JDialog {
 
     private static final long serialVersionUID = -7992526992229229393L;
     private static final String ERROR_MESSAGE = "Invalid Imput";
@@ -31,9 +36,10 @@ public abstract class SetPassword extends JDialog {
     private final JButton submit = new JButton("submit");
 
     /**
-     * Build the standard GUI to set passwords.
+     * Build the standard GUI to setting passwords.
      * This constructor is without the application of method setVisible;
-     * if you want your extension of this GUI became visible, call that method.
+     * if you want that this GUI became visible, call one method of this class,
+     * to associate an action listener at submit button.
      */
     public SetPassword() {
         super();
@@ -46,9 +52,6 @@ public abstract class SetPassword extends JDialog {
         this.getContentPane().add(this.centralPanel(), BorderLayout.CENTER);
         this.getContentPane().add(this.submit, BorderLayout.SOUTH);
 
-        //Add actionListener to submit button
-        this.submit.addActionListener(this.listenerForSubmit());
-
         //Fix last setting
         this.pack();
         this.setModalityType(JDialog.DEFAULT_MODALITY_TYPE);
@@ -57,23 +60,54 @@ public abstract class SetPassword extends JDialog {
     }
 
     /**
-     * @return the verifyPassword
+     * This method modify the action listener to set the owner's password.
      */
-    protected JPasswordField getVerifyPassword() {
-        return this.verifyPassword;
+    public void listenerForOwner() {
+        this.submit.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(final ActionEvent arg0) {
+                if (password.getPassword() == verifyPassword.getPassword()) {
+                    try {
+                        new SetOwner().insertPassword(new String(password.getPassword()));
+                        setVisible(false);
+                    } catch (PasswordException e) {
+                        passwordNotCorrect();
+                    }
+                } else {
+                    passwordNotCorrect();
+                }
+            }
+        });
+        //Set dialog's title and make the GUI visible
+        this.setTitle("Set password for the owner");
+        this.setVisible(true);
     }
 
     /**
-     * @return the password
+     * This method modify the action listener to set the staff's password.
      */
-    protected JPasswordField getPassword() {
-        return this.password;
-    }
+    public void listenerForStaff() {
+        this.submit.addActionListener(new ActionListener() {
 
-    /**
-     * @return the ActionListener for the submit button
-     */
-    protected abstract ActionListener listenerForSubmit();
+            @Override
+            public void actionPerformed(final ActionEvent arg0) {
+                if (password.getPassword() == verifyPassword.getPassword()) {
+                    try {
+                        new SetStaff().insertPassword(new String(password.getPassword()));
+                        setVisible(false);
+                    } catch (PasswordException e) {
+                        passwordNotCorrect();
+                    }
+                } else {
+                    passwordNotCorrect();
+                }
+            }
+        });
+        //Set dialog's title and make the GUI visible
+        this.setTitle("Set password for the staff");
+        this.setVisible(true);
+    }
 
     private JPanel centralPanel() {
         final JPanel centralPanel = new JPanel();
@@ -98,12 +132,9 @@ public abstract class SetPassword extends JDialog {
         return centralPanel;
     }
 
-    /**
-     * This method set null the JPasswordText area and set true the error message, if the passwords is not equally.
-     */
-    protected void passwordNotCorrect() {
-        this.getPassword().setText(null);
-        this.getVerifyPassword().setText(null);
+    private void passwordNotCorrect() {
+        this.password.setText(null);
+        this.verifyPassword.setText(null);
         this.passwordError.setVisible(true);
         this.verifyPasswordError.setVisible(true);
     }
