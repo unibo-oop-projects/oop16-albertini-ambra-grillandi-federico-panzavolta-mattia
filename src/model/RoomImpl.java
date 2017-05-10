@@ -25,9 +25,8 @@ public class RoomImpl implements Room {
     private int nScreenings;
     private int rows;
     private int seatsForRow;
-    private int seatsLastRow;
     private final List<Film> filmsScreened;
-    private Map<String, List<Integer>> seatsDisposition;
+    private Map<Character, List<Integer>> seatsDispositionMap;
 
     public RoomImpl(final String roomName, final int seats) {
         if (seats < MIN_SEATS || seats > MAX_SEATS) {
@@ -36,54 +35,33 @@ public class RoomImpl implements Room {
         this.seats = seats;
         this.roomName = roomName;
         this.filmsScreened = new ArrayList<>();
-        this.seatsDisposition = new HashMap<>();
+        this.seatsDispositionMap = new HashMap<>();
         if (this.seats <= 150) {
-            if (this.seats % FIRST_DIVISOR == 0) {
-                 rows = this.seats / FIRST_DIVISOR;
-            }
-            else {
-                rows = this.seats / FIRST_DIVISOR + 1;
-                seatsLastRow = this.seats % FIRST_DIVISOR;
-            }
+            rows = this.seats / FIRST_DIVISOR;
             seatsForRow = FIRST_DIVISOR;
         }
         else {
             if (this.seats > 150 && this.seats <= 250) {
-                if (this.seats % SECOND_DIVISOR == 0) {
-                    rows = this.seats / SECOND_DIVISOR;
-                }
-                else {
-                    rows = this.seats / SECOND_DIVISOR + 1;
-                    seatsLastRow = this.seats % SECOND_DIVISOR;
-                }
+                rows = this.seats / SECOND_DIVISOR;
                 seatsForRow = SECOND_DIVISOR;
             }
             else {
                 if (this.seats > 250 && this.seats < 350) {
-                    if (this.seats % THIRD_DIVISOR == 0) {
-                        rows = this.seats / THIRD_DIVISOR;
-                    }
-                    else {
-                        rows = this.seats / THIRD_DIVISOR + 1;
-                        seatsLastRow = this.seats % THIRD_DIVISOR;
-                    }
+                    rows = this.seats / THIRD_DIVISOR;
                     seatsForRow = THIRD_DIVISOR;
                 }
                 else {
-                   if (this.seats % FOURTH_DIVISOR == 0) {
-                        rows = this.seats / FOURTH_DIVISOR;
-                    }
-                    else {
-                        rows = this.seats / FOURTH_DIVISOR + 1;
-                        seatsLastRow = this.seats % FOURTH_DIVISOR;
-                    }
+                    rows = this.seats / FOURTH_DIVISOR;
                     seatsForRow = FOURTH_DIVISOR;
                 }
             }
         }
-        List<String> rowsNames = new ArrayList<>();
-        for (int i = 0 ; i < rows ; i++) {
-        	rowsNames.add
+        final List<Integer> listOfSeatsForRow = new ArrayList<>();
+        for (int i = 1; i <= seatsForRow; i++) {
+        	listOfSeatsForRow.add(i);
+        }
+        for (int i = 0; i < rows; i++) {
+        	seatsDispositionMap.put((char) (i + 65), listOfSeatsForRow);
         }
     }
 
@@ -99,8 +77,8 @@ public class RoomImpl implements Room {
     }
 
     @Override
-    public void setScreening() {
-
+    public void setScreening(final Film film) {
+        
     }
 
     @Override
@@ -113,6 +91,4 @@ public class RoomImpl implements Room {
         return this.seats;
     }
     
-    
-
 }
