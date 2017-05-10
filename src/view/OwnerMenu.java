@@ -35,8 +35,7 @@ public class OwnerMenu extends JFrame {
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
 
-        //Set layout and background color for the panel
-        this.panel.setLayout(new FlowLayout());
+        //Set background color for the panel
         this.panel.setBackground(Color.WHITE);
 
         //Set border of my panel

@@ -144,8 +144,7 @@ public class SelectSeatsInRoom extends JFrame {
         //Create the norther panel
         final JPanel northPanel = new JPanel();
 
-        //Set layout and background color for the panel
-        northPanel.setLayout(new FlowLayout());
+        //Set background color for the panel
         northPanel.setBackground(Color.WHITE);
 
         //Insert one button for each projection in panel
