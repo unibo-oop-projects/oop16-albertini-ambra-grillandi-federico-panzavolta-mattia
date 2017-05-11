@@ -91,4 +91,12 @@ public enum Genre {
     Genre(final double price) {
         this.price = price;
     }
+
+    /**
+     * It returns the price of a genre.
+     * @return the price.
+     */
+    double getPrice() {
+        return this.price;
+    }
 }
