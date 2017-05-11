@@ -1,7 +1,5 @@
 package model;
 
-import java.util.List;
-
 /**
  * This interface represents a room.
  * 
@@ -14,7 +12,7 @@ public interface Room {
      * 
      * @return this film details
      */
-    List<Film> getFilm();
+    Film getFilm();
 
     /**
      *  set the film in the room.

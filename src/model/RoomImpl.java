@@ -19,15 +19,15 @@ public class RoomImpl implements Room {
     private static final int MIN_SEATS = 100;
     private static final int MAX_SEATS = 400;
     private static final int FILM_LENGHT_FOR_ONE_MORE_SCREENING = 150;
-    private static final int ONE_MORE_FILM = 1;
-    private static final int TWO_MORE_FILM = 2;
+    private static final int THREE_PROJECTIONS = 3;
+    private static final int TWO_PROJECTIONS = 2;
     
     private String roomName;
     private final int seats;
     private int nScreenings;
     private int rows;
     private int seatsForRow;
-    private final List<Film> filmsScreened;
+    private Film filmScreenedInThisRoom;
     private Map<Character, List<Integer>> seatsDispositionMap;
 
     public RoomImpl(final String roomName, final int seats) {
@@ -69,40 +69,28 @@ public class RoomImpl implements Room {
 
 
     @Override
-    public List<Film> getFilm() {
-        return this.filmsScreened;
+    public Film getFilm() {
+        return this.filmScreenedInThisRoom;
     }
 
     @Override
-    public void setFilm(final Film film) {
-    	if (this.filmsScreened == null) {
-    		 this.filmsScreened.add(film);
+    public void setFilm(Film film) {
+    	if (this.filmScreenedInThisRoom == null) {
+    		 this.filmScreenedInThisRoom = film;
     		 this.nScreenings = setScreening (film.getLenght());
     	}
     	else {
-    		if (this.nScreenings == TWO_MORE_FILM) {
-    			this.filmsScreened.add(film);
-    			this.nScreenings--;
-    		}
-    		else {
-    			if (this.nScreenings == ONE_MORE_FILM) {
-    				this.filmsScreened.add(film);
-        			this.nScreenings--;
-    			}
-    			else {
-    				System.out.println("You can't add any more films to this room");
-    			}
-    		}
+    		System.out.println("You can't add any more films in this romm");
     	}
     }
 
     @Override
     public int setScreening(final int filmLength) {
 		if (filmLength > FILM_LENGHT_FOR_ONE_MORE_SCREENING) {
-			return this.nScreenings = ONE_MORE_FILM;
+			return this.nScreenings = TWO_PROJECTIONS;
 		}
 		else {
-			return this.nScreenings = TWO_MORE_FILM;
+			return this.nScreenings = THREE_PROJECTIONS;
 		}
     }
 
