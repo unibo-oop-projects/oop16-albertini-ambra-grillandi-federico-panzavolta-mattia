@@ -41,12 +41,12 @@ public class FilmControllerImpl implements FilmController {
     @Override
     public void setFilmInRoom(final int roomNumber, final String title) throws TitleException {
         Film film = this.findFilm(title);
-        if (!this.addFilmList().get(roomNumber).is3DAllowed() && film.is3D()) {
+        if (!this.addRoomList().get(roomNumber).is3DAllowed() && film.is3D()) {
             Film film2 = new FilmImpl(film.getName(), film.getLenght(),
                     film.getGenre(), film.isOver14(), !film.is3D(), film.getCost());
-            this.addFilmList().get(roomNumber).setFilm(film2);
+            this.addRoomList().get(roomNumber).setFilm(film2);
         }
-        this.addFilmList().get(roomNumber).setFilm(film);
+        this.addRoomList().get(roomNumber).setFilm(film);
     }
 
     @Override
