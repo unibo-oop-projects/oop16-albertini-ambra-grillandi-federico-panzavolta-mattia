@@ -96,11 +96,6 @@ public class ScreeningControllerImpl implements ScreeningController {
         return this.seatsPosition.get(pos);
     }
 
-    private Map<String, List<Boolean>> getSeatsMap(final Room room) {
-        //TODO
-        return null;
-    }
-
     private int emptySeats(final Map<String, List<Boolean>> screening) {
         int num = 0;
         for (Map.Entry<String, List<Boolean>> entry : screening.entrySet()) {
