@@ -42,11 +42,4 @@ public interface Film {
      */
      Boolean is3D();
 
-     /**
-     * Return the film's cost.
-     * 
-     * @return the cost to buy this film
-     */
-     int getCost();
-
 }

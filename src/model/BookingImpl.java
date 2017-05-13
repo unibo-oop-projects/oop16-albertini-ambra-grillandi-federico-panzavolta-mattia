@@ -15,9 +15,9 @@ public class BookingImpl implements Booking {
     private int seatsLeft;
 
     public BookingImpl(Boolean online, Room room, int nTickets) {
-        online = this.online;
-        room = this.room;
-        nTickets = this.nTickets;
+        this.online = online;
+        this.room = room;
+        this.nTickets = nTickets;
 
     }
 
@@ -42,7 +42,18 @@ public class BookingImpl implements Booking {
             throw 
     	}
     	return true;
-		
     }
-
+    
+    public static class Discount {
+    	
+    	private int nStudents;
+    	private int nUnder14;
+    	private int nTickets;
+    	
+    	public Discount (int nTickets, int nUnder14, int nStudents) {
+    		this.nTickets = nTickets;
+    		this.nUnder14 = nUnder14;
+    		this.nStudents = nStudents;
+    	}
+    }
 }

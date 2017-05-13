@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
+import utilities.CreateCinema;
 
 public class CinemaImpl implements Cinema {
 

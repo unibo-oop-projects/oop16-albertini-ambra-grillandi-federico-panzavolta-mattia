@@ -12,7 +12,6 @@ public class FilmImpl implements Film {
     private final String genre;
     private final boolean over14;
     private final boolean threeDimensional;
-    private final int cost;
 
     /**
      * Builds a new {@link FilmImpl}.
@@ -27,17 +26,14 @@ public class FilmImpl implements Film {
      *            the film is rated 14
      * @param threeDimensional
      *            the film is 3D
-     * @param cost
-     *            the film cost
      *
      */
-    public FilmImpl(final String name, final int length, final String genre, final boolean over14, final boolean threeDimensional, final int cost) {
+    public FilmImpl(final String name, final int length, final String genre, final boolean over14, final boolean threeDimensional) {
         this.name = name;
         this.length = length;
         this.genre = genre;
         this.over14 = over14;
         this.threeDimensional = threeDimensional;
-        this.cost = cost;
     }
 
     @Override
@@ -63,11 +59,6 @@ public class FilmImpl implements Film {
     @Override
     public Boolean is3D() {
         return this.threeDimensional;
-    }
-
-    @Override
-    public int getCost() {
-        return this.cost;
     }
 
 }
