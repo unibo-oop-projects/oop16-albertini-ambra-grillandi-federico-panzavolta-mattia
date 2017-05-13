@@ -101,4 +101,21 @@ public interface Controller {
      * @return the list of titles of all the movies bought by the cinema.
      */
     List<String> getTitlesList();
+
+    // These methods use methods of ScreeningController.
+
+    // These methods use methods of SetUserImpl.
+    /**
+     * It sets the owner's password using insertPassword of SetOwner.
+     * @param password the password of the owner.
+     * @throws PasswordException if the password is not correct.
+     */
+    void insertPasswordForOwner(String password) throws PasswordException;
+
+    /**
+     * It sets the staff's password using insertPassword() of SetStaff.
+     * @param password the staff's password.
+     * @throws PasswordException if the password is not correct.
+     */
+    void insertPasswordForStaff(String password) throws PasswordException;
 }

@@ -13,6 +13,9 @@ public class ControllerImpl implements Controller {
 
     private BookingController bookingC;
     private DiscountController discountC;
+    private ScreeningController screeningC;
+    private SetUser ownerC;
+    private SetUser staffC;
 
     /**
      * This is the constructor of ControllerImpl.
@@ -20,7 +23,9 @@ public class ControllerImpl implements Controller {
     public ControllerImpl() {
         this.bookingC = new BookingControllerImpl();
         this.discountC = new DiscountControllerImpl();
-
+        this.screeningC = new ScreeningControllerImpl();
+        this.ownerC = new SetOwner();
+        this.staffC = new SetStaff();
     }
 
     /**
@@ -37,6 +42,14 @@ public class ControllerImpl implements Controller {
      */
     public DiscountController getDiscountC() {
         return this.discountC;
+    }
+
+    /**
+     * It is the getter for the field screeningC.
+     * @return the value of screeningC.
+     */
+    public ScreeningController getScreeningC() {
+        return this.screeningC;
     }
 
     // They call methods of BookingController.
@@ -103,5 +116,19 @@ public class ControllerImpl implements Controller {
     @Override
     public List<String> getTitlesList() {
         return FilmController.returnTitles();
+    }
+
+    // They use methods of ScreeningController.
+
+    // They use methods of SetUserImpl.
+
+    @Override
+    public void insertPasswordForOwner(final String password) throws PasswordException {
+         this.ownerC.insertPassword(password);
+    }
+
+    @Override
+    public void insertPasswordForStaff(final String password) throws PasswordException {
+        this.staffC.insertPassword(password);
     }
 }
