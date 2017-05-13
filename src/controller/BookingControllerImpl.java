@@ -20,7 +20,7 @@ public class BookingControllerImpl implements BookingController {
     private Room bookedRoom;
 
     @Override
-    public int searchRoom(final String filmTitle) throws IllegalArgumentException {
+    public void searchRoom(final String filmTitle) throws IllegalArgumentException {
         List<Room> roomList = CreateCinema.getCinema().getRoomList();
         roomList.forEach(room -> {
             // The room with the film "filmTitle" is saved in the field bookedRoom.
@@ -31,7 +31,6 @@ public class BookingControllerImpl implements BookingController {
         if (this.bookedRoom.equals(null)) {
             throw new IllegalArgumentException();
         }
-        return roomList.indexOf(bookedRoom);
     }
 
     @Override
