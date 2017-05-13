@@ -1,12 +1,15 @@
 package controller;
 
+import model.BookingImpl;
+import model.BookingImpl.Discount;
+
 /**
  * Implementation for DiscountController.
  */
 public class DiscountControllerImpl implements DiscountController {
 
     // The discount on the booking.
-    private Discount discount;
+    private Discount discount = null;
 
     @Override
     public Discount getDiscount() {

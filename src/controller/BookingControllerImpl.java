@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import model.Booking;
-import model.BookingImpl;
+import model.BookingImpl.Discount;
 import model.Cinema;
 import model.Room;
 import model.RoomImpl;
@@ -17,10 +17,10 @@ import utilities.CreateCinema;
 public class BookingControllerImpl implements BookingController {
 
     // The room in which they want to book the film.
-    private Room bookedRoom;
+    private Room bookedRoom = null;
 
     @Override
-    public int searchRoom(final String filmTitle) throws IllegalArgumentException {
+    public void searchRoom(final String filmTitle) throws IllegalArgumentException {
         List<Room> roomList = CreateCinema.getCinema().getRoomList();
         roomList.forEach(room -> {
             // The room with the film "filmTitle" is saved in the field bookedRoom.
@@ -28,18 +28,15 @@ public class BookingControllerImpl implements BookingController {
                 this.bookedRoom = room;
             }
         });
-        if (this.bookedRoom.equals(null)) {
+        if (this.bookedRoom == null) {
             throw new IllegalArgumentException();
         }
-        return roomList.indexOf(bookedRoom);
     }
 
     @Override
-    public double setBooking(final boolean isOnline, final int nTickets, final int nUnder14, final int nStudents) {
-        // Creation of the discount for this booking.
-        Discount dis = new DiscountControllerImpl().setDiscount(nTickets, nUnder14, nStudents);
+    public double setBooking(final boolean isOnline, final Discount dis) {
         // Creation of the booking.
-        Booking booking = new BookingImpl(isOnline, this.bookedRoom, nTickets);
+        Booking booking = new BookingImpl(isOnline, this.bookedRoom, dis.getNTickets());
         return booking.computePrice(dis);
     }
 

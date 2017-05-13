@@ -16,7 +16,7 @@ public final class Multiplex {
      * @param args main arguments.
      */
     public static void main(final String[] args) {
-        StartingView view = new StartingView();
+        new StartingView();
     }
 
 }

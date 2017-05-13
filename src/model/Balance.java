@@ -11,21 +11,21 @@ public interface Balance {
      * 
      * @return the budget of the multiplex
      */
-    int getBudget();
+    double getBudget();
 
     /**
      * Return the total box office.
      * 
      * @return the money earned with the sell of the tickets
      */
-    int getBoxOffice();
+    double getBoxOffice();
 
     /**
      * Return the cost to buy a film.
      * 
      * @return the cost to buy a film
      */
-    int getExpense();
+    double getExpense();
 
     /**
      * Calculate the box office.
@@ -39,13 +39,13 @@ public interface Balance {
      * 
      * @return the calculated cost of the film.
      */
-    int incExpense(Film film);
+    double incExpense(Film film);
 
     /**
      * Calculate the total budget of the multiplex.
      * 
      * @return the budget after the calculation.
      */
-    int computeBudget();
+    double computeBudget();
 
 }

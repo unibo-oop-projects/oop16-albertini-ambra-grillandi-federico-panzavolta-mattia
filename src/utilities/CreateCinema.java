@@ -4,6 +4,8 @@ import model.Balance;
 import model.BalanceImpl;
 import model.Cinema;
 import model.CinemaImpl;
+import model.Owner;
+import model.OwnerImpl;
 
 /**
  * It is the static class that creates the cinema and its owner and balance.

@@ -1,28 +1,40 @@
 package controller;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
+import model.Cinema;
 import model.Film;
+import model.FilmImpl;
 import model.Room;
+import utilities.CreateCinema;
+import utilities.Genre;
 
 /**
- * 
- * It is the interface used to choose movies for the cinema.
- *
+ * It is the static class used to choose movies for the cinema.
  */
-public interface FilmController {
+public final class FilmController {
+
+    private FilmController() {
+
+    }
 
     /**
      * It is used to show the movie list.
      * @return the list of the possible movies.
      */
-    List<Film> addFilmList();
+    public static List<Film> addFilmList() {
+        return CreateCinema.getCinema().getFilmList();
+    }
 
     /**
      * It is used to show the room list.
      * @return the list of room in the cinema.
      */
-    List<Room> addRoomList();
+    public static List<Room> addRoomList() {
+        return CreateCinema.getCinema().getRoomList();
+    }
 
     /**
      * It is used to buy a new movie and to insert it in the movie list of the cinema.
@@ -35,8 +47,18 @@ public interface FilmController {
      * @param cost of the movie for the cinema's owner that wants to buy it.
      * @throws NewFilmException if the film the owner wants to buy is already in the movie list.
      */
-    void buyNewFilm(int roomNumber, String name, int length, String genre, 
-            boolean over14, boolean threeDim, int cost) throws NewFilmException;
+    public static void buyNewFilm(final int roomNumber, final Genre name, final int length, 
+            final String genre, final boolean over14, final boolean threeDim, final int cost) 
+                    throws NewFilmException {
+        Film newFilm = new FilmImpl(name, length, genre, over14, threeDim);
+        CreateCinema.getCinema().getFilmList().forEach(film -> {
+            if (film.equals(newFilm)) {
+                throw new NewFilmException();
+            }
+        });
+        CreateCinema.getCinema().buyFilm(newFilm);
+        setFilmInRoom(roomNumber, newFilm.getName());
+    }
 
     /**
      * It is used to set the chosen film in the chosen room.
@@ -44,10 +66,41 @@ public interface FilmController {
      * @param title of the film chosen by the owner for the room.
      * @throws TitleException if the title is not the one of a film in the film list.
      */
-    void setFilmInRoom(int roomNumber, String title) throws TitleException;
+    public static void setFilmInRoom(final int roomNumber, final String title) throws TitleException {
+        Film film = findFilm(title);
+        /*if (!addRoomList().get(roomNumber).is3DAllowed() && film.is3D()) {
+            Film film2 = new FilmImpl(film.getName(), film.getLenght(),
+                    film.getGenre(), film.isOver14(), !film.is3D(), film.getCost());
+            addRoomList().get(roomNumber).setFilm(film2);
+        }*/
+       addRoomList().get(roomNumber).setFilm(film);
+    }
 
     /**
      * @return the list of titles of all the movies bought by the cinema.
      */
-    List<String> returnTitles();
+    public static List<String> returnTitles() {
+        List<Film> filmList = CreateCinema.getCinema().getFilmList();
+        //It creates a list of string transforming the list of film in a list of titles.
+        return new ArrayList<String>(Arrays.asList(filmList.stream()
+                                                           .map(f -> f.getName())
+                                                           .toArray(String[] :: new)));
+    }
+
+    /**
+     * It finds the film that has the title passed as argument.
+     * @param title the title of the film researched.
+     * @return the film.
+     * @throws IllegalArgumentException if the film with that title is not in the film list.
+     */
+    private static Film findFilm(final String title) throws TitleException {
+        List<Film> film = CreateCinema.getCinema().getFilmList();
+        //It searches the film with that title in the list.
+        film.stream().filter(f -> f.getName().equals(title)).close();
+        //It throws the exception if the new size of the list is different from 1.
+        if (film.size() != 1) {
+            throw new TitleException();
+        }
+        return film.get(0);
+    }
 }

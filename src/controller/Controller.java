@@ -1,0 +1,121 @@
+package controller;
+
+import java.util.List;
+
+import model.Film;
+import model.Room;
+
+
+/**
+ * This is the Controller interface.
+ *
+ */
+public interface Controller {
+
+    //These methods use methods of BookingController.
+    /**
+     * It searches the room using searchRoom() from BookingController.
+     * @param filmTitle the title of the movie that he wants to book.
+     * @throws IllegalArgumentException if the movie isn't screened in a room.
+     * @return the index of required room.
+     */
+    int searchRoom(String filmTitle) throws IllegalArgumentException;
+
+    /**
+     * It sets the booking calling setBooking() from BookingController.
+     * @param isOnline is true if the booking is done by the client,
+     *        false if it is done by the owner.
+     * @return the price of the booking.
+     */
+    double booking(boolean isOnline);
+
+    //These methods use methods of CinemaBalance.
+    /**
+     * It returns the total balance of the cinema using getTotBalance() of CinemaBalance.
+     * @return the total balance of the cinema.
+     */
+    double totBalance();
+
+    /**
+     * It returns the box office of the cinema using getCinemaBoxOffice() of CinemaBalance.
+     * @return the box office of the cinema.
+     */
+    double cinemaBoxOffice();
+
+    /**
+     * It returns the expense of the cinema using getCinemaExpense() of CinemaBalance.
+     * @return the expense of the cinema.
+     */
+    double cinemaExpense();
+
+    // This one uses methods of DiscountController.
+    /**
+     * It checks the discount on the booking using checkDiscount() of DiscountController.
+     * @param nTickets the number of the tickets that he/she wants to book.
+     * @param nUnder14 the number of the people who want to go to the cinema that are under 14.
+     * @param nStudents the number of students who want to go to the cinema.
+     * @return false if the number of tickets are more than the max of tickets that can be booked,
+     *               if the number of people under 14 are more than the number of tickets,
+     *               if the students are more than the ticket that they are booking.
+     */
+    boolean checkDiscount(int nTickets, int nUnder14, int nStudents);
+
+    // These methods use methods of FilmController.
+    /**
+     * It uses addFilmList() of FilmController.
+     * @return the list of the possible movies.
+     */
+    List<Film> addFilmList();
+
+    /**
+     * It uses addRoomList() of FilmController.
+     * @return the list of room in the cinema.
+     */
+    List<Room> addRoomList();
+
+    /**
+     * It uses buyNewFilm() of FilmController.
+     * @param roomNumber the position of the room in the roomList.
+     * @param name of the movie.
+     * @param length of the movie.
+     * @param genre of the movie.
+     * @param over14 if this movie can't be seen from people that are less than 14.
+     * @param threeDim if this movie can be screening in 3D.
+     * @param cost of the movie for the cinema's owner that wants to buy it.
+     * @throws NewFilmException if the film the owner wants to buy is already in the movie list.
+     */
+    void buyNewFilm(int roomNumber, String name, int length, 
+            String genre, boolean over14, boolean threeDim, int cost) 
+                    throws NewFilmException;
+
+    /**
+     * It uses setFilmInRoom() of FilmController.
+     * @param roomNumber the position of the room in the roomList.
+     * @param title of the film chosen by the owner for the room.
+     * @throws TitleException if the title is not the one of a film in the film list.
+     */
+    void setFilmInRoom(int roomNumber, String title) throws TitleException;
+
+    /**
+     * It uses returnTitles() of FilmController.
+     * @return the list of titles of all the movies bought by the cinema.
+     */
+    List<String> getTitlesList();
+
+    // These methods use methods of ScreeningController.
+
+    // These methods use methods of SetUserImpl.
+    /**
+     * It sets the owner's password using insertPassword of SetOwner.
+     * @param password the password of the owner.
+     * @throws PasswordException if the password is not correct.
+     */
+    void insertPasswordForOwner(String password) throws PasswordException;
+
+    /**
+     * It sets the staff's password using insertPassword() of SetStaff.
+     * @param password the staff's password.
+     * @throws PasswordException if the password is not correct.
+     */
+    void insertPasswordForStaff(String password) throws PasswordException;
+}
