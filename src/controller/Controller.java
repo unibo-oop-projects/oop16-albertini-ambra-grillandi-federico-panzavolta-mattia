@@ -19,12 +19,9 @@ public interface Controller {
      * It sets the booking calling setBooking() from BookingController.
      * @param isOnline is true if the booking is done by the client,
      *        false if it is done by the owner.
-     * @param nTickets the number of tickets booked.
-     * @param nUnder14 the number of people who are less than 14 years old.
-     * @param nStudents the number of students that want to buy a ticket.
      * @return the price of the booking.
      */
-    double booking(boolean isOnline, int nTickets, int nUnder14, int nStudents);
+    double booking(boolean isOnline);
 
     //These methods use methods of CinemaBalance.
     /**
