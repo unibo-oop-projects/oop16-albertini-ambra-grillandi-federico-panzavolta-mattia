@@ -11,22 +11,42 @@ import model.Room;
 import utilities.CreateCinema;
 
 /**
- * Implementation for FilmController.
+ * It is the static class used to choose movies for the cinema.
  */
-public class FilmControllerImpl implements FilmController {
+public final class FilmControllerImpl {
 
-    @Override
-    public List<Film> addFilmList() {
+    private FilmControllerImpl() {
+
+    }
+
+    /**
+     * It is used to show the movie list.
+     * @return the list of the possible movies.
+     */
+    public static List<Film> addFilmList() {
         return CreateCinema.getCinema().getFilmList();
     }
 
-    @Override
-    public List<Room> addRoomList() {
+    /**
+     * It is used to show the room list.
+     * @return the list of room in the cinema.
+     */
+    public static List<Room> addRoomList() {
         return CreateCinema.getCinema().getRoomList();
     }
 
-    @Override
-    public void buyNewFilm(final int roomNumber, final String name, final int length, 
+    /**
+     * It is used to buy a new movie and to insert it in the movie list of the cinema.
+     * @param roomNumber the position of the room in the roomList.
+     * @param name of the movie.
+     * @param length of the movie.
+     * @param genre of the movie.
+     * @param over14 if this movie can't be seen from people that are less than 14.
+     * @param threeDim if this movie can be screening in 3D.
+     * @param cost of the movie for the cinema's owner that wants to buy it.
+     * @throws NewFilmException if the film the owner wants to buy is already in the movie list.
+     */
+    public static void buyNewFilm(final int roomNumber, final String name, final int length, 
             final String genre, final boolean over14, final boolean threeDim, final int cost) 
                     throws NewFilmException {
         Film newFilm = new FilmImpl(name, length, genre, over14, threeDim, cost);
@@ -36,22 +56,29 @@ public class FilmControllerImpl implements FilmController {
             }
         });
         CreateCinema.getCinema().buyFilm(newFilm);
-        this.setFilmInRoom(roomNumber, newFilm.getName());
+        setFilmInRoom(roomNumber, newFilm.getName());
     }
 
-    @Override
-    public void setFilmInRoom(final int roomNumber, final String title) throws TitleException {
-        Film film = this.findFilm(title);
-        if (!this.addRoomList().get(roomNumber).is3DAllowed() && film.is3D()) {
+    /**
+     * It is used to set the chosen film in the chosen room.
+     * @param roomNumber the position of the room in the roomList.
+     * @param title of the film chosen by the owner for the room.
+     * @throws TitleException if the title is not the one of a film in the film list.
+     */
+    public static void setFilmInRoom(final int roomNumber, final String title) throws TitleException {
+        Film film = findFilm(title);
+        if (!addRoomList().get(roomNumber).is3DAllowed() && film.is3D()) {
             Film film2 = new FilmImpl(film.getName(), film.getLenght(),
                     film.getGenre(), film.isOver14(), !film.is3D(), film.getCost());
-            this.addRoomList().get(roomNumber).setFilm(film2);
+            addRoomList().get(roomNumber).setFilm(film2);
         }
-        this.addRoomList().get(roomNumber).setFilm(film);
+       addRoomList().get(roomNumber).setFilm(film);
     }
 
-    @Override
-    public List<String> returnTitles() {
+    /**
+     * @return the list of titles of all the movies bought by the cinema.
+     */
+    public static List<String> returnTitles() {
         List<Film> filmList = CreateCinema.getCinema().getFilmList();
         //It creates a list of string transforming the list of film in a list of titles.
         return new ArrayList<String>(Arrays.asList(filmList.stream()
@@ -65,7 +92,7 @@ public class FilmControllerImpl implements FilmController {
      * @return the film.
      * @throws IllegalArgumentException if the film with that title is not in the film list.
      */
-    private Film findFilm(final String title) throws TitleException {
+    private static Film findFilm(final String title) throws TitleException {
         List<Film> film = CreateCinema.getCinema().getFilmList();
         //It searches the film with that title in the list.
         film.stream().filter(f -> f.getName().equals(title)).close();
