@@ -13,9 +13,9 @@ import utilities.CreateCinema;
 /**
  * It is the static class used to choose movies for the cinema.
  */
-public final class FilmControllerImpl {
+public final class FilmController {
 
-    private FilmControllerImpl() {
+    private FilmController() {
 
     }
 
