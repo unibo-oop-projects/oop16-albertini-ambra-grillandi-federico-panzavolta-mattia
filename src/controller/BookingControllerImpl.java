@@ -34,11 +34,9 @@ public class BookingControllerImpl implements BookingController {
     }
 
     @Override
-    public double setBooking(final boolean isOnline, final int nTickets, final int nUnder14, final int nStudents) {
-        // Creation of the discount for this booking.
-        Discount dis = new DiscountControllerImpl().setDiscount(nTickets, nUnder14, nStudents);
+    public double setBooking(final boolean isOnline, final Discount dis) {
         // Creation of the booking.
-        Booking booking = new BookingImpl(isOnline, this.bookedRoom, nTickets);
+        Booking booking = new BookingImpl(isOnline, this.bookedRoom, dis.getNTickets());
         return booking.computePrice(dis);
     }
 
