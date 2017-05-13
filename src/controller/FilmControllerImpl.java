@@ -1,6 +1,7 @@
 package controller;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import model.Cinema;
@@ -51,11 +52,11 @@ public class FilmControllerImpl implements FilmController {
 
     @Override
     public List<String> returnTitles() {
-        List<String> titlesList = new ArrayList<>();
-        CreateCinema.getCinema().getFilmList().stream()
-                                              .map(film -> film.getName())
-                                              .forEach(s -> titlesList.add(s));
-        return titlesList;
+        List<Film> filmList = CreateCinema.getCinema().getFilmList();
+        //It creates a list of string transforming the list of film in a list of titles.
+        return new ArrayList<String>(Arrays.asList(filmList.stream()
+                                                           .map(f -> f.getName())
+                                                           .toArray(String[] :: new)));
     }
 
     /**
@@ -65,11 +66,13 @@ public class FilmControllerImpl implements FilmController {
      * @throws IllegalArgumentException if the film with that title is not in the film list.
      */
     private Film findFilm(final String title) throws TitleException {
-        CreateCinema.getCinema().getFilmList().forEach(film -> {
-            if (film.getName().equals(title)) {
-                return film;
-            }
-        });
-        throw new TitleException();
+        List<Film> film = CreateCinema.getCinema().getFilmList();
+        //It searches the film with that title in the list.
+        film.stream().filter(f -> f.getName().equals(title)).close();
+        //It throws the exception if the new size of the list is different from 1.
+        if (film.size() != 1) {
+            throw new TitleException();
+        }
+        return film.get(0);
     }
 }
