@@ -11,10 +11,7 @@ public class DiscountControllerImpl implements DiscountController {
     // The discount on the booking.
     private Discount discount = null;
 
-    /**
-     * This is the getter of the field discount.
-     * @return the field discount.
-     */
+    @Override
     public Discount getDiscount() {
         return this.discount;
     }

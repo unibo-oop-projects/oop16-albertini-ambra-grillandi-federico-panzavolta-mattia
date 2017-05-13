@@ -1,10 +1,19 @@
 package controller;
 
+import model.BookingImpl.Discount;
+
 /**
  * It is the interface used to set the discount.
  * 
  */
 public interface DiscountController {
+
+    /**
+     * It returns the computed discount.
+     * @return the discount
+     */
+    Discount getDiscount();
+
     /**
      * It sets the discount for the tickets.
      * @param nTickets the number of the tickets that he/she wants to book.
