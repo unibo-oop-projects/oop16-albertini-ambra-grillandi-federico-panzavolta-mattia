@@ -29,13 +29,16 @@ public class Test {
     @org.junit.Test
     public void testController() {
         // Testing methods that call BookingController methods.
-        testBookingController();
+        testDiscountController(1, 0, 0, true);
+        testBookingController("Title");
     }
+
     /**
      * Test of BookingController.
+     * @param title the title of the movie they want to see.
      */
     @org.junit.Test
-    public void testBookingController() {
+    public void testBookingController(final String title) {
     	Film film1 = new FilmImpl("Title", LENGTH, Genre.ACTION, false, false);
         testCinema.buyFilm(film1, testBalance);
         testCinema.addInRoom("Title");
@@ -68,10 +71,15 @@ public class Test {
 
     /**
      * Test of DiscountController.
+     * @param nTickets the number of tickets they want to book
+     * @param nUnder14 the number of people that are less than 14 years old
+     * @param nStudents the number of students that want to go to the cinema
+     * @param bool the condition for the test: if we want to test a right discount it is true.
      */
     @org.junit.Test
-    public void testDiscountController() {
-
+    public void testDiscountController(final int nTickets, final int nUnder14, final int nStudents, final boolean bool) {
+        //Testing checkDiscount().
+        assertEquals(cont.checkDiscount(nTickets, nUnder14, nStudents), bool);
     }
 
     /**
