@@ -9,6 +9,7 @@ import model.Film;
 import model.FilmImpl;
 import model.Room;
 import utilities.CreateCinema;
+import utilities.Genre;
 
 /**
  * It is the static class used to choose movies for the cinema.
@@ -46,10 +47,10 @@ public final class FilmController {
      * @param cost of the movie for the cinema's owner that wants to buy it.
      * @throws NewFilmException if the film the owner wants to buy is already in the movie list.
      */
-    public static void buyNewFilm(final int roomNumber, final String name, final int length, 
+    public static void buyNewFilm(final int roomNumber, final Genre name, final int length, 
             final String genre, final boolean over14, final boolean threeDim, final int cost) 
                     throws NewFilmException {
-        Film newFilm = new FilmImpl(name, length, genre, over14, threeDim, cost);
+        Film newFilm = new FilmImpl(name, length, genre, over14, threeDim);
         CreateCinema.getCinema().getFilmList().forEach(film -> {
             if (film.equals(newFilm)) {
                 throw new NewFilmException();
@@ -67,11 +68,11 @@ public final class FilmController {
      */
     public static void setFilmInRoom(final int roomNumber, final String title) throws TitleException {
         Film film = findFilm(title);
-        if (!addRoomList().get(roomNumber).is3DAllowed() && film.is3D()) {
+        /*if (!addRoomList().get(roomNumber).is3DAllowed() && film.is3D()) {
             Film film2 = new FilmImpl(film.getName(), film.getLenght(),
                     film.getGenre(), film.isOver14(), !film.is3D(), film.getCost());
             addRoomList().get(roomNumber).setFilm(film2);
-        }
+        }*/
        addRoomList().get(roomNumber).setFilm(film);
     }
 

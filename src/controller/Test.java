@@ -5,6 +5,7 @@ import static org.junit.Assert.*;
 import model.Balance;
 import model.BalanceImpl;
 import model.Cinema;
+import model.Film;
 import model.FilmImpl;
 import utilities.CreateCinema;
 import utilities.Genre;
@@ -39,7 +40,7 @@ public class Test {
      */
     @org.junit.Test
     public void testBookingController(final String title) {
-    	Film film1 = new FilmImpl("Title", LENGTH, Genre.ACTION, false, false);
+        Film film1 = new FilmImpl("Title", LENGTH, Genre.ACTION, false, false);
         testCinema.buyFilm(film1, testBalance);
         testCinema.addInRoom("Title");
         int pos = cont.searchRoom("Title");
