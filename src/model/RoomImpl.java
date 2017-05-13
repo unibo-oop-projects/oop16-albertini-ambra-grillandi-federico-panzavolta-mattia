@@ -36,7 +36,6 @@ public class RoomImpl implements Room {
         }
         this.seats = seats;
         this.roomName = roomName;
-        this.filmsScreened = new ArrayList<>();
         this.seatsDispositionMap = new HashMap<>();
         if (this.seats <= 150) {
             rows = this.seats / FIRST_DIVISOR;
@@ -74,7 +73,7 @@ public class RoomImpl implements Room {
     }
 
     @Override
-    public void setFilm(Film film) {
+    public void setFilm(final Film film) {
     	if (this.filmScreenedInThisRoom == null) {
     		 this.filmScreenedInThisRoom = film;
     		 this.nScreenings = setScreening (film.getLenght());
