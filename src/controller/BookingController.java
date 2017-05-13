@@ -1,5 +1,6 @@
 package controller;
 
+import model.BookingImpl.Discount;
 import model.Room;
 
 /**

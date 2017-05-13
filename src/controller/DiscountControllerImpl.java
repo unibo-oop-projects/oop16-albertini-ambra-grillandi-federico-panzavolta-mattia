@@ -1,5 +1,8 @@
 package controller;
 
+import model.BookingImpl;
+import model.BookingImpl.Discount;
+
 /**
  * Implementation for DiscountController.
  */

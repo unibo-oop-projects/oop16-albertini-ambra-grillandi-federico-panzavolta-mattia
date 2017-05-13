@@ -62,7 +62,7 @@ public class ControllerImpl implements Controller {
 
     @Override
     public double booking(final boolean isOnline) {
-        return bookingC.setBooking(isOnline, this.discountC);
+        return bookingC.setBooking(isOnline, this.discountC.getDiscount());
     }
 
     // They call methods of CinemaBalance.

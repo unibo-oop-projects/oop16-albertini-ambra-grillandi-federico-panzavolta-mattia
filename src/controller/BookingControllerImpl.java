@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import model.Booking;
-import model.BookingImpl;
+import model.BookingImpl.Discount;
 import model.Cinema;
 import model.Room;
 import model.RoomImpl;
@@ -28,7 +28,7 @@ public class BookingControllerImpl implements BookingController {
                 this.bookedRoom = room;
             }
         });
-        if (this.bookedRoom.equals(null)) {
+        if (this.bookedRoom == null) {
             throw new IllegalArgumentException();
         }
     }
