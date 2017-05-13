@@ -17,7 +17,7 @@ import utilities.CreateCinema;
 public class BookingControllerImpl implements BookingController {
 
     // The room in which they want to book the film.
-    private Room bookedRoom;
+    private Room bookedRoom = null;
 
     @Override
     public void searchRoom(final String filmTitle) throws IllegalArgumentException {
