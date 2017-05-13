@@ -2,7 +2,9 @@ package controller;
 
 import static org.junit.Assert.*;
 
+import model.Balance;
 import model.BalanceImpl;
+import model.Cinema;
 import model.FilmImpl;
 import utilities.CreateCinema;
 import utilities.Genre;
@@ -14,42 +16,41 @@ import utilities.Genre;
  */
 public class Test {
 
+    private static final int LENGTH = 120;
+    private static Cinema testCinema = CreateCinema.getCinema();
+//  private static Owner testOwner = CreateCinema.getOwner();
+    private static Balance testBalance = CreateCinema.getBalance();
+
+    private Controller cont = new ControllerImpl();
+
+    /**
+     * Test of Controller.
+     */
+    @org.junit.Test
+    public void testController() {
+        // Testing methods that call BookingController methods.
+        testBookingController();
+    }
     /**
      * Test of BookingController.
      */
     @org.junit.Test
     public void testBookingController() {
-        CreateCinema.getCinema().buyFilm(new FilmImpl("name", 120, Genre.ACTION, false, false));
-        CreateCinema.getCinema().addInRoom("name");
-        BookingController testBooking = new BookingControllerImpl();
-        assertEquals(testBooking.getBookedRoom(), CreateCinema.getCinema().getRoomList().get(0));
-        Double price = testBooking.setBooking(true, 1, 0, 0);
-        assertTrue(price.equals(10.0));
-        price = testBooking.setBooking(false, 1, 0, 0);
-        assertTrue(price.equals(10.0));
-        price = testBooking.setBooking(true, 10, 0, 0);
-        assertTrue(price.equals(10.0));
-        price = testBooking.setBooking(false, 10, 0, 0);
-        assertTrue(price.equals(10.0));
-        price = testBooking.setBooking(true, 3, 1, 0);
-        assertTrue(price.equals(10.0));
-        price = testBooking.setBooking(false, 3, 1, 0);
-        assertTrue(price.equals(10.0));
-        price = testBooking.setBooking(true, 2, 2, 0);
-        assertTrue(price.equals(10.0));
-        price = testBooking.setBooking(false, 2, 2, 0);
-        assertTrue(price.equals(10.0));
-        price = testBooking.setBooking(true, 3, 0, 1);
-        assertTrue(price.equals(10.0));
-        price = testBooking.setBooking(false, 3, 0, 1);
-        assertTrue(price.equals(10.0));
-        price = testBooking.setBooking(true, 2, 0, 2);
-        assertTrue(price.equals(10.0));
-        price = testBooking.setBooking(false, 2, 0, 2);
-        assertTrue(price.equals(10.0));
-        price = testBooking.setBooking(false, 2, 1, 1);
-        assertTrue(price.equals(10.0));
-        //finire esempi
+    	Film film1 = new FilmImpl("Title", LENGTH, Genre.ACTION, false, false);
+        testCinema.buyFilm(film1, testBalance);
+        testCinema.addInRoom("Title");
+        int pos = cont.searchRoom("Title");
+        assertEquals(pos, testCinema.getFilmList().indexOf(film1));
+        // Testing getBookedRoom() of BookingController.
+//        assertEquals(cont.getBookingB().getBookedRoom(), testCinema.getRoomList().get(0));
+        Film film2 = new FilmImpl("Name", LENGTH, Genre.ACTION, false, false);
+        testCinema.buyFilm(film2, testBalance);
+        testCinema.addInRoom("Name");
+        pos = cont.searchRoom("Name");
+        assertEquals(pos, testCinema.getFilmList().indexOf(film2));
+        // Testing getBookedRoom() of BookingController.
+//        assertEquals(cont.getBookingB().getBookedRoom(), testCinema.getRoomList().get(0));
+        // CONTINUA
     }
 
     /**
@@ -57,8 +58,12 @@ public class Test {
      */
     @org.junit.Test
     public void testCinemaBalance() {
-        Double balance = CinemaBalance.getTotBalance();
+        Double balance = cont.totBalance();
         assertTrue(balance.equals(000));
+        Double boxOffice = cont.cinemaBoxOffice();
+        assertTrue(boxOffice.equals(000));
+        Double expense = cont.cinemaExpense();
+        assertTrue(expense.equals(000));
     }
 
     /**
