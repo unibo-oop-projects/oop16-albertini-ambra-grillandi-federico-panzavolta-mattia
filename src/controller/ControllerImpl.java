@@ -1,5 +1,8 @@
 package controller;
 
+import java.util.List;
+
+import model.Film;
 import model.Room;
 import utilities.CreateCinema;
 
@@ -36,6 +39,8 @@ public class ControllerImpl implements Controller {
         return this.discountC;
     }
 
+    // They call methods of BookingController.
+
     @Override
     public int searchRoom(final String filmTitle) throws IllegalArgumentException {
         this.bookingC.searchRoom(filmTitle);
@@ -46,6 +51,8 @@ public class ControllerImpl implements Controller {
     public double booking(final boolean isOnline) {
         return bookingC.setBooking(isOnline, this.discountC);
     }
+
+    // They call methods of CinemaBalance.
 
     @Override
     public double totBalance() {
@@ -62,9 +69,39 @@ public class ControllerImpl implements Controller {
         return CinemaBalance.getCinemaExpense();
     }
 
+    // It calls methods of DiscountController.
+
     @Override
     public boolean checkDiscount(final int nTickets, final int nUnder14, final int nStudents) {
         return this.discountC.checkDiscount(nTickets, nUnder14, nStudents);
     }
 
+    // They call methods of FilmController.
+
+    @Override
+    public List<Film> addFilmList() {
+        return FilmController.addFilmList();
+    }
+
+    @Override
+    public List<Room> addRoomList() {
+        return FilmController.addRoomList();
+    }
+
+    @Override
+    public void buyNewFilm(final int roomNumber, final String name, final int length, 
+            final String genre, final boolean over14, final boolean threeDim, final int cost) 
+                    throws NewFilmException {
+        FilmController.buyNewFilm(roomNumber, name, length, genre, over14, threeDim, cost);
+    }
+
+    @Override
+    public void setFilmInRoom(final int roomNumber, final String title) throws TitleException {
+        FilmController.setFilmInRoom(roomNumber, title);
+    }
+
+    @Override
+    public List<String> getTitlesList() {
+        return FilmController.returnTitles();
+    }
 }
