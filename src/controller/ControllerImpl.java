@@ -1,0 +1,54 @@
+package controller;
+
+import model.Room;
+import utilities.CreateCinema;
+
+/**
+ * It is the implementation of Controller interface.
+ */
+public class ControllerImpl implements Controller {
+
+    private BookingController bookingC;
+    private DiscountController discountC;
+
+    /**
+     * This is the constructor of ControllerImpl.
+     */
+    public ControllerImpl() {
+        this.bookingC = new BookingControllerImpl();
+        this.discountC = new DiscountControllerImpl();
+
+    }
+
+    @Override
+    public int searchRoom(final String filmTitle) throws IllegalArgumentException {
+        this.bookingC.searchRoom(filmTitle);
+        return CreateCinema.getCinema().getRoomList().indexOf(this.bookingC.getBookedRoom());
+    }
+
+    @Override
+    public double booking(final boolean isOnline) {
+        return bookingC.setBooking(isOnline, this.discountC);
+    }
+
+    @Override
+    public double totBalance() {
+        return CinemaBalance.getTotBalance();
+    }
+
+    @Override
+    public double cinemaBoxOffice() {
+        return CinemaBalance.getCinemaBoxOffice();
+    }
+
+    @Override
+    public double cinemaExpense() {
+        return CinemaBalance.getCinemaExpense();
+    }
+
+    @Override
+    public boolean checkDiscount(final int nTickets, final int nUnder14, final int nStudents) {
+        return this.discountC.checkDiscount(nTickets, nUnder14, nStudents);
+    }
+
+}

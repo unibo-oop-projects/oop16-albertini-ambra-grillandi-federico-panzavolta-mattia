@@ -26,4 +26,37 @@ public interface Controller {
      */
     double booking(boolean isOnline, int nTickets, int nUnder14, int nStudents);
 
+    //These methods use methods of CinemaBalance.
+    /**
+     * It returns the total balance of the cinema using getTotBalance() of CinemaBalance.
+     * @return the total balance of the cinema.
+     */
+    double totBalance();
+
+    /**
+     * It returns the box office of the cinema using getCinemaBoxOffice() of CinemaBalance.
+     * @return the box office of the cinema.
+     */
+    double cinemaBoxOffice();
+
+    /**
+     * It returns the expense of the cinema using getCinemaExpense() of CinemaBalance.
+     * @return the expense of the cinema.
+     */
+    double cinemaExpense();
+
+    // This one uses methods of DiscountController.
+    /**
+     * It checks the discount on the booking using checkDiscount() of DiscountController.
+     * @param nTickets the number of the tickets that he/she wants to book.
+     * @param nUnder14 the number of the people who want to go to the cinema that are under 14.
+     * @param nStudents the number of students who want to go to the cinema.
+     * @return false if the number of tickets are more than the max of tickets that can be booked,
+     *               if the number of people under 14 are more than the number of tickets,
+     *               if the students are more than the ticket that they are booking.
+     */
+    boolean checkDiscount(int nTickets, int nUnder14, int nStudents);
+
+    // These methods use methods of FilmController.
+
 }
