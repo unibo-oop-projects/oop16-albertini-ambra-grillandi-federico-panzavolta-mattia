@@ -20,6 +20,21 @@ public class ControllerImpl implements Controller {
 
     }
 
+    /**
+     * It is the getter for the field bookingC.
+     * @return the value of the field bookingC.
+     */
+    public BookingController getBookingC() {
+    	return this.bookingC;
+    }
+    
+    /**
+     * It is the getter for the field discountC.
+     * @return the value of the field discountC.
+     */
+    public DiscountController getDiscountC() {
+    	return this.discountC;
+    }
     @Override
     public int searchRoom(final String filmTitle) throws IllegalArgumentException {
         this.bookingC.searchRoom(filmTitle);
