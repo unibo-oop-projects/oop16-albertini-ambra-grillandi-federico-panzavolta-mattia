@@ -15,6 +15,7 @@ public class CinemaBalance extends JDialog {
     private static final long serialVersionUID = -2585360265374396684L;
     private static final double WIDTH_PERC = 0.3;
     private static final double HEIGHT_PERC = 0.15;
+    private static final String TITLE = "Cinema Balance";
     private static final int ROWS = 1;
     private static final int COLS = 3;
     private Double balance;
@@ -39,7 +40,7 @@ public class CinemaBalance extends JDialog {
         this.getContentPane().add(new JLabel("CinemaExpanse: " + this.cinemaExpanse));
 
         //Fix Setting of this JDialog
-        this.setTitle("Cinema Balance");
+        this.setTitle(TITLE);
         this.setModalityType(JDialog.DEFAULT_MODALITY_TYPE);
         this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         this.setLocationRelativeTo(null);
