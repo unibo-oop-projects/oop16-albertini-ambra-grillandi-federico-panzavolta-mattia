@@ -6,9 +6,12 @@ package controller;
 public class DiscountControllerImpl implements DiscountController {
 
     // The discount on the booking.
-    private Discount discount;
+    private Discount discount = null;
 
-    @Override
+    /**
+     * This is the getter of the field discount.
+     * @return the field discount.
+     */
     public Discount getDiscount() {
         return this.discount;
     }
