@@ -57,9 +57,9 @@ public class SelectFilm extends JFrame {
 
         //Add actionListener to submit button
         this.submit.addActionListener(e -> {
-            new BookingControllerImpl().searchRoom(SelectFilm.this.getSelectedFilm());
+            final int selectedRoom = new BookingControllerImpl().searchRoom(SelectFilm.this.getSelectedFilm());
             SelectFilm.this.setVisible(false);
-            new SelectSeatsInRoom();
+            new SelectSeatsInRoom(selectedRoom);
         });
 
         //Fix last setting

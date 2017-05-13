@@ -20,8 +20,8 @@ import javax.swing.border.TitledBorder;
 public class StartingView extends JFrame {
 
     private static final long serialVersionUID = 5122287437018348209L;
-    private static final double WIDTH_PERC = 0.3;
-    private static final double HEIGHT_PERC = 0.15;
+    private static final double WIDTH_PERC = 0.5;
+    private static final double HEIGHT_PERC = 0.3;
     private static final int TEXT_DIMENSION = 14;
     private final JPanel panel = new JPanel();
     private final JButton owner = new JButton("Owner");
