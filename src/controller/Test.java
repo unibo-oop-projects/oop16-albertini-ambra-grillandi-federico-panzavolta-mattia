@@ -34,7 +34,7 @@ public class Test {
     @org.junit.Test
     public void testController() {
         // Testing methods of FilmController.
-        /*int filmListSize = 0;
+        int filmListSize = 0;
         testFilmController(0, "Title", LENGTH, Genre.ACTION, false, false, filmListSize);
         filmListSize++;
         testFilmController(2, "Name", LENGTH - 10, Genre.FANTASY, false, true, filmListSize);
@@ -42,31 +42,38 @@ public class Test {
         testFilmController(1, "Film", LENGTH, Genre.HORROR, true, false, filmListSize);
         filmListSize++;
         // Testing DiscountController and BookingController.
-        testDiscountController(1, 0, 0, true);
-        testBookingController("Title", 0);
-        testDiscountController(2, 1, 0, true);
-        testBookingController("Name", 1);*/
+        testBookingDiscountController();
         // Testing SetUser.
-        testSetUser();
+        testSetUser(); // funziona.
     }
 
     /**
      * Test of BookingController.
-     * @param title the title of the movie they want to see.
-     * @param filmPos the position of the film in the film list.
      */
-   /* @org.junit.Test
-    public void testBookingController(final String title, final int filmPos) {
+    @org.junit.Test
+    public void testBookingDiscountController() {
+        //Testing checkDiscount().
+        assertEquals(cont.checkDiscount(1, 0, 0), true);
         int pos = cont.searchRoom("Title");
-        assertEquals(pos, testCinema.getRoomList().indexOf(testCinema.getFilmList().get(filmPos)));
+        assertEquals(pos, testCinema.getRoomList().indexOf(testCinema.getFilmList().get(0)));
         // Testing getBookedRoom() of BookingController.
         assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(0));
+        //Testing checkDiscount().
+        assertEquals(cont.checkDiscount(2, 1, 1), true);
+        pos = cont.searchRoom("Name");
+        assertEquals(pos, testCinema.getRoomList().indexOf(testCinema.getFilmList().get(1)));
+        assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(2));
+        //Testing checkDiscount().
+        assertEquals(cont.checkDiscount(3, 0, 2), true);
+        pos = cont.searchRoom("Film");
+        assertEquals(pos, testCinema.getRoomList().indexOf(testCinema.getFilmList().get(2)));
+        assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(1));
     }
 
     /**
      * Test of CinemaBalance.
      */
-    /*@org.junit.Test
+    @org.junit.Test
     public void testCinemaBalance() {
         double d = 10.0;
         Double balance = cont.totBalance();
@@ -77,18 +84,6 @@ public class Test {
         assertTrue(expense.equals(d));
     }
 
-    /**
-     * Test of DiscountController.
-     * @param nTickets the number of tickets they want to book
-     * @param nUnder14 the number of people that are less than 14 years old
-     * @param nStudents the number of students that want to go to the cinema
-     * @param bool the condition for the test: if we want to test a right discount it is true.
-     */
- /*   @org.junit.Test
-    public void testDiscountController(final int nTickets, final int nUnder14, final int nStudents, final boolean bool) {
-        //Testing checkDiscount().
-        assertEquals(cont.checkDiscount(nTickets, nUnder14, nStudents), bool);
-    }
 
     /**
      * Test of FilmController.
@@ -100,7 +95,7 @@ public class Test {
      * @param is3D if the film can be screened in 3D or not.
      * @param filmListSize the size of the film list.
      */
- /*   @org.junit.Test
+    @org.junit.Test
     public void testFilmController(final int room, final String title, final int length, final Genre genre,
                                    final boolean over14, final boolean is3D, final int filmListSize) {
         List<Film> filmList;
@@ -125,11 +120,11 @@ public class Test {
     /**
      * Test of ScreeningController.
      */
- /*   @org.junit.Test
+    @org.junit.Test
     public void testScreeningController() {
 
     }
-*/
+
     /**
      * Test of SetUser.
      */
