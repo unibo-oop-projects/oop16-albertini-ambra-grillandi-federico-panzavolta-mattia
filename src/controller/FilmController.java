@@ -56,7 +56,12 @@ public final class FilmController {
             }
         });
         CreateCinema.getCinema().buyFilm(newFilm);
-        setFilmInRoom(roomNumber, newFilm.getName());
+        try {
+            setFilmInRoom(roomNumber, newFilm.getName());
+        } catch (TitleException t) {
+            throw new IllegalStateException();
+        }
+
     }
 
     /**
