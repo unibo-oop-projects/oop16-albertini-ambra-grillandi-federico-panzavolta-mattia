@@ -4,19 +4,32 @@ import java.util.ArrayList;
 import java.util.List;
 import utilities.CreateCinema;
 
+/**
+ * 
+ * This is an implementation of {@link model.Cinema}.
+ * 
+ */
 public class CinemaImpl implements Cinema {
 
 
     private static final int MIN_ROOMS = 2;
     private static final int MAX_ROOMS = 8;
-    
+
     private final List<Room> rooms = new ArrayList<>();
     private final List<Film> films = new ArrayList<>();
-    private int nRooms;
+    private final int nRooms;
 
-    public CinemaImpl(int nRooms) {
+    /**
+     * Builds a new {@link FilmImpl}.
+     * 
+     * @param nRooms
+     *            the number of rooms
+     * 
+     */
+    public CinemaImpl(final int nRooms) {
         if (nRooms < MIN_ROOMS || nRooms > MAX_ROOMS) {
-            throw new IllegalArgumentException();
+            final String msg = "The number of rooms inserted is out from the limits; insert a number between 2 and 8";
+            throw new IllegalArgumentException(msg);
         }
         this.nRooms = nRooms;
     }
@@ -24,13 +37,11 @@ public class CinemaImpl implements Cinema {
     @Override
     public void removeFilm(final Film film) {
        this.films.remove(this.films.indexOf(film));
-
     }
 
     @Override
-    public void buyFilm(final Film film, final Balance b) {
+    public void buyFilm(final Film film) {
        this.films.add(film);
-       b.incExpense(film);
     }
 
     @Override

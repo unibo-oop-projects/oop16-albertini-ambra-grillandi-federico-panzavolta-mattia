@@ -1,5 +1,7 @@
 package model;
 
+import model.BookingImpl.Discount;
+
 /**
  * This interface represents the booking of the tickets for the cinema.
  * 
@@ -21,9 +23,9 @@ public interface Booking {
      /**
      * Return the price of the tickets.
      * 
-     * @return the total price of the tickets bought
+     * @return the total price of the tickets bought with discount applied
      */
-    int computePrice();
+    double computePrice(Discount dis);
 
      /**
      * Return true if the room is full.

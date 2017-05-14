@@ -1,24 +1,33 @@
 package model;
 
-public class OwnerImpl implements Owner{
-	
-	private String ownerPassword;
-	private String staffPassword;
-	
-	public String getOwnerPassword() {
-		return ownerPassword;
-	}
-	
-	public void setOwnerPassword(String ownerPassword) {
-		this.ownerPassword = ownerPassword;
-	}
-	
-	public String getStaffPassword() {
-		return staffPassword;
-	}
-	
-	public void setStaffPassword(String staffPassword) {
-		this.staffPassword = staffPassword;
-	}
+/**
+ * 
+ * This is an implementation of {@link model.Owner}.
+ * 
+ */
+public class OwnerImpl implements Owner {
+
+    private String ownerPassword;
+    private String staffPassword;
+
+    @Override
+    public String getOwnerPassword() {
+        return ownerPassword;
+    }
+
+    @Override
+    public void setOwnerPassword(final String ownerPassword) {
+        this.ownerPassword = ownerPassword;
+    }
+
+    @Override
+    public String getStaffPassword() {
+        return staffPassword;
+    }
+
+    @Override
+    public void setStaffPassword(final String staffPassword) {
+        this.staffPassword = staffPassword;
+    }
 
 }

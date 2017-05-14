@@ -1,5 +1,7 @@
 package model;
 
+import utilities.Genre;
+
 /**
  * 
  * This is an implementation of {@link model.Balance}.
@@ -9,16 +11,23 @@ public class BalanceImpl implements Balance {
 
     private static final int INITIAL_BUDGET = 10000;
 
-    private final double totalBudget;
+    private double totalBudget;
     private double boxOffice;
     private double expense;
     private final double ticketCost;
-    
+
+    /**
+     * Builds a new {@link FilmImpl}.
+     * 
+     * @param ticketCost
+     *             the price of the ticket
+     * 
+     */
     public BalanceImpl(final int ticketCost) {
-    	this.ticketCost = ticketCost;
-    	this.totalBudget = INITIAL_BUDGET;
+        this.ticketCost = ticketCost;
+        this.totalBudget = INITIAL_BUDGET;
     }
-    
+
     @Override
     public double getBudget() {
         return this.totalBudget;
@@ -35,18 +44,21 @@ public class BalanceImpl implements Balance {
     }
 
     @Override
-    public void incBoxOffice(int nTickets) {
-    	this.boxOffice = this.boxOffice + nTickets * this.ticketCost;
+    public void incBoxOffice(final int nTickets) {
+        this.boxOffice = this.boxOffice + nTickets * this.ticketCost;
     }
 
     @Override
-    public double incExpense(Film film) {
-        return 0;
+    public void incExpense(final Genre g) {
+        this.expense = g.getPrice();
+        computeBudget(this.expense);
     }
 
     @Override
-    public double computeBudget() {
-        return 0;
+    public void computeBudget(final double expense) {
+        if (this.totalBudget > expense) {
+            this.totalBudget = this.totalBudget - expense;
+        }
     }
 
 }

@@ -1,5 +1,7 @@
 package model;
 
+import utilities.Genre;
+
 /**
  * This interface allows the calculation of the budget of the multiplex.
  * 
@@ -30,22 +32,25 @@ public interface Balance {
     /**
      * Calculate the box office.
      * 
-     * @return the calculated the box office
+     * @param nTickets
+     *        the number of the tickets bought
      */
     void incBoxOffice(int nTickets);
 
     /**
      * Calculate the cost of the film.
      * 
-     * @return the calculated cost of the film.
+     * @param g
+     *         the genre of the film
      */
-    double incExpense(Film film);
+    void incExpense(Genre g);
 
     /**
      * Calculate the total budget of the multiplex.
      * 
-     * @return the budget after the calculation.
+     * @param expense
+     *          the price to buy the film
      */
-    double computeBudget();
+    void computeBudget(double expense);
 
 }

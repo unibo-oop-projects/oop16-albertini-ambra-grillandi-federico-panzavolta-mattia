@@ -21,14 +21,14 @@ public class RoomImpl implements Room {
     private static final int FILM_LENGHT_FOR_ONE_MORE_SCREENING = 150;
     private static final int THREE_PROJECTIONS = 3;
     private static final int TWO_PROJECTIONS = 2;
-    
+
     private String roomName;
     private final int seats;
     private int nScreenings;
     private int rows;
     private int seatsForRow;
     private Film filmScreenedInThisRoom;
-    private Map<Character, List<Integer>> seatsDispositionMap;
+    private final Map<Character, List<Integer>> seatsDispositionMap;
 
     public RoomImpl(final String roomName, final int seats) {
         if (seats < MIN_SEATS || seats > MAX_SEATS) {
@@ -59,10 +59,10 @@ public class RoomImpl implements Room {
         }
         final List<Integer> listOfSeatsForRow = new ArrayList<>();
         for (int i = 1; i <= seatsForRow; i++) {
-        	listOfSeatsForRow.add(i);
+            listOfSeatsForRow.add(i);
         }
         for (int i = 0; i < rows; i++) {
-        	seatsDispositionMap.put((char) (i + 65), listOfSeatsForRow);
+            seatsDispositionMap.put((char) (i + 65), listOfSeatsForRow);
         }
     }
 

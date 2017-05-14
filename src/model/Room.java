@@ -15,12 +15,19 @@ public interface Room {
     Film getFilm();
 
     /**
-     *  set the film in the room.
+     *  Set the film in the room.
+     *
+     *  @param film
+     *         the film that you can watch in this room
      */
     void setFilm(Film film);
 
     /**
-     *  set the number of screening inside the room.
+     *  Set the number of times you can watch this film during the same day.
+     *
+     *  @param filmLength
+     *          the length of the film
+     *  @return the number of screenings of this film in the room
      */
     int setScreening(int filmLength);
 
