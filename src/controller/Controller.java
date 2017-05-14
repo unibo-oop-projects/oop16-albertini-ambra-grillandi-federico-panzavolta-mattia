@@ -29,6 +29,18 @@ public interface Controller {
      */
     ScreeningController getScreeningC();
 
+    /**
+     * It is the getter for ownerC.
+     * @return the value of the field ownerC.
+     */
+    SetUser getOwnerC();
+
+    /**
+     * It is the getter of staffC.
+     * @return the value of staffC.
+     */
+    SetUser getStaffC();
+
     //These methods use methods of BookingController.
     /**
      * It searches the room using searchRoom() from BookingController.

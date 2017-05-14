@@ -43,6 +43,16 @@ public class ControllerImpl implements Controller {
         return this.screeningC;
     }
 
+    @Override
+    public SetUser getOwnerC() {
+        return this.ownerC;
+    }
+
+    @Override 
+    public SetUser getStaffC() {
+        return this.staffC;
+    }
+
     // They call methods of BookingController.
 
     @Override
