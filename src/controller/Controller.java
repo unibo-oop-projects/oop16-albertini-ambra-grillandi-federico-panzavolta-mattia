@@ -4,6 +4,7 @@ import java.util.List;
 
 import model.Film;
 import model.Room;
+import utilities.Genre;
 
 
 /**
@@ -113,7 +114,7 @@ public interface Controller {
      * @throws NewFilmException if the film the owner wants to buy is already in the movie list.
      */
     void buyNewFilm(int roomNumber, String name, int length, 
-            String genre, boolean over14, boolean threeDim) 
+            Genre genre, boolean over14, boolean threeDim) 
                     throws NewFilmException;
 
     /**

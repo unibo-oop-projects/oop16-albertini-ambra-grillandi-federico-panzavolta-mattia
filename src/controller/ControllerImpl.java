@@ -5,6 +5,7 @@ import java.util.List;
 import model.Film;
 import model.Room;
 import utilities.CreateCinema;
+import utilities.Genre;
 
 /**
  * It is the implementation of Controller interface.
@@ -104,7 +105,7 @@ public class ControllerImpl implements Controller {
 
     @Override
     public void buyNewFilm(final int roomNumber, final String name, final int length, 
-            final String genre, final boolean over14, final boolean threeDim) 
+            final Genre genre, final boolean over14, final boolean threeDim) 
                     throws NewFilmException {
         FilmController.buyNewFilm(roomNumber, name, length, genre, over14, threeDim);
     }
