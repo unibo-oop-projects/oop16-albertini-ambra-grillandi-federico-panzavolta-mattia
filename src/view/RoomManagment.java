@@ -7,6 +7,9 @@ import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,6 +25,7 @@ import javax.swing.JTextField;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
+import controller.ControllerImpl;
 import utilities.Genre;
 
 /**
@@ -32,32 +36,37 @@ public class RoomManagment extends JFrame {
     private static final long serialVersionUID = -3605077778726372444L;
     private static final double WIDTH_PERC = 0.5;
     private static final double HEIGHT_PERC = 0.4;
+    private static final String TITLE = "Manage Cinema";
+    private static final String CENTRAL_TEXT = "Insert here the parameters to create a new film"
+            + " to associate with the selected room";
+    private static final String NORTHERN_TEXT = "Choose the room where you want to change the movie";
+    private static final String SOUTHER_TEXT = "Choose one of the following titles ONLY"
+            + " if you want to project a movie you already have";
     private static final int ROWS = 5;
     private static final int COLS = 3;
     private static final String ERROR_MESSAGE = "Invalid Imput";
-    private JComboBox<Genre> cbox;
+
+    private boolean is3D;
+    private boolean isOver14;
+    private Genre selectedGenre;
     private int selectedRoom;
     private String selectedFilm;
-    private Genre selectedGenre;
-    private boolean is3D = false;
-    private boolean isOver14 = false;
 
+    private final ButtonGroup bg = new ButtonGroup();
+    private final ControllerImpl controller = new ControllerImpl();
+    private JComboBox<Genre> cbox;
     private final JPanel panel = new JPanel();
 
     private final JLabel name = new JLabel("Film's name:");
     private final JTextField nameText = new JTextField(30);
     private final JLabel nameError = new JLabel(ERROR_MESSAGE);
-
     private final JLabel length = new JLabel("Film's lenght (in minutes):");
     private final JTextField lengthText = new JTextField(3);
     private final JLabel lengthError = new JLabel(ERROR_MESSAGE);
-
     private final JLabel genre = new JLabel("Film's genre:");
-
+    private final JLabel genreError = new JLabel(ERROR_MESSAGE);
     private final JLabel over14 = new JLabel("Film is over14?:");
-
     private final JLabel threeDim = new JLabel("Film is 3D?:");
-
     private final JButton submit = new JButton("Submit");
 
     /**
@@ -80,22 +89,22 @@ public class RoomManagment extends JFrame {
         this.panel.add(this.southPanel(), BorderLayout.SOUTH);
 
         //Fix last setting
-        this.setTitle("Manage Cinema");
-        this.setLocationRelativeTo(null);
+        this.setTitle(TITLE);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.getContentPane().add(this.panel);
+        this.setLocationRelativeTo(null);
         this.setVisible(true);
     }
-//MANCA L'INSERIMENTO DI SUBMIT COL SUO LISTNER, BISOGNA INOLTRE FARE IN MODO CHE
-//O SI INSERISCA UN NUOVO FILM O SI SELEZIONI UNO ESISTENTE.... CENTER ESCLUDE SOUTH!!!!!!!!!!!!!!!!
-//CLICCANDO SU SOUTH DISABILITO CENTRE METTENDO A NULL TUTTI I CONTENUTI DEI TEXTFIELD
+
+    /**
+     * @return the panel to set as central panel.
+     */
     private JPanel centralPanel() {
         final JPanel panel = new JPanel();
 
         //Set border of my panel
         final Border border = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.white),
-                "Insert here the parameters to create a new film to associate with the selected room",
-                TitledBorder.CENTER, TitledBorder.TOP);
+                CENTRAL_TEXT, TitledBorder.CENTER, TitledBorder.TOP);
         panel.setBorder(border);
 
         //Set layout and background color for the panel
@@ -106,6 +115,9 @@ public class RoomManagment extends JFrame {
         panel.add(this.name);
         panel.add(this.nameText);
         panel.add(this.nameError);
+
+        //Add KeyListener to nameText
+        this.nameText.addKeyListener(this.listenerForText());
 
         //Fix nameError's setting
         this.nameError.setForeground(Color.RED);
@@ -119,6 +131,9 @@ public class RoomManagment extends JFrame {
         //Fix lengthError's setting
         this.lengthError.setForeground(Color.RED);
         this.lengthError.setVisible(false);
+
+        //Add KeyListener to lengthText
+        this.lengthText.addKeyListener(this.listenerForText());
 
         //Insert component over14
         panel.add(this.over14);
@@ -164,10 +179,27 @@ public class RoomManagment extends JFrame {
         panel.add(this.genre);
         this.insertInComboBox();
         panel.add(this.cbox);
+        panel.add(this.genreError);
+
+        //Fix genreError's setting
+        this.genreError.setForeground(Color.RED);
+        this.genreError.setVisible(false);
 
         return panel;
     }
 
+    /**
+     * This method "clear" the text of central panel's components.
+     */
+    private void clearCentralPanel() {
+        this.nameText.setText(null);
+        this.lengthText.setText(null);
+        this.cbox.setSelectedItem(null);
+    }
+
+    /**
+     * This method insert the value of enumeration Genre in ComboBox.
+     */
     private void insertInComboBox() {
         //Create Array with every type of genre
         final Genre[] genres = Genre.values();
@@ -178,9 +210,29 @@ public class RoomManagment extends JFrame {
 
         //Fix last setting
         this.cbox.setBackground(Color.WHITE);
-        this.cbox.setSelectedItem(0);
+        this.cbox.setSelectedItem(null);
     }
 
+    /**
+     * @return the KeyListener for the JTextField components.
+     */
+    private KeyListener listenerForText() {
+        return new KeyListener() {
+
+            @Override
+            public void keyPressed(final KeyEvent e) { }
+            @Override
+            public void keyReleased(final KeyEvent e) { }
+            @Override
+            public void keyTyped(final KeyEvent e) {
+                bg.clearSelection();
+            }
+        };
+    }
+
+    /**
+     * @return the ActionListen for the submit button.
+     */
     private ActionListener listenerForSubmit() {
         return new ActionListener() {
 
@@ -189,37 +241,44 @@ public class RoomManagment extends JFrame {
                 try {
                     final String name = nameText.getText();
                     final int length = Integer.parseInt(lengthText.getText());
-                    //invoco metodo a cui passare i valori e la stanza
+                    final Genre genre = Genre.valueOf(selectedGenre.name());
+                    System.out.println("" + selectedRoom + name + length + genre + isOver14 + is3D);
+                    //controller.buyNewFilm(selectedRoom, name, length, selectedGenre, isOver14, is3D);
                 } catch (Exception e) {
                     if (selectedFilm == null) {
+                        clearCentralPanel();
                         nameError.setVisible(true);
-                        nameText.setText(null);
                         lengthError.setVisible(true);
-                        lengthText.setText(null);
+                        genreError.setVisible(true);
                     } else {
-                        //passo film esistente e room
+                        /*try {
+                            controller.setFilmInRoom(selectedRoom, selectedFilm);
+                        } catch (TitleException e1) { }*/
                     }
                 }
             }
         };
     }
 
+    /**
+     * @return the panel to set as northern panel.
+     */
     private JPanel northPanel() {
         //Create the norther panel
         final JPanel panel = new JPanel();
 
         //Set border of my panel
         final Border b1 = BorderFactory.createLineBorder(Color.black);
-        final Border b2 = BorderFactory.createTitledBorder(b1, "Choose the room where you want to change the movie",
-                TitledBorder.CENTER, TitledBorder.TOP);
+        final Border b2 = BorderFactory.createTitledBorder(b1, NORTHERN_TEXT, TitledBorder.CENTER, TitledBorder.TOP);
         panel.setBorder(b2);
 
         //Set background color for the panel
         panel.setBackground(Color.WHITE);
 
         //Insert one button for each room in panel
-        final int rooms = /*new FilmControllerImpl().addRoomList().size()*/5;
+        final int rooms = /*this.controller.addRoomList().size()*/ 5;
         final ButtonGroup bg = new ButtonGroup();
+
         for (int room = 0; room < rooms; room++) {
             final JRadioButton button = new JRadioButton("Sala n° " + (room + 1), false);
             button.setName(String.valueOf(room));
@@ -233,37 +292,43 @@ public class RoomManagment extends JFrame {
         return panel;
     }
 
+    /**
+     * @return the panel to set as souther panel.
+     */
     private JPanel southPanel() {
         //Create the souther panel
         final JPanel panel = new JPanel();
 
         //Set border of my panel
         final Border b1 = BorderFactory.createLineBorder(Color.white);
-        final Border b2 = BorderFactory.createTitledBorder(b1, "Choose one of the following titles ONLY "
-                + "If you want to project a movie you already have",
-                TitledBorder.CENTER, TitledBorder.TOP);
+        final Border b2 = BorderFactory.createTitledBorder(b1, SOUTHER_TEXT, TitledBorder.CENTER, TitledBorder.TOP);
         panel.setBorder(b2);
 
         //Set background color for the panel
         panel.setBackground(Color.WHITE);
 
         //Insert one button for each film in panel
-        //final List<String> films = new FilmControllerImpl().returnTitles();
+        //final List<String> films = this.controller.getTitlesList();
         final List<String> films = new ArrayList<>();
         films.add(0, "Avatar");
         films.add(1, "BoxOffice");
         films.add(2, "Rocky");
         films.add(3, "Rambo");
         films.add(4, "Ava Addams: The Story");
-        final ButtonGroup bg = new ButtonGroup();
 
         for (final String film : films) {
             final JRadioButton button = new JRadioButton(film, false);
-            button.addActionListener(e -> this.selectedFilm = film);
-            bg.add(button);
+            button.addActionListener(e -> {
+                this.selectedFilm = film;
+                this.clearCentralPanel();
+            });
+            this.bg.add(button);
             panel.add(button);
         }
+        //Add submit to panel
         panel.add(this.submit);
+
+        //Add actionListener to submit and set it disable
         this.submit.addActionListener(this.listenerForSubmit());
         this.submit.setEnabled(false);
 

@@ -19,8 +19,11 @@ public class OwnerMenu extends JFrame {
     private static final long serialVersionUID = 2266624406058379531L;
     private static final double WIDTH_PERC = 0.3;
     private static final double HEIGHT_PERC = 0.15;
-    private static final String TITLE = "What would you like to do?"; 
+    private static final String TITLE = "Owner Menu";
+    private static final String TEXT = "What would you like to do?"; 
+
     private final JPanel panel = new JPanel();
+
     private final JButton roomManagment = new JButton("Room Managment");
     private final JButton balance = new JButton("Balance");
     private final JButton booking = new JButton("Booking");
@@ -40,7 +43,7 @@ public class OwnerMenu extends JFrame {
 
         //Set border of my panel
         final Border b1 = BorderFactory.createLineBorder(Color.black);
-        final Border b2 = BorderFactory.createTitledBorder(b1, TITLE,
+        final Border b2 = BorderFactory.createTitledBorder(b1, TEXT,
                 TitledBorder.CENTER, TitledBorder.TOP);
         this.panel.setBorder(b2);
 
@@ -65,7 +68,7 @@ public class OwnerMenu extends JFrame {
         });
 
         //Fix last setting
-        this.setTitle("Owner's Menu");
+        this.setTitle(TITLE);
         this.setLocationRelativeTo(null);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.getContentPane().add(this.panel);

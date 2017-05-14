@@ -18,6 +18,7 @@ public class CinemaBalance extends JDialog {
     private static final String TITLE = "Cinema Balance";
     private static final int ROWS = 1;
     private static final int COLS = 3;
+
     private Double balance;
     private Double boxOffice;
     private Double cinemaExpanse;
@@ -47,6 +48,9 @@ public class CinemaBalance extends JDialog {
         this.setVisible(true);
     }
 
+    /**
+     * This method set the value of balance variables.
+     */
     private void setBalanceVariable() {
         this.balance = controller.CinemaBalance.getTotBalance();
         this.boxOffice = controller.CinemaBalance.getCinemaBoxOffice();
