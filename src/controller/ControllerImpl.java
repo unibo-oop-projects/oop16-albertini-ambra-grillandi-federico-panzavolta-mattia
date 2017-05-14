@@ -104,6 +104,11 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
+    public void setFilmInRoom(final int roomNumber, final String title) throws TitleException {
+        FilmController.setFilmInRoom(roomNumber, title);
+    }
+
+    @Override
     public void buyNewFilm(final int roomNumber, final String name, final int length, 
             final Genre genre, final boolean over14, final boolean threeDim) 
                     throws NewFilmException {

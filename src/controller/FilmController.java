@@ -59,7 +59,7 @@ public final class FilmController {
         try {
             setFilmInRoom(roomNumber, newFilm.getName());
         } catch (TitleException t) {
-            throw new IllegalStateException();
+            throw new TitleException();
         }
 
     }
@@ -72,12 +72,7 @@ public final class FilmController {
      */
     public static void setFilmInRoom(final int roomNumber, final String title) throws TitleException {
         Film film = findFilm(title);
-        /*if (!addRoomList().get(roomNumber).is3DAllowed() && film.is3D()) {
-            Film film2 = new FilmImpl(film.getName(), film.getLenght(),
-                    film.getGenre(), film.isOver14(), !film.is3D(), film.getCost());
-            addRoomList().get(roomNumber).setFilm(film2);
-        }*/
-       addRoomList().get(roomNumber).setFilm(film);
+        addRoomList().get(roomNumber).setFilm(film);
     }
 
     /**

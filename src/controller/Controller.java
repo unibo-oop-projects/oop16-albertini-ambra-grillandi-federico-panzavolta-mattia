@@ -104,6 +104,14 @@ public interface Controller {
     List<Room> addRoomList();
 
     /**
+     * It uses setFilmInRoom() of FilmController.
+     * @param roomNumber the position of the room in the roomList.
+     * @param title of the film.
+     * @throws TitleException if the film with this title does not exist.
+     */
+    void setFilmInRoom(int roomNumber, String title) throws TitleException;
+
+    /**
      * It uses buyNewFilm() of FilmController.
      * @param roomNumber the position of the room in the roomList.
      * @param name of the movie.
