@@ -81,20 +81,11 @@ public interface Controller {
      * @param genre of the movie.
      * @param over14 if this movie can't be seen from people that are less than 14.
      * @param threeDim if this movie can be screening in 3D.
-     * @param cost of the movie for the cinema's owner that wants to buy it.
      * @throws NewFilmException if the film the owner wants to buy is already in the movie list.
      */
     void buyNewFilm(int roomNumber, String name, int length, 
-            String genre, boolean over14, boolean threeDim, int cost) 
+            String genre, boolean over14, boolean threeDim) 
                     throws NewFilmException;
-
-    /**
-     * It uses setFilmInRoom() of FilmController.
-     * @param roomNumber the position of the room in the roomList.
-     * @param title of the film chosen by the owner for the room.
-     * @throws TitleException if the title is not the one of a film in the film list.
-     */
-    void setFilmInRoom(int roomNumber, String title) throws TitleException;
 
     /**
      * It uses returnTitles() of FilmController.
