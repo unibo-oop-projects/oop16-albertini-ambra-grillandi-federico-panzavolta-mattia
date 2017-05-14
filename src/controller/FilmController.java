@@ -44,11 +44,10 @@ public final class FilmController {
      * @param genre of the movie.
      * @param over14 if this movie can't be seen from people that are less than 14.
      * @param threeDim if this movie can be screening in 3D.
-     * @param cost of the movie for the cinema's owner that wants to buy it.
      * @throws NewFilmException if the film the owner wants to buy is already in the movie list.
      */
-    public static void buyNewFilm(final int roomNumber, final Genre name, final int length, 
-            final String genre, final boolean over14, final boolean threeDim, final int cost) 
+    public static void buyNewFilm(final int roomNumber, final String name, final int length, 
+            final Genre genre, final boolean over14, final boolean threeDim) 
                     throws NewFilmException {
         Film newFilm = new FilmImpl(name, length, genre, over14, threeDim);
         CreateCinema.getCinema().getFilmList().forEach(film -> {
