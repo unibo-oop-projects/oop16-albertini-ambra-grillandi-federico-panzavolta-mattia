@@ -28,26 +28,17 @@ public class ControllerImpl implements Controller {
         this.staffC = new SetStaff();
     }
 
-    /**
-     * It is the getter for the field bookingC.
-     * @return the value of the field bookingC.
-     */
+   @Override
     public BookingController getBookingC() {
         return this.bookingC;
     }
 
-    /**
-     * It is the getter for the field discountC.
-     * @return the value of the field discountC.
-     */
+    @Override
     public DiscountController getDiscountC() {
         return this.discountC;
     }
 
-    /**
-     * It is the getter for the field screeningC.
-     * @return the value of screeningC.
-     */
+    @Override
     public ScreeningController getScreeningC() {
         return this.screeningC;
     }

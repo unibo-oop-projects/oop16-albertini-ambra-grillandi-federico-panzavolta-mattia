@@ -12,6 +12,23 @@ import model.Room;
  */
 public interface Controller {
 
+    /**
+     * It is the getter for the field bookingC.
+     * @return the value of the field bookingC.
+     */
+    BookingController getBookingC();
+    /**
+     * It is the getter for the field discountC.
+     * @return the value of the field discountC.
+     */
+    DiscountController getDiscountC();
+
+    /**
+     * It is the getter for the field screeningC.
+     * @return the value of screeningC.
+     */
+    ScreeningController getScreeningC();
+
     //These methods use methods of BookingController.
     /**
      * It searches the room using searchRoom() from BookingController.
