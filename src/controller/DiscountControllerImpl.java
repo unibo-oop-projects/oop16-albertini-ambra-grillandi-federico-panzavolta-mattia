@@ -18,9 +18,7 @@ public class DiscountControllerImpl implements DiscountController {
 
     @Override
     public void setDiscount(final int nTickets, final int nUnder14, final int nStudents) {
-        // costruttore della classe innestata in BookingImpl
         this.discount = new Discount(nTickets, nUnder14, nStudents);
-        /*return new BookingControllerImpl().setBooking(isOnline, nTickets, dis);*/
     }
 
     @Override

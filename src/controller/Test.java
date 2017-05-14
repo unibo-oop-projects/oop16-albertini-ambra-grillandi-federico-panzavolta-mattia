@@ -24,7 +24,7 @@ public class Test {
     private static final int LENGTH = 120;
     private static Cinema testCinema = CreateCinema.getCinema();
     private static Owner testOwner = CreateCinema.getOwner();
-    private static Balance testBalance = CreateCinema.getBalance();
+//    private static Balance testBalance = CreateCinema.getBalance();
 
     private Controller cont = new ControllerImpl();
 
@@ -34,13 +34,7 @@ public class Test {
     @org.junit.Test
     public void testController() {
         // Testing methods of FilmController.
-        int filmListSize = 0;
-        testFilmController(0, "Title", LENGTH, Genre.ACTION, false, false, filmListSize);
-        filmListSize++;
-        testFilmController(2, "Name", LENGTH - 10, Genre.FANTASY, false, true, filmListSize);
-        filmListSize++;
-        testFilmController(1, "Film", LENGTH, Genre.HORROR, true, false, filmListSize);
-        filmListSize++;
+        testFilmController();
         // Testing DiscountController and BookingController.
         testBookingDiscountController();
         // Testing SetUser.
@@ -52,22 +46,61 @@ public class Test {
      */
     @org.junit.Test
     public void testBookingDiscountController() {
-        //Testing checkDiscount().
+        int pos;
+        Double price = 0.0;
+        String errorStr = new String("It can't find the room with that film");
+        // Testing checkDiscount().
         assertEquals(cont.checkDiscount(1, 0, 0), true);
-        int pos = cont.searchRoom("Title");
-        assertEquals(pos, testCinema.getRoomList().indexOf(testCinema.getFilmList().get(0)));
+        try {
+            pos = cont.searchRoom("Title");
+            assertEquals(pos, testCinema.getRoomList().indexOf(testCinema.getFilmList().get(0)));
+        } catch (IllegalArgumentException e) {
+            fail(errorStr);
+        }
+        // Testing the exception.
+        try {
+            pos = cont.searchRoom("123");
+            fail("It had to throw an IllegalArgumentException because this film does not exist");
+        } catch (IllegalArgumentException e) {
+            testCinema.getFilmList().forEach(film -> {
+                assertFalse(film.getName().equals("123"));
+            });
+        }
         // Testing getBookedRoom() of BookingController.
         assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(0));
+        // Testing booking().
+        price = cont.booking(true);
+        assertTrue(price.equals(?));
+        price = cont.booking(false);
+        assertTrue(price.equals(?));
         //Testing checkDiscount().
         assertEquals(cont.checkDiscount(2, 1, 1), true);
-        pos = cont.searchRoom("Name");
-        assertEquals(pos, testCinema.getRoomList().indexOf(testCinema.getFilmList().get(1)));
+        try {
+            pos = cont.searchRoom("Name");
+            assertEquals(pos, testCinema.getRoomList().indexOf(testCinema.getFilmList().get(1)));
+        } catch (IllegalArgumentException e) {
+            fail(errorStr);
+        }
         assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(2));
+        // Testing booking().
+        price = cont.booking(true);
+        assertTrue(price.equals(?));
+        price = cont.booking(false);
+        assertTrue(price.equals(?));
         //Testing checkDiscount().
         assertEquals(cont.checkDiscount(3, 0, 2), true);
-        pos = cont.searchRoom("Film");
-        assertEquals(pos, testCinema.getRoomList().indexOf(testCinema.getFilmList().get(2)));
+        try {
+            pos = cont.searchRoom("Film");
+            assertEquals(pos, testCinema.getRoomList().indexOf(testCinema.getFilmList().get(2)));
+        } catch (IllegalArgumentException e) {
+            fail(errorStr);
+        }
         assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(1));
+        // Testing booking().
+        price = cont.booking(true);
+        assertTrue(price.equals(?));
+        price = cont.booking(false);
+        assertTrue(price.equals(?));
     }
 
     /**
@@ -75,46 +108,107 @@ public class Test {
      */
     @org.junit.Test
     public void testCinemaBalance() {
-        double d = 10.0;
         Double balance = cont.totBalance();
-        assertTrue(balance.equals(d));
+        assertTrue(balance.equals(?));
         Double boxOffice = cont.cinemaBoxOffice();
-        assertTrue(boxOffice.equals(d));
+        assertTrue(boxOffice.equals(?));
         Double expense = cont.cinemaExpense();
-        assertTrue(expense.equals(d));
+        assertTrue(expense.equals(?));
     }
 
 
     /**
      * Test of FilmController.
-     * @param room the number of the room in which we want to put the film.
-     * @param title of the film.
-     * @param length of the film.
-     * @param genre of the film.
-     * @param over14 : true if the film can't be seen by children, false if it is for all the ages.
-     * @param is3D if the film can be screened in 3D or not.
-     * @param filmListSize the size of the film list.
      */
     @org.junit.Test
-    public void testFilmController(final int room, final String title, final int length, final Genre genre,
-                                   final boolean over14, final boolean is3D, final int filmListSize) {
+    public void testFilmController() {
         List<Film> filmList;
         List<Room> roomList;
         List<String> titleList;
-        Film film = new FilmImpl(title, length, genre, over14, is3D);
+        Film film1;
+        Film film2;
+        Film film3;
+        final String errorStr = new String("Error: it does not have to throw an exception");
+        String title = new String("Title");
+        int length = LENGTH;
+        Genre genre = Genre.ACTION;
+        int room = 0;
+        int filmListSize = 0;
+        // Testing addFilmList() and addRoomList().
+        filmList = cont.addFilmList();
+        assertEquals(filmList, testCinema.getFilmList());
+        assertTrue(filmList.isEmpty());
+        roomList = cont.addRoomList();
+        assertEquals(roomList, testCinema.getRoomList());
+        assertTrue(roomList.isEmpty());
+        // -- TEST 1 --
+        film1 = new FilmImpl(title, length, genre, false, false);
         // Testing buyNewFilm() and setFilmInRoom() of FilmController.
-        cont.buyNewFilm(room, title, length, genre, over14, is3D);
-        assertEquals(testCinema.getFilmList().size(), filmListSize);
-        assertEquals(testCinema.getRoomList().get(room).getFilm(), film);
+        try {
+            cont.buyNewFilm(room, title, length, genre, false, false);
+            assertEquals(testCinema.getFilmList().size(), 1);
+            assertEquals(testCinema.getRoomList().get(room).getFilm(), film1);
+        } catch (NewFilmException e) {
+        	fail(errorStr);
+        }
+        // Testing exception.
+        try {
+        	cont.buyNewFilm(2, title, length, genre, false, false);
+        	fail("This film already exists in the film list");
+        } catch (NewFilmException e) {
+        	assertEquals(testCinema.getFilmList().size(), 1);
+        	assertEquals(testCinema.getRoomList().get(2), null);
+        }
         // Testing addFilmList() and addRoomList().
         filmList = cont.addFilmList();
         assertEquals(filmList, testCinema.getFilmList());
         roomList = cont.addRoomList();
         assertEquals(roomList, testCinema.getRoomList());
         // Testing getTitlesList().
+        filmListSize = testCinema.getFilmList().size();
         titleList = cont.getTitlesList();
         assertEquals(titleList.size(), filmListSize);
-        assertEquals(titleList.get(filmListSize - 1), film.getName());
+        assertEquals(titleList.get(filmListSize - 1), film1.getName());
+
+        // -- TEST 2 --
+        title = "Name";
+        length -= 10;
+        genre = Genre.FANTASY;
+        room = 2;
+        film2 = new FilmImpl(title, length, genre, false, true);
+        // Testing buyNewFilm() and setFilmInRoom() of FilmController.
+        try {
+            cont.buyNewFilm(room, title, length, genre, false, true);
+            assertEquals(testCinema.getFilmList().size(), 2);
+            assertEquals(testCinema.getRoomList().get(room).getFilm(), film2);
+        } catch (NewFilmException e) {
+        	fail(errorStr);
+        }
+        // Testing getTitlesList().
+        filmListSize = testCinema.getFilmList().size();
+        titleList = cont.getTitlesList();
+        assertEquals(titleList.size(), filmListSize);
+        assertEquals(titleList.get(filmListSize - 1), film2.getName());
+
+        // -- TEST 3 --
+        title = "Film";
+        length = LENGTH;
+        genre = Genre.HORROR;
+        room = 1;
+        film3 = new FilmImpl(title, length, genre, true, false);
+        // Testing buyNewFilm() and setFilmInRoom() of FilmController.
+        try {
+            cont.buyNewFilm(room, title, length, genre, true, false);
+            assertEquals(testCinema.getFilmList().size(), 3);
+            assertEquals(testCinema.getRoomList().get(room).getFilm(), film3);
+        } catch (NewFilmException e) {
+        	fail(errorStr);
+        }
+        // Testing getTitlesList().
+        filmListSize = testCinema.getFilmList().size();
+        titleList = cont.getTitlesList();
+        assertEquals(titleList.size(), filmListSize);
+        assertEquals(titleList.get(filmListSize - 1), film3.getName());
     }
 
     /**
