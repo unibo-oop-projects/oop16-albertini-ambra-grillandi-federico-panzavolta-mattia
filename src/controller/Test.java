@@ -2,11 +2,14 @@ package controller;
 
 import static org.junit.Assert.*;
 
+import java.util.List;
+
 import model.Balance;
 import model.BalanceImpl;
 import model.Cinema;
 import model.Film;
 import model.FilmImpl;
+import model.Room;
 import utilities.CreateCinema;
 import utilities.Genre;
 
@@ -87,7 +90,18 @@ public class Test {
      * Test of FilmController.
      */
     @org.junit.Test
-    public void testFilmController() {
+    public void testFilmController(final int room, final String title, final int length, final Genre genre
+    		final boolean over14, final boolean is3D, final int filmListSize) {
+        List<Film> filmList;
+        List<Room> roomList;
+        cont.buyNewFilm(room, title, length, genre, over14, is3D);
+        assertEquals(testCinema.getFilmList().size(), filmListSize);
+        assertEquals(testCinema.getRoomList().isEmpty(), false);
+        
+        filmList = cont.addFilmList();
+        assertEquals(filmList, testCinema.getFilmList());
+        roomList = cont.addRoomList();
+        assertEquals(roomList, testCinema.getRoomList());
 
     }
 
