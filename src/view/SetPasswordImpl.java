@@ -33,7 +33,6 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
 
     private final JPasswordField password = new JPasswordField(15);
     private final JPasswordField verifyPassword = new JPasswordField(15);
-
     private final JLabel passwordError = new JLabel(ERROR_MESSAGE);
     private final JLabel verifyPasswordError = new JLabel(ERROR_MESSAGE);
 
@@ -57,64 +56,10 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
         this.getContentPane().add(this.submit, BorderLayout.SOUTH);
 
         //Fix last setting
-        this.pack();
         this.setModalityType(JDialog.DEFAULT_MODALITY_TYPE);
         this.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         this.setLocationRelativeTo(null);
-    }
-
-    /**
-     * This method associate at submit button an ActionListener to set the owner's password.
-     */
-    @Override
-    public void listenerForOwner() {
-        this.submit.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(final ActionEvent arg0) {
-                if (new String(password.getPassword()).equals(new String(verifyPassword.getPassword()))) {
-                    try {
-                        System.out.println("Owner");
-                        controller.insertPasswordForOwner(new String(password.getPassword()));
-                        setVisible(false);
-                    } catch (PasswordException e) {
-                        passwordNotCorrect();
-                    }
-                } else {
-                    passwordNotCorrect();
-                }
-            }
-        });
-        //Set dialog's title and make the GUI visible
-        this.setTitle(OWNER_TITLE);
-        this.setVisible(true);
-    }
-
-    /**
-     * This method associate at submit button an ActionListener to set the staff's password.
-     */
-    @Override
-    public void listenerForStaff() {
-        this.submit.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(final ActionEvent arg0) {
-                if (new String(password.getPassword()).equals(new String(verifyPassword.getPassword()))) {
-                    try {
-                        System.out.println("Staff");
-                        controller.insertPasswordForStaff(new String(password.getPassword()));
-                        setVisible(false);
-                    } catch (PasswordException e) {
-                        passwordNotCorrect();
-                    }
-                } else {
-                    passwordNotCorrect();
-                }
-            }
-        });
-        //Set dialog's title and make the GUI visible
-        this.setTitle(STAFF_TITLE);
-        this.setVisible(true);
+        this.pack();
     }
 
     /**
@@ -141,6 +86,64 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
         this.verifyPasswordError.setVisible(false);
 
         return centralPanel;
+    }
+
+    /**
+     * This method associate at submit button an ActionListener to set the owner's password.
+     */
+    @Override
+    public void listenerForOwner() {
+        this.submit.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(final ActionEvent arg0) {
+                final String pass = new String(password.getPassword());
+
+                if (!pass.isEmpty() && pass.equals(new String(verifyPassword.getPassword()))) {
+                    try {
+                        System.out.println("Owner");
+                        controller.insertPasswordForOwner(new String(password.getPassword()));
+                        setVisible(false);
+                    } catch (PasswordException e) {
+                        passwordNotCorrect();
+                    }
+                } else {
+                    passwordNotCorrect();
+                }
+            }
+        });
+        //Set dialog's title and make the GUI visible
+        this.setTitle(OWNER_TITLE);
+        this.setVisible(true);
+    }
+
+    /**
+     * This method associate at submit button an ActionListener to set the staff's password.
+     */
+    @Override
+    public void listenerForStaff() {
+        this.submit.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(final ActionEvent arg0) {
+                final String pass = new String(password.getPassword());
+
+                if (!pass.isEmpty() && pass.equals(new String(verifyPassword.getPassword()))) {
+                    try {
+                        System.out.println("Staff");
+                        controller.insertPasswordForStaff(new String(password.getPassword()));
+                        setVisible(false);
+                    } catch (PasswordException e) {
+                        passwordNotCorrect();
+                    }
+                } else {
+                    passwordNotCorrect();
+                }
+            }
+        });
+        //Set dialog's title and make the GUI visible
+        this.setTitle(STAFF_TITLE);
+        this.setVisible(true);
     }
 
     /**

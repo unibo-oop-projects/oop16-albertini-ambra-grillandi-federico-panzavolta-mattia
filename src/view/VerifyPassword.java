@@ -14,5 +14,4 @@ public interface VerifyPassword {
      * This method set the action listener for control the staff's password.
      */
     void listenerForStaff();
-
 }
