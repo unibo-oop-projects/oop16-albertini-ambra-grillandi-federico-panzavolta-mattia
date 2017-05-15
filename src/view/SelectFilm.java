@@ -101,7 +101,7 @@ public class SelectFilm extends JFrame {
 
         //Set Background color and selectedItem for cbox
         this.cbox.setBackground(Color.WHITE);
-        this.cbox.setSelectedItem(0);
+        this.cbox.setSelectedItem(null);
     }
 
     public static void main(final String... args) {

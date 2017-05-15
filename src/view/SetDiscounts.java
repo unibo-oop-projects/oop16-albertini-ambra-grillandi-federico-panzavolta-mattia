@@ -4,7 +4,6 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.GridLayout;
 import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
@@ -15,17 +14,16 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
-import controller.BookingControllerImpl;
+import controller.ControllerImpl;
 
 /**
- * 
- * The view for the setting of the ticket's discounts.
- *
+ * The view for setting the ticket's discounts.
  */
 public class SetDiscounts extends JFrame {
 
@@ -33,20 +31,23 @@ public class SetDiscounts extends JFrame {
     private static final double WIDTH_PERC = 0.5;
     private static final double HEIGHT_PERC = 0.3;
     private static final int DISTANCE = 5;
+    private static final String TEXT = "Enter information to purchase the ticket in numerical form";
+    private static final String TITLE = "Discounts";
     private static final String ERROR_MESSAGE = "Invalid Imput";
+
     private final boolean online;
     private double price;
+
+    private final ControllerImpl controller = new ControllerImpl();
     private final JPanel panel = new JPanel();
     private final JButton submit = new JButton("Submit");
 
     private final JLabel tickets = new JLabel("Number of tickets:");
     private final JTextField ticketsText = new JTextField(3);
     private final JLabel ticketsError = new JLabel(ERROR_MESSAGE);
-
     private final JLabel years = new JLabel("Number of person under 14:");
     private final JTextField yearsText = new JTextField(3);
     private final JLabel yearsError = new JLabel(ERROR_MESSAGE);
-
     private final JLabel students = new JLabel("Number of University' students:");
     private final JTextField studentsText = new JTextField(3);
     private final JLabel studentsError = new JLabel(ERROR_MESSAGE);
@@ -70,8 +71,7 @@ public class SetDiscounts extends JFrame {
 
         //Set border of my panel
         final Border b1 = BorderFactory.createLineBorder(Color.black);
-        final Border b2 = BorderFactory.createTitledBorder(b1, "Enter information to purchase the ticket in numerical form",
-                TitledBorder.CENTER, TitledBorder.TOP);
+        final Border b2 = BorderFactory.createTitledBorder(b1, TEXT, TitledBorder.CENTER, TitledBorder.TOP);
         this.panel.setBorder(b2);
 
         //Set the Component's position in GridBagLayout
@@ -151,25 +151,32 @@ public class SetDiscounts extends JFrame {
         this.submit.addActionListener(this.listenerForSubmit());
 
         //Fix last setting
-        this.setTitle("Discounts");
-        this.setLocationRelativeTo(null);
+        this.setTitle(TITLE);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+        this.setLocationRelativeTo(null);
         this.getContentPane().add(this.panel);
         this.setVisible(true);
     }
 
+    /**
+     * @return true if the input parameters are in numerical form, false if are null or not correct.
+     */
     private boolean controlDiscount() {
         try {
             final int nTickets = Integer.parseInt(this.ticketsText.getText());
             final int nUnder14 = Integer.parseInt(this.yearsText.getText());
             final int nStudents = Integer.parseInt(this.studentsText.getText());
-            this.price = 6; //new BookingControllerImpl().setBooking(this.online, nTickets, nUnder14, nStudents);
+            //this.controller.checkDiscount(nTickets, nUnder14, nStudents);
+            this.price = 6; //this.controller.booking(online);
             return true;
         } catch (Exception e) {
             return false;
         }
     }
 
+    /**
+     * @return the ActionListener for the submit button.
+     */
     private ActionListener listenerForSubmit() {
 
         return new ActionListener() {
@@ -186,37 +193,36 @@ public class SetDiscounts extends JFrame {
                     studentsText.setText(null);
                 } else {
                     new CheckUp();
-                    SetDiscounts.this.setVisible(false);
+                    setVisible(false);
                     new SelectFilm();
                 }
             }
         };
     }
 
-    private final class CheckUp {
+    /**
+     * This class build a JDialog to show at the user his booking's price;
+     */
+    private final class CheckUp extends JDialog {
+
+        private static final long serialVersionUID = 8297385410397788974L;
+        private static final String TITLE = "Check Up";
+        private static final String TEXT_ONE = "The price amounts to ";
+        private static final String TEXT_TWO = "$. You will pay this amount to the box office"
+                + " at the entrance of the cinema";
+
+        /**
+         * This is the constructor of the class CheckUp.
+         */
         CheckUp() {
-            final JDialog dialog = new JDialog();
+            super();
 
-            //Set layout for JDialog
-            dialog.getContentPane().setLayout(new GridLayout(3, 1));
-
-            //Add components to the JDialog
-            dialog.getContentPane().add(new JLabel("The price amounts to " + price + "."));
-            dialog.getContentPane().add(new JLabel("You will pay this amount to the box office"
-                    + " at the entrance of the cinema"));
-
-            //Fix Setting of this JDialog
-            dialog.setBackground(Color.WHITE);
-            dialog.setModalityType(JDialog.DEFAULT_MODALITY_TYPE);
-            dialog.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-            dialog.setLocationRelativeTo(null);
-            dialog.pack();
-            dialog.setVisible(true);
+            //Build a showMessageDialog to show the price of tickets at the user 
+            JOptionPane.showMessageDialog(this, TEXT_ONE + price + TEXT_TWO, TITLE, JOptionPane.DEFAULT_OPTION);
         }
     }
 
     public static void main(final String... args) {
         new SetDiscounts(true);
     }
-
 }
