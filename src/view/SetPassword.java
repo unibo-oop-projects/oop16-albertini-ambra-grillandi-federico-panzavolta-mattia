@@ -14,5 +14,4 @@ public interface SetPassword {
      * This method modify the action listener to set the staff's password.
      */
     void listenerForStaff();
-
 }

@@ -40,7 +40,7 @@ public class RoomManagment extends JFrame {
     private static final String CENTRAL_TEXT = "Insert here the parameters to create a new film"
             + " to associate with the selected room";
     private static final String NORTHERN_TEXT = "Choose the room where you want to change the movie";
-    private static final String SOUTHER_TEXT = "Choose one of the following titles ONLY"
+    private static final String SOUTHERN_TEXT = "Choose one of the following titles ONLY"
             + " if you want to project a movie you already have";
     private static final int ROWS = 5;
     private static final int COLS = 3;
@@ -264,12 +264,12 @@ public class RoomManagment extends JFrame {
      * @return the panel to set as northern panel.
      */
     private JPanel northPanel() {
-        //Create the norther panel
+        //Create the northern panel
         final JPanel panel = new JPanel();
 
         //Set border of my panel
-        final Border b1 = BorderFactory.createLineBorder(Color.black);
-        final Border b2 = BorderFactory.createTitledBorder(b1, NORTHERN_TEXT, TitledBorder.CENTER, TitledBorder.TOP);
+        final Border b2 = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.black),
+                NORTHERN_TEXT, TitledBorder.CENTER, TitledBorder.TOP);
         panel.setBorder(b2);
 
         //Set background color for the panel
@@ -293,7 +293,7 @@ public class RoomManagment extends JFrame {
     }
 
     /**
-     * @return the panel to set as souther panel.
+     * @return the panel to set as southern panel.
      */
     private JPanel southPanel() {
         //Create the souther panel
@@ -301,7 +301,7 @@ public class RoomManagment extends JFrame {
 
         //Set border of my panel
         final Border b1 = BorderFactory.createLineBorder(Color.white);
-        final Border b2 = BorderFactory.createTitledBorder(b1, SOUTHER_TEXT, TitledBorder.CENTER, TitledBorder.TOP);
+        final Border b2 = BorderFactory.createTitledBorder(b1, SOUTHERN_TEXT, TitledBorder.CENTER, TitledBorder.TOP);
         panel.setBorder(b2);
 
         //Set background color for the panel

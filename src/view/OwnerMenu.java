@@ -42,9 +42,8 @@ public class OwnerMenu extends JFrame {
         this.panel.setBackground(Color.WHITE);
 
         //Set border of my panel
-        final Border b1 = BorderFactory.createLineBorder(Color.black);
-        final Border b2 = BorderFactory.createTitledBorder(b1, TEXT,
-                TitledBorder.CENTER, TitledBorder.TOP);
+        final Border b2 = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.black),
+                TEXT, TitledBorder.CENTER, TitledBorder.TOP);
         this.panel.setBorder(b2);
 
         //Add the buttons to panel

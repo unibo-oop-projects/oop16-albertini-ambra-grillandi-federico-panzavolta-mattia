@@ -12,9 +12,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 
+import controller.ControllerImpl;
 import controller.PasswordException;
-import controller.SetOwner;
-import controller.SetStaff;
 
 /**
  * The class to initialize passwords.
@@ -23,7 +22,12 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
 
     private static final long serialVersionUID = -7992526992229229393L;
     private static final String ERROR_MESSAGE = "Invalid Imput";
+    private static final int ROWS = 2;
+    private static final int COLS = 3;
+    private static final String OWNER_TITLE = "Set password for the owner";
+    private static final String STAFF_TITLE = "Set password for the staff";
 
+    private final ControllerImpl controller = new ControllerImpl();
     private final JLabel textOne = new JLabel("Enter password:");
     private final JLabel textTwo = new JLabel("Re-enter password:");
 
@@ -55,20 +59,23 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
         //Fix last setting
         this.pack();
         this.setModalityType(JDialog.DEFAULT_MODALITY_TYPE);
-        this.setDefaultCloseOperation(DISPOSE_ON_CLOSE); //DO_NOTHING_ON_CLOSE
+        this.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         this.setLocationRelativeTo(null);
     }
 
+    /**
+     * This method associate at submit button an ActionListener to set the owner's password.
+     */
     @Override
     public void listenerForOwner() {
         this.submit.addActionListener(new ActionListener() {
 
             @Override
             public void actionPerformed(final ActionEvent arg0) {
-                if (password.getPassword() == verifyPassword.getPassword()) {
+                if (new String(password.getPassword()).equals(new String(verifyPassword.getPassword()))) {
                     try {
                         System.out.println("Owner");
-                        new SetOwner().insertPassword(new String(password.getPassword()));
+                        controller.insertPasswordForOwner(new String(password.getPassword()));
                         setVisible(false);
                     } catch (PasswordException e) {
                         passwordNotCorrect();
@@ -79,20 +86,23 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
             }
         });
         //Set dialog's title and make the GUI visible
-        this.setTitle("Set password for the owner");
+        this.setTitle(OWNER_TITLE);
         this.setVisible(true);
     }
 
+    /**
+     * This method associate at submit button an ActionListener to set the staff's password.
+     */
     @Override
     public void listenerForStaff() {
         this.submit.addActionListener(new ActionListener() {
 
             @Override
             public void actionPerformed(final ActionEvent arg0) {
-                if (password.getPassword() == verifyPassword.getPassword()) {
-                    System.out.println("Staff");
+                if (new String(password.getPassword()).equals(new String(verifyPassword.getPassword()))) {
                     try {
-                        new SetStaff().insertPassword(new String(password.getPassword()));
+                        System.out.println("Staff");
+                        controller.insertPasswordForStaff(new String(password.getPassword()));
                         setVisible(false);
                     } catch (PasswordException e) {
                         passwordNotCorrect();
@@ -103,15 +113,18 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
             }
         });
         //Set dialog's title and make the GUI visible
-        this.setTitle("Set password for the staff");
+        this.setTitle(STAFF_TITLE);
         this.setVisible(true);
     }
 
+    /**
+     * @return the panel to set as central panel.
+     */
     private JPanel centralPanel() {
         final JPanel centralPanel = new JPanel();
 
         //Set layout for panel
-        centralPanel.setLayout(new GridLayout(2, 3));
+        centralPanel.setLayout(new GridLayout(ROWS, COLS));
 
         //Add component to dialog
         centralPanel.add(this.textOne);
@@ -130,6 +143,9 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
         return centralPanel;
     }
 
+    /**
+     * This method set visible the error label and null the text of TextField if password is wrong.
+     */
     private void passwordNotCorrect() {
         this.password.setText(null);
         this.verifyPassword.setText(null);
