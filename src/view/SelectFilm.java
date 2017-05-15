@@ -3,6 +3,7 @@ package view;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Toolkit;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,22 +15,25 @@ import javax.swing.JPanel;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
-import controller.BookingControllerImpl;
+import controller.ControllerImpl;
 
 /**
- * 
  * The view for the selection of movie to watch.
- *
  */
 public class SelectFilm extends JFrame {
 
     private static final long serialVersionUID = 1273760231184206216L;
     private static final double WIDTH_PERC = 0.3;
     private static final double HEIGHT_PERC = 0.15;
+    private static final String TEXT = "Select the movie you want to see";
+    private static final String TITLE = "Select Movie";
+
+    private String selectedFilm;
+
+    private final ControllerImpl controller = new ControllerImpl();
     private final JPanel panel = new JPanel();
     private JComboBox<String> cbox;
     private final JButton submit = new JButton("submit");
-    private String selectedFilm;
 
     /**
      * Build a new GUI for choose the movie to watch.
@@ -46,8 +50,7 @@ public class SelectFilm extends JFrame {
 
         //Set border of my panel
         final Border b1 = BorderFactory.createLineBorder(Color.black);
-        final Border b2 = BorderFactory.createTitledBorder(b1, "Select the movie you want to see",
-                TitledBorder.CENTER, TitledBorder.TOP);
+        final Border b2 = BorderFactory.createTitledBorder(b1, TEXT, TitledBorder.CENTER, TitledBorder.TOP);
         this.panel.setBorder(b2);
 
         //Insert the component to the panel
@@ -57,26 +60,26 @@ public class SelectFilm extends JFrame {
 
         //Add actionListener to submit button
         this.submit.addActionListener(e -> {
-            final int selectedRoom = new BookingControllerImpl().searchRoom(SelectFilm.this.getSelectedFilm());
-            SelectFilm.this.setVisible(false);
+            final int selectedRoom = this.controller.searchRoom(this.selectedFilm);
+            this.setVisible(false);
             new SelectSeatsInRoom(selectedRoom);
         });
 
         //Fix last setting
         this.submit.setEnabled(false);
-        this.setTitle("Movie");
-        this.setLocationRelativeTo(null);
+        this.setTitle(TITLE);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+        this.setLocationRelativeTo(null);
         this.getContentPane().add(this.panel);
         this.setVisible(true);
     }
 
-    private String getSelectedFilm() {
-        return this.selectedFilm;
-    }
-
+    /**
+     * This method insert the list of films' name in JComboBox.
+     */
     private void insertFilmList() {
-        //final List<String> film = new FilmControllerImpl().returnTitles();
+        //Insert the films' title in JComboBox
+        //final List<String> film = this.controller.getTitlesList();
         final List<String> film = new ArrayList<>();
         film.add(0, "Avatar");
         film.add(1, "BoxOffice");
@@ -88,13 +91,15 @@ public class SelectFilm extends JFrame {
         for (int i = 0; i < film.size(); i++) {
             jb[i] = film.get(i);
         }
-
         this.cbox = new JComboBox<>(jb);
+
+        //Add ActionListener to JComboBox
         this.cbox.addActionListener(e -> {
             this.selectedFilm = (String) cbox.getSelectedItem();
             this.submit.setEnabled(true);
         });
 
+        //Set Background color and selectedItem for cbox
         this.cbox.setBackground(Color.WHITE);
         this.cbox.setSelectedItem(0);
     }

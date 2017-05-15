@@ -177,7 +177,7 @@ public class RoomManagment extends JFrame {
 
         //Insert components for setting genre
         panel.add(this.genre);
-        this.insertInComboBox();
+        this.insertInJComboBox();
         panel.add(this.cbox);
         panel.add(this.genreError);
 
@@ -198,9 +198,9 @@ public class RoomManagment extends JFrame {
     }
 
     /**
-     * This method insert the value of enumeration Genre in ComboBox.
+     * This method insert the value of enumeration Genre in JComboBox.
      */
-    private void insertInComboBox() {
+    private void insertInJComboBox() {
         //Create Array with every type of genre
         final Genre[] genres = Genre.values();
 
