@@ -16,11 +16,15 @@ public class RoomImpl implements Room {
     private static final int SECOND_DIVISOR = 15;
     private static final int THIRD_DIVISOR = 20;
     private static final int FOURTH_DIVISOR = 25;
+    private static final int FIRST_LIMIT_OF_SEATS = 150;
+    private static final int SECOND_LIMIT_OF_SEATS = 250;
+    private static final int THIRD_LIMIT_OF_SEATS = 350;
     private static final int MIN_SEATS = 100;
     private static final int MAX_SEATS = 400;
     private static final int FILM_LENGHT_FOR_ONE_MORE_SCREENING = 150;
     private static final int THREE_PROJECTIONS = 3;
     private static final int TWO_PROJECTIONS = 2;
+    private static final int CONVERSION_TO_CHAR = 65;
 
     private String roomName;
     private final int seats;
@@ -30,6 +34,14 @@ public class RoomImpl implements Room {
     private Film filmScreenedInThisRoom;
     private final Map<Character, List<Integer>> seatsDispositionMap;
 
+    /**
+     * Builds a new {@link RoomImpl}.
+     * 
+     * @param roomName
+     *             the name of the room
+     * @param seats
+     *             the number of seats in this room
+     */
     public RoomImpl(final String roomName, final int seats) {
         if (seats < MIN_SEATS || seats > MAX_SEATS) {
             throw new IllegalArgumentException();
@@ -37,21 +49,18 @@ public class RoomImpl implements Room {
         this.seats = seats;
         this.roomName = roomName;
         this.seatsDispositionMap = new HashMap<>();
-        if (this.seats <= 150) {
+        if (this.seats <= FIRST_LIMIT_OF_SEATS) {
             rows = this.seats / FIRST_DIVISOR;
             seatsForRow = FIRST_DIVISOR;
-        }
-        else {
-            if (this.seats > 150 && this.seats <= 250) {
+        } else {
+            if (this.seats > FIRST_LIMIT_OF_SEATS && this.seats <= SECOND_LIMIT_OF_SEATS) {
                 rows = this.seats / SECOND_DIVISOR;
                 seatsForRow = SECOND_DIVISOR;
-            }
-            else {
-                if (this.seats > 250 && this.seats < 350) {
+            } else {
+                if (this.seats > SECOND_LIMIT_OF_SEATS && this.seats < THIRD_LIMIT_OF_SEATS) {
                     rows = this.seats / THIRD_DIVISOR;
                     seatsForRow = THIRD_DIVISOR;
-                }
-                else {
+                } else {
                     rows = this.seats / FOURTH_DIVISOR;
                     seatsForRow = FOURTH_DIVISOR;
                 }
@@ -62,7 +71,7 @@ public class RoomImpl implements Room {
             listOfSeatsForRow.add(i);
         }
         for (int i = 0; i < rows; i++) {
-            seatsDispositionMap.put((char) (i + 65), listOfSeatsForRow);
+            seatsDispositionMap.put((char) (i + CONVERSION_TO_CHAR), listOfSeatsForRow);
         }
     }
 
@@ -74,23 +83,24 @@ public class RoomImpl implements Room {
 
     @Override
     public void setFilm(final Film film) {
-    	if (this.filmScreenedInThisRoom == null) {
-    		 this.filmScreenedInThisRoom = film;
-    		 this.nScreenings = setScreening (film.getLenght());
-    	}
-    	else {
-    		System.out.println("You can't add any more films in this romm");
-    	}
+        if (this.filmScreenedInThisRoom == null) {
+             this.filmScreenedInThisRoom = film;
+             this.nScreenings = setScreening(film.getLenght());
+        } else {
+             final String msg = "You can't add any more films in this romm";
+             throw new IllegalArgumentException(msg);
+        }
     }
 
     @Override
     public int setScreening(final int filmLength) {
-		if (filmLength > FILM_LENGHT_FOR_ONE_MORE_SCREENING) {
-			return this.nScreenings = TWO_PROJECTIONS;
-		}
-		else {
-			return this.nScreenings = THREE_PROJECTIONS;
-		}
+        if (filmLength > FILM_LENGHT_FOR_ONE_MORE_SCREENING) {
+            this.nScreenings = TWO_PROJECTIONS;
+            return this.nScreenings;
+        } else {
+            this.nScreenings = THREE_PROJECTIONS;
+            return this.nScreenings;
+        }
     }
 
     @Override
@@ -102,5 +112,4 @@ public class RoomImpl implements Room {
     public int getSeats() {
         return this.seats;
     }
-    
 }

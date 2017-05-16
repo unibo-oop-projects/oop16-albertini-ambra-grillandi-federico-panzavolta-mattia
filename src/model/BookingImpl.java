@@ -1,5 +1,7 @@
 package model;
 
+import utilities.Genre;
+
 /**
  * 
  * This is an implementation of {@link model.Booking}.
@@ -13,7 +15,6 @@ public class BookingImpl implements Booking {
     private Room room;
     private Film film;
     private int seatsLeft;
-    private double priceDiscounted;
 
     /**
      * Builds a new {@link BookingImpl}.
@@ -47,9 +48,11 @@ public class BookingImpl implements Booking {
     }
 
     @Override
-    public double computePrice(Discount dis) {
-    	this.priceDiscounted = dis.nUnder14 * Discount.UNDER14_DISCOUNT + dis.nStudents * Discount.STUDENT_DISCOUNT;
-        return this.priceDiscounted;
+    public void computePrice(final Discount dis, final Genre g, final Balance b) {
+    	double totalPriceDiscounted = dis.nUnder14 * Discount.UNDER14_DISCOUNT + dis.nStudents * Discount.STUDENT_DISCOUNT;
+    	double totalStandardPrice = dis.nTickets * g.getPrice();
+    	double totalPrice = totalPriceDiscounted + totalStandardPrice;
+    	b.computeBudget(totalPrice);
     }
 
     @Override

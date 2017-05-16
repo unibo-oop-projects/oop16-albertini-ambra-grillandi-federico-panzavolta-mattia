@@ -17,7 +17,7 @@ public class BalanceImpl implements Balance {
     private final double ticketCost;
 
     /**
-     * Builds a new {@link FilmImpl}.
+     * Builds a new {@link BalanceImpl}.
      * 
      * @param ticketCost
      *             the price of the ticket
@@ -44,8 +44,8 @@ public class BalanceImpl implements Balance {
     }
 
     @Override
-    public void incBoxOffice(final int nTickets) {
-        this.boxOffice = this.boxOffice + nTickets * this.ticketCost;
+    public void incBoxOffice(final double money) {
+    	this.boxOffice += money;
     }
 
     @Override
@@ -56,8 +56,12 @@ public class BalanceImpl implements Balance {
 
     @Override
     public void computeBudget(final double expense) {
-        if (this.totalBudget > expense) {
+        if (this.totalBudget >= expense) {
             this.totalBudget = this.totalBudget - expense;
+        }
+        else {
+        	final String msg = "You went bankrupt";
+            throw new IllegalArgumentException(msg);
         }
     }
 

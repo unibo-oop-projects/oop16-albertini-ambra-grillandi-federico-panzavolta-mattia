@@ -20,7 +20,7 @@ public class CinemaImpl implements Cinema {
     private final int nRooms;
 
     /**
-     * Builds a new {@link FilmImpl}.
+     * Builds a new {@link CinemaImpl}.
      * 
      * @param nRooms
      *            the number of rooms

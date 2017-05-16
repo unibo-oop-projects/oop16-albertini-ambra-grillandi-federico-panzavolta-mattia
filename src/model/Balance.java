@@ -35,7 +35,7 @@ public interface Balance {
      * @param nTickets
      *        the number of the tickets bought
      */
-    void incBoxOffice(int nTickets);
+    void incBoxOffice(double money);
 
     /**
      * Calculate the cost of the film.
