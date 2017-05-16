@@ -89,7 +89,6 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 try {
-                    System.out.println("Owner");
                     controller.insertPasswordForOwner(new String(password.getPassword()));
                     setVisible(false);
                     new RoomManagment();
@@ -112,7 +111,6 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 try {
-                    System.out.println("Staff");
                     controller.insertPasswordForStaff(new String(password.getPassword()));
                     setVisible(false);
                     new SetDiscounts(false);

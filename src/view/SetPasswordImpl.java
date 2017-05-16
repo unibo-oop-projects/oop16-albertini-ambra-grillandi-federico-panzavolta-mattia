@@ -101,7 +101,6 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
 
                 if (!pass.isEmpty() && pass.equals(new String(verifyPassword.getPassword()))) {
                     try {
-                        System.out.println("Owner");
                         controller.insertPasswordForOwner(new String(password.getPassword()));
                         setVisible(false);
                     } catch (PasswordException e) {
@@ -130,7 +129,6 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
 
                 if (!pass.isEmpty() && pass.equals(new String(verifyPassword.getPassword()))) {
                     try {
-                        System.out.println("Staff");
                         controller.insertPasswordForStaff(new String(password.getPassword()));
                         setVisible(false);
                     } catch (PasswordException e) {
