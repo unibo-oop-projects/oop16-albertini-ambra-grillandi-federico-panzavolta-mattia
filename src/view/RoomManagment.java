@@ -300,8 +300,8 @@ public class RoomManagment extends JFrame {
         final JPanel panel = new JPanel();
 
         //Set border of my panel
-        final Border b1 = BorderFactory.createLineBorder(Color.white);
-        final Border b2 = BorderFactory.createTitledBorder(b1, SOUTHERN_TEXT, TitledBorder.CENTER, TitledBorder.TOP);
+        final Border b2 = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.white),
+                SOUTHERN_TEXT, TitledBorder.CENTER, TitledBorder.TOP);
         panel.setBorder(b2);
 
         //Set background color for the panel

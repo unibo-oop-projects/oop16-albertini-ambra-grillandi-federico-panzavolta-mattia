@@ -21,9 +21,9 @@ import controller.PasswordException;
 public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
 
     private static final long serialVersionUID = 6142786591543372289L;
-    private static final String TITLE = "Enter the correct password";
     private static final int ROWS = 1;
     private static final int COLS = 3;
+    private static final String TITLE = "Enter the correct password";
 
     private final ControllerImpl controller = new ControllerImpl();
     private final JLabel text = new JLabel("Insert the correct password:");
@@ -79,9 +79,6 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
         return centralPanel;
     }
 
-    /**
-     * This method associate at submit button an ActionListener to verify the owner's password.
-     */
     @Override
     public void listenerForOwner() {
         this.submit.addActionListener(new ActionListener() {
@@ -89,7 +86,6 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 try {
-                    System.out.println("Owner");
                     controller.insertPasswordForOwner(new String(password.getPassword()));
                     setVisible(false);
                     new RoomManagment();
@@ -102,9 +98,6 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
         this.setVisible(true);
     }
 
-    /**
-     * This method associate at submit button an ActionListener to verify the staff's password.
-     */
     @Override
     public void listenerForStaff() {
         this.submit.addActionListener(new ActionListener() {
@@ -112,7 +105,6 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 try {
-                    System.out.println("Staff");
                     controller.insertPasswordForStaff(new String(password.getPassword()));
                     setVisible(false);
                     new SetDiscounts(false);

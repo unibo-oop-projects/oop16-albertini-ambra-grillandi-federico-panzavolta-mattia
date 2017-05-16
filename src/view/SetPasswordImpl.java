@@ -88,9 +88,6 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
         return centralPanel;
     }
 
-    /**
-     * This method associate at submit button an ActionListener to set the owner's password.
-     */
     @Override
     public void listenerForOwner() {
         this.submit.addActionListener(new ActionListener() {
@@ -101,7 +98,6 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
 
                 if (!pass.isEmpty() && pass.equals(new String(verifyPassword.getPassword()))) {
                     try {
-                        System.out.println("Owner");
                         controller.insertPasswordForOwner(new String(password.getPassword()));
                         setVisible(false);
                     } catch (PasswordException e) {
@@ -117,9 +113,6 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
         this.setVisible(true);
     }
 
-    /**
-     * This method associate at submit button an ActionListener to set the staff's password.
-     */
     @Override
     public void listenerForStaff() {
         this.submit.addActionListener(new ActionListener() {
@@ -130,7 +123,6 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
 
                 if (!pass.isEmpty() && pass.equals(new String(verifyPassword.getPassword()))) {
                     try {
-                        System.out.println("Staff");
                         controller.insertPasswordForStaff(new String(password.getPassword()));
                         setVisible(false);
                     } catch (PasswordException e) {

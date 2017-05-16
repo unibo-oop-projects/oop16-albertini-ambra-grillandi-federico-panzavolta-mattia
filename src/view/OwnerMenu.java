@@ -68,8 +68,8 @@ public class OwnerMenu extends JFrame {
 
         //Fix last setting
         this.setTitle(TITLE);
-        this.setLocationRelativeTo(null);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+        this.setLocationRelativeTo(null);
         this.getContentPane().add(this.panel);
         this.setVisible(true);
     }
