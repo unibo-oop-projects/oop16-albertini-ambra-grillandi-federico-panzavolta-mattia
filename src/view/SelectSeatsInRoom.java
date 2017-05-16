@@ -3,11 +3,11 @@ package view;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -22,8 +22,7 @@ import javax.swing.JRadioButton;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
-import controller.DiscountControllerImpl;
-import controller.ScreeningControllerImpl;
+import controller.ControllerImpl;
 
 /**
  * The GUI to choose seats to sit.
@@ -33,12 +32,25 @@ public class SelectSeatsInRoom extends JFrame {
     private static final long serialVersionUID = 7378179324290462602L;
     private static final double WIDTH_PERC = 0.5;
     private static final double HEIGHT_PERC = 0.5;
-    private int selectedProjection;
-    private final JPanel panel = new JPanel();
-    private final JPanel northenPanel;
+    private static final String NORTHERN_TEXT = "Select the projection you like";
+    private static final String CENTRAL_TEXT = "Select the seats you want, "
+            + "ONCE YOU SELECT ONE, YOU CAN'T CHANGE THE PROJECTION ANYMORE";
+    private static final String TITLE = "Select Seats";
 
-    public SelectSeatsInRoom(final int selectedRoom) { //deve passarmi anche il numero di posti selezionati oppure richiamo un metodo apposta
+    private int selectedProjection;
+    private final List<JRadioButton> list = new ArrayList<>();
+
+    private final ControllerImpl controller = new ControllerImpl();
+    private final JPanel panel = new JPanel();
+
+    /**
+     * The constructor of class to select the seats for watching the film.
+     * @param selectedRoom the parameter to know the room in which the film are projected.
+     */
+    public SelectSeatsInRoom(final int selectedRoom) {
         super();
+
+        //deve passarmi anche il numero di posti selezionati oppure richiamo un metodo apposta
 
         //Set dimension of the window
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -49,28 +61,25 @@ public class SelectSeatsInRoom extends JFrame {
         this.panel.setBackground(Color.WHITE);
 
         //Set border of my panel
-        final Border b1 = BorderFactory.createLineBorder(Color.WHITE);
-        final Border b2 = BorderFactory.createTitledBorder(b1, "Select the projection you like",
-                TitledBorder.CENTER, TitledBorder.TOP);
+        final Border b2 = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.WHITE),
+                NORTHERN_TEXT, TitledBorder.CENTER, TitledBorder.TOP);
         this.panel.setBorder(b2);
 
         //Insert the component to the panel
-        this.northenPanel = this.northPanel(selectedRoom);
-        this.panel.add(this.northenPanel, BorderLayout.NORTH);
+        this.panel.add(this.northPanel(selectedRoom), BorderLayout.NORTH);
 
         //Fix last setting
-        this.setTitle("Select Seats");
-        this.setLocationRelativeTo(null);
+        this.setTitle(TITLE);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+        this.setLocationRelativeTo(null);
         this.getContentPane().add(this.panel);
         this.setVisible(true);
     }
 
-    private JPanel centerPanel() { /*CONTROLLA PERCHE' NON DIVENTA SUBITO BIANCO IN ALCUNI TASTI;
-    GUARDA SE CON DUE MAPPE FUNIONA IL NON POTER CAMBIARE SERATA ( AL MASSIMO SE QUANDO PROVI A CAMBIARE SERATA ALMENO CHE
-    NON CAMBIANO I POSTI SELEZIONATI, IL CHE VORREBBE DIRE CHE PUOI SELEZIONARE L'ALTRO TASTO MA CHE COMUNQUE IL PANNELLO
-    NORD E' DIASBILITATO) COMUNQUE E' MEGLIO CHE SI DISABILITI
-    GUARDA PERCHE' NON SI DISABILITA IL PANNELLO SOPRA;*/
+    /**
+     * @return the panel to set as central panel.
+     */
+    private JPanel centerPanel() {
         //Create the central panel
         final JPanel centralPanel = new JPanel();
 
@@ -92,6 +101,7 @@ public class SelectSeatsInRoom extends JFrame {
         selectedProjection.put("C", bool);
         selectedProjection.put("D", bool);
 
+        //Set the dimension of GridLayout
         final int x = selectedProjection.size();
         final int y = selectedProjection.get(selectedProjection.keySet().iterator().next()).size();
 
@@ -100,48 +110,57 @@ public class SelectSeatsInRoom extends JFrame {
         centralPanel.setBackground(Color.WHITE);
 
         //Set border of my panel
-        final Border b1 = BorderFactory.createLineBorder(Color.WHITE);
-        final Border b2 = BorderFactory.createTitledBorder(b1, "Select the seats you want "
-                + "ONCE YOU SELECT ONE, YOU CAN'T CHANGE THE PROJECTION ANYMORE",
-                TitledBorder.CENTER, TitledBorder.TOP);
+        final Border b2 = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.WHITE),
+                CENTRAL_TEXT, TitledBorder.CENTER, TitledBorder.TOP);
         centralPanel.setBorder(b2);
 
         //Insert one button for each seats in the room
         for (final Map.Entry<String, List<Boolean>> entry : selectedProjection.entrySet()) {
             final String fila = new String("F" + entry.getKey());
             for (int i = 0; i < y; i++) {
+
+                //Set name, text and color of JButton
                 final JButton button = new JButton(fila + "\nP" + i);
                 button.setName(String.valueOf(i));
                 button.setForeground(Color.WHITE);
+
+                //If the seats is free, add ActionListener for when it will be pressed 
                 if (entry.getValue().get(i).booleanValue()) {
                     button.addActionListener(new ActionListener() {
 
                         @Override
                         public void actionPerformed(final ActionEvent arg0) {
+                            //Change the value of the selected seat and disable the northern panel
                             final int position = Integer.parseInt(button.getName());
-                            northenPanel.setEnabled(false);
                             final List<Boolean> newValue = entry.getValue();
                             newValue.set(position, !newValue.get(position).booleanValue());
+                            entry.setValue(newValue);
+                            list.stream().forEach(i -> i.setEnabled(false));
+
+                            //Change color of the button, red if becomes false, white otherwise
                             if (!newValue.get(position).booleanValue()) {
                                 button.setForeground(Color.RED);
                             } else {
                                 button.setForeground(Color.WHITE);
                             }
-                            System.out.println("Change value of " + button.getText());
-                            entry.setValue(newValue);
                         }
                     });
                 } else {
                     button.setEnabled(false);
                 }
+                //Add button to central panel
                 centralPanel.add(button);
             }
         }
         return centralPanel;
     }
 
+    /**
+     * @param selectedRoom the parameter to know the room in which the film are projected.
+     * @return the panel to set as northern panel.
+     */
     private JPanel northPanel(final int selectedRoom) {
-        //Create the norther panel
+        //Create the northern panel
         final JPanel northPanel = new JPanel();
 
         //Set background color for the panel
@@ -151,25 +170,26 @@ public class SelectSeatsInRoom extends JFrame {
         final int numProjections = /*new ScreeningControllerImpl().getScreeningList().get(selectedRoom)*/2;
         final ButtonGroup bg = new ButtonGroup();
         for (int i = 0; i < numProjections; i++) {
+            //Set text and name for JButton
             final JRadioButton button = new JRadioButton("Serata n° " + (i + 1), false);
             button.setName(String.valueOf(i));
             button.addActionListener(e -> {
-                this.setSelectedProjection(Integer.parseInt(button.getName()));
+                //Set the selected projection, add the central panel to the GUI and refresh it
+                this.selectedProjection = Integer.parseInt(button.getName());
                 panel.add(this.centerPanel(), BorderLayout.CENTER);
+                this.validate();
             });
+            //Add the button at list of button for disable in the future
+            list.add(button);
+
+            //Add the button to the ButtonGroup and to the panel
             bg.add(button);
             northPanel.add(button);
         }
         return northPanel;
     }
 
-    private void setSelectedProjection(final int selectedProjection) {
-        this.selectedProjection = selectedProjection;
-        System.out.println(this.selectedProjection);
-    }
-
     public static void main(String[] args) {
         new SelectSeatsInRoom(0);
     }
-
 }

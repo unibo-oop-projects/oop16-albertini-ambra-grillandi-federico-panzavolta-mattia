@@ -21,9 +21,9 @@ import controller.PasswordException;
 public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
 
     private static final long serialVersionUID = 6142786591543372289L;
-    private static final String TITLE = "Enter the correct password";
     private static final int ROWS = 1;
     private static final int COLS = 3;
+    private static final String TITLE = "Enter the correct password";
 
     private final ControllerImpl controller = new ControllerImpl();
     private final JLabel text = new JLabel("Insert the correct password:");
