@@ -30,10 +30,17 @@ public interface Balance {
     double getExpense();
 
     /**
+     * Return the cost of the ticket.
+     * 
+     * @return the cost of the ticket
+     */
+    double getTicketCost();
+
+    /**
      * Calculate the box office.
      * 
-     * @param nTickets
-     *        the number of the tickets bought
+     * @param money
+     *        the money to add to the budget
      */
     void incBoxOffice(double money);
 

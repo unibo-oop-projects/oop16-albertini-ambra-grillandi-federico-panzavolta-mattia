@@ -44,8 +44,13 @@ public class BalanceImpl implements Balance {
     }
 
     @Override
+    public double getTicketCost() {
+        return this.ticketCost;
+    }
+
+    @Override
     public void incBoxOffice(final double money) {
-    	this.boxOffice += money;
+        this.totalBudget += money;
     }
 
     @Override
@@ -58,9 +63,8 @@ public class BalanceImpl implements Balance {
     public void computeBudget(final double expense) {
         if (this.totalBudget >= expense) {
             this.totalBudget = this.totalBudget - expense;
-        }
-        else {
-        	final String msg = "You went bankrupt";
+        } else {
+            final String msg = "You went bankrupt";
             throw new IllegalArgumentException(msg);
         }
     }

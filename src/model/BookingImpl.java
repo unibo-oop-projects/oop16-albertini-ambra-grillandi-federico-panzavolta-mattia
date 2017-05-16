@@ -1,7 +1,5 @@
 package model;
 
-import utilities.Genre;
-
 /**
  * 
  * This is an implementation of {@link model.Booking}.
@@ -29,12 +27,12 @@ public class BookingImpl implements Booking {
     public BookingImpl(final Boolean online, final Room room, final int nTickets) {
         this.online = online;
         this.room = room;
-        if (nTickets <= room.getSeats()) {
-        	this.nTickets = nTickets;
+        if (nTickets >= room.getSeats()) {
+            final String msg = "The number of ticket is more than the number of seats";
+            throw new IllegalArgumentException(msg);
         }
-        
-
-
+        this.nTickets = nTickets;
+        this.seatsLeft = room.getSeats();
     }
 
     @Override
@@ -48,36 +46,31 @@ public class BookingImpl implements Booking {
     }
 
     @Override
-    public void computePrice(final Discount dis, final Genre g, final Balance b) {
-    	double totalPriceDiscounted = dis.nUnder14 * Discount.UNDER14_DISCOUNT + dis.nStudents * Discount.STUDENT_DISCOUNT;
-    	double totalStandardPrice = dis.nTickets * g.getPrice();
-    	double totalPrice = totalPriceDiscounted + totalStandardPrice;
-    	b.computeBudget(totalPrice);
+    public void computePrice(final Discount dis, final Balance b) {
+        final double totalPriceDiscounted = dis.nUnder14 * Discount.UNDER14_DISCOUNT + dis.nStudents * Discount.STUDENT_DISCOUNT;
+        final double totalStandardPrice = dis.nTickets * b.getTicketCost();
+        final double totalPrice = totalPriceDiscounted + totalStandardPrice;
+        b.computeBudget(totalPrice);
     }
 
     @Override
     public Boolean isFull() {
-    	if (this.seatsLeft - nTickets <= 0) {
-    		return true;
-    	}
-    	else {
-    		return false;
-    	}
+        return this.seatsLeft <= 0;
     }
-    
-    public static class Discount {
-    	
-    	private static final double STUDENT_DISCOUNT = 2.5;
+
+    public final class Discount {
+
+        private static final double STUDENT_DISCOUNT = 2.5;
         private static final double UNDER14_DISCOUNT = 3;
 
-    	private int nStudents;
-    	private int nUnder14;
-    	private int nTickets;
-    	
-    	public Discount (int nTickets, int nUnder14, int nStudents) {
-    		this.nTickets = nTickets;
-    		this.nUnder14 = nUnder14;
-    		this.nStudents = nStudents;
-    	}
+        private final int nStudents;
+        private final int nUnder14;
+        private final int nTickets;
+
+        public Discount(final int nTickets, final int nUnder14, final int nStudents) {
+            this.nTickets = nTickets;
+            this.nUnder14 = nUnder14;
+            this.nStudents = nStudents;
+        }
     }
 }
