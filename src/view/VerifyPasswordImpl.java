@@ -79,9 +79,6 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
         return centralPanel;
     }
 
-    /**
-     * This method associate at submit button an ActionListener to verify the owner's password.
-     */
     @Override
     public void listenerForOwner() {
         this.submit.addActionListener(new ActionListener() {
@@ -101,9 +98,6 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
         this.setVisible(true);
     }
 
-    /**
-     * This method associate at submit button an ActionListener to verify the staff's password.
-     */
     @Override
     public void listenerForStaff() {
         this.submit.addActionListener(new ActionListener() {

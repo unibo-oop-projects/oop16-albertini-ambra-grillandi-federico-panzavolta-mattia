@@ -27,13 +27,15 @@ public interface View {
 
     /**
      * This method initialize a new instance of class SelectSeatsInRoom.
+     * @param selectedRoom the parameter to know the room in which the film are projected.
      */
-    void selectSeatsInRoom();
+    void selectSeatsInRoom(final int selectedRoom);
 
     /**
      * This method initialize a new instance of class SetDiscount.
+     * @param online the parameter to know if the booking is online or not.
      */
-    void setDiscount();
+    void setDiscount(final boolean online);
 
     /**
      * This method initialize a new instance of class SetPasswordImpl to set the owner's password.
