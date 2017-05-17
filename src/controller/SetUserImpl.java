@@ -13,22 +13,23 @@ public abstract class SetUserImpl implements SetUser {
      * It is the constructor of this class.
      */
     public SetUserImpl() {
-        if (this.getPassword() == null) {
-            this.check = false;
+        if (getPassword() == null) {
+            check = false;
         } else {
-            this.check = true;
+            check = true;
         }
     }
 
     @Override
     public void insertPassword(final String password) throws PasswordException {
-        if (this.getPassword() == null) {
+        if (getPassword() == null) {
             // The password is null, so it is to set.
-            this.setPassword(password);
+            setPassword(password);
+            savePassword();
             // After setting the password the check is to turn in true.
-            this.check = true;
+            check = true;
         } else {
-            if (!this.getPassword().equals(password)) {
+            if (!getPassword().equals(password)) {
                 // There is a password but the user inserted the wrong string.
                 throw new PasswordException();
             }
@@ -37,21 +38,34 @@ public abstract class SetUserImpl implements SetUser {
 
     @Override
     public boolean checkPassword() {
-        return this.check;
+        return check;
     }
 
     /**
      * It is used to get the owner password or the staff's one.
+     *
      * @return the password required.
      */
     protected abstract String getPassword();
 
     /**
      * It is used to set the owner password or the staff's one.
-     * @param password the string that will be used as password.
+     *
+     * @param password
+     *            the string that will be used as password.
      */
     protected abstract void setPassword(String password);
 
+    /**
+     * It saves the password in a file.
+     */
+    protected abstract void savePassword();
 
+    /**
+     * It reads the password from file.
+     *
+     * @return the password.
+     */
+    protected abstract String readPassword();
 
 }
