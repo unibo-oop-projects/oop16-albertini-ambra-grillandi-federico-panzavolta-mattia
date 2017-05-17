@@ -1,6 +1,6 @@
 package controller;
 
-import model.BookingImpl.Discount;
+import model.Discount;
 
 /**
  * It is the interface used to set the discount.

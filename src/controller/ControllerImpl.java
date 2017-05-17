@@ -133,7 +133,7 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
-    public List<Map<String, List<Boolean>>> getScreeningListForRoom(final int pos) {
+    public List<Map<Character, List<Boolean>>> getScreeningListForRoom(final int pos) {
         return this.screeningC.getScreeningListForRoom(pos);
     }
 

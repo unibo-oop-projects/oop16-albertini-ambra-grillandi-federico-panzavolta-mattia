@@ -144,7 +144,7 @@ public interface Controller {
      * @param pos the room in which they want to book seats.
      * @return the list of screenings for that room.
      */
-    List<Map<String, List<Boolean>>> getScreeningListForRoom(int pos);
+    List<Map<Character, List<Boolean>>> getScreeningListForRoom(int pos);
 
     // These methods use methods of SetUserImpl.
     /**

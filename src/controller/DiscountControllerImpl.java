@@ -1,6 +1,8 @@
 package controller;
 
 import model.BookingImpl;
+import model.Discount;
+import model.DiscountImpl;
 
 /**
  * Implementation for DiscountController.
@@ -17,7 +19,7 @@ public class DiscountControllerImpl implements DiscountController {
 
     @Override
     public void setDiscount(final int nUnder14, final int nStudents) {
-        this.discount = new Discount(nUnder14, nStudents);
+        this.discount = new DiscountImpl(nUnder14, nStudents);
     }
 
     @Override

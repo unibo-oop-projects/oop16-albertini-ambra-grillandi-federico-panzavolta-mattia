@@ -5,7 +5,7 @@ import java.util.List;
 
 import model.Booking;
 import model.BookingImpl;
-import model.BookingImpl.Discount;
+import model.Discount;
 import model.Cinema;
 import model.Room;
 import model.RoomImpl;
