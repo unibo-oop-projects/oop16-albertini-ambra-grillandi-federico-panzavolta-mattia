@@ -17,7 +17,7 @@ public final class CreateCinema {
      * It is the number of rooms that the cinema will contain.
      */
     private static final int N_ROOM = 4;
-    private static final int TICKET_PRICE = 6; // meglio double
+    private static final double TICKET_PRICE = 6.0;
     private static Cinema multiplexCinema = new CinemaImpl(N_ROOM);
     private static Owner owner = new OwnerImpl();
     private static Balance balance = new BalanceImpl(TICKET_PRICE);
