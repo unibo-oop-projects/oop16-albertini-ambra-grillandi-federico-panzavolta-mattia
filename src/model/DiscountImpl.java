@@ -1,8 +1,12 @@
 package model;
 
+/**
+ * 
+ * This is an implementation of {@link model.Room}.
+ * 
+ */
 public  class DiscountImpl implements Discount {
 
-    
     private final int nStudents;
     private final int nUnder14;
 
@@ -11,12 +15,12 @@ public  class DiscountImpl implements Discount {
         this.nStudents = nStudents;
     }
 
-	public int getNumberStudents() {
-		return nStudents;
-	}
+    public int getNumberStudents() {
+        return nStudents;
+    }
 
-	public int getNumberUnder14() {
-		return nUnder14;
-	}
+    public int getNumberUnder14() {
+        return nUnder14;
+    }
 
 }

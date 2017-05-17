@@ -7,10 +7,10 @@ package model;
  */
 public class BookingImpl implements Booking {
 
-	private static final double STUDENT_DISCOUNT = 2.5;
+    private static final double STUDENT_DISCOUNT = 2.5;
     private static final double UNDER14_DISCOUNT = 3;
-    private final static int MAX_TICKETS = 20;
-    
+    private static final int MAX_TICKETS = 20;
+
     private Boolean online;
     private final int nTickets;
     private Room room;
@@ -28,7 +28,7 @@ public class BookingImpl implements Booking {
      */
     public BookingImpl(final Boolean online, final int nTickets, final Room room) {
         this.online = online;
-        if (nTickets > MAX_TICKETS || nTickets > room.getSeats() || this.isFull()) {
+        if (nTickets > MAX_TICKETS || this.isFull()) {
             final String msg = "The number of ticket is more than the number of seats";
             throw new IllegalArgumentException(msg);
         }
@@ -38,9 +38,9 @@ public class BookingImpl implements Booking {
 
     @Override
     public void setRoom(final Room room) {
-    	this.room = room;
+        this.room = room;
     }
-    
+
     @Override
     public Boolean setOnline() {
         return true;

@@ -115,8 +115,14 @@ public class RoomImpl implements Room {
     public int getSeats() {
         return this.seats;
     }
-    
-    public void reset () {
-    	
+
+    public void reset() {
+        final List<Boolean> listOfSeatsForRow = new ArrayList<>();
+        for (int i = 0; i < seatsForRow; i++) {
+            listOfSeatsForRow.add(true);
+        }
+        for (final Map.Entry<Character, List<Boolean>> entry : seatsDispositionMap.entrySet()) {
+        entry.setValue(listOfSeatsForRow);
+        }
     }
 }

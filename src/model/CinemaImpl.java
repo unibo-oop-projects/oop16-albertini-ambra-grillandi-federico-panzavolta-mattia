@@ -3,6 +3,7 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 import utilities.CreateCinema;
+import utilities.Genre;
 
 /**
  * 
@@ -40,8 +41,9 @@ public class CinemaImpl implements Cinema {
     }
 
     @Override
-    public void buyFilm(final Film film) {
+    public void buyFilm(final Film film, final Genre g, final Balance b) {
        this.films.add(film);
+       b.computeBudget(g.getPrice());
     }
 
     @Override
