@@ -1,6 +1,7 @@
 package controller;
 
 import java.util.List;
+import java.util.Map;
 
 import model.Film;
 import model.Room;
@@ -132,6 +133,18 @@ public interface Controller {
     List<String> getTitlesList();
 
     // These methods use methods of ScreeningController.
+    /**
+     * It uses getScreeningList() of ScreeningController.
+     * @return the list of screenings.
+     */
+    List<Integer> getScreeningList();
+
+    /**
+     * It use getScreeningListForRoom() of ScreeningController.
+     * @param pos the room in which they want to book seats.
+     * @return the list of screenings for that room.
+     */
+    List<Map<String, List<Boolean>>> getScreeningListForRoom(int pos);
 
     // These methods use methods of SetUserImpl.
     /**

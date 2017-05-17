@@ -1,6 +1,7 @@
 package controller;
 
 import java.util.List;
+import java.util.Map;
 
 import model.Film;
 import model.Room;
@@ -18,6 +19,8 @@ public class ControllerImpl implements Controller {
     private SetUser ownerC;
     private SetUser staffC;
 
+    private int nTickets;
+
     /**
      * This is the constructor of ControllerImpl.
      */
@@ -27,6 +30,7 @@ public class ControllerImpl implements Controller {
         this.screeningC = new ScreeningControllerImpl();
         this.ownerC = new SetOwner();
         this.staffC = new SetStaff();
+        this.nTickets = 0;
     }
 
    @Override
@@ -64,7 +68,7 @@ public class ControllerImpl implements Controller {
 
     @Override
     public double booking(final boolean isOnline) {
-        return bookingC.setBooking(isOnline, this.discountC.getDiscount());
+        return bookingC.setBooking(isOnline, this.nTickets, this.discountC.getDiscount());
     }
 
     // They call methods of CinemaBalance.
@@ -88,6 +92,7 @@ public class ControllerImpl implements Controller {
 
     @Override
     public boolean checkDiscount(final int nTickets, final int nUnder14, final int nStudents) {
+        this.nTickets = nTickets;
         return this.discountC.checkDiscount(nTickets, nUnder14, nStudents);
     }
 
@@ -121,6 +126,16 @@ public class ControllerImpl implements Controller {
     }
 
     // They use methods of ScreeningController.
+
+    @Override
+    public List<Integer> getScreeningList() {
+        return this.screeningC.getScreeningList();
+    }
+
+    @Override
+    public List<Map<String, List<Boolean>>> getScreeningListForRoom(final int pos) {
+        return this.screeningC.getScreeningListForRoom(pos);
+    }
 
     // They use methods of SetUserImpl.
 
