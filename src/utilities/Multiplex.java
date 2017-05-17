@@ -1,6 +1,6 @@
 package utilities;
 
-import view.StartingView;
+import view.ViewImpl;
 
 /**
  * This is the main class.
@@ -16,7 +16,7 @@ public final class Multiplex {
      * @param args main arguments.
      */
     public static void main(final String[] args) {
-        new StartingView();
+        new ViewImpl().startingView();
     }
 
 }
