@@ -9,7 +9,7 @@ import utilities.Genre;
  */
 public class BalanceImpl implements Balance {
 
-    private static final int INITIAL_BUDGET = 10000;
+    private static final double INITIAL_BUDGET = 10000;
 
     private double totalBudget;
     private double boxOffice;

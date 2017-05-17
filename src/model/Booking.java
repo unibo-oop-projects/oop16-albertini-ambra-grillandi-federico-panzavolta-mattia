@@ -1,6 +1,4 @@
 package model;
-
-import model.BookingImpl.Discount;
 /**
  * This interface represents the booking of the tickets for the cinema.
  * 
@@ -14,6 +12,8 @@ public interface Booking {
      */
     Boolean setOnline();
 
+    void setRoom (Room room);
+    
      /**
      * Choose the film that you want to see.
      */
@@ -24,12 +24,5 @@ public interface Booking {
      * 
      * @return the total price of the tickets bought with discount applied
      */
-    void computePrice(Discount dis, Balance b);
-
-     /**
-     * Return true if the room is full.
-     * 
-     * @return true if there are no more tickets to buy 
-     */
-    Boolean isFull();
+    double computePrice(Discount dis, Balance b);
 }
