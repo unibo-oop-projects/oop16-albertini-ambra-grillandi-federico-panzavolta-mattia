@@ -9,82 +9,82 @@ public enum Genre {
      * Genre: action.
      * Price: 100.    // da modificare
      */
-    ACTION(100),
+    ACTION(1200),
     /**
      * Genre: adventure.
      * Price: 100.
      */
-    ADVENTURE(100),
+    ADVENTURE(1000),
     /**
      * Genre: animation.
      * Price: 100.
      */
-    ANIMATION(100),
+    ANIMATION(1100),
     /**
      * Genre: comedy.
      * Price: 100.
      */
-    COMEDY(100),
+    COMEDY(1100),
     /**
      * Genre: crime.
      * Price: 100.
      */
-    CRIME(100),
+    CRIME(1000),
     /**
      * Genre: drama.
      * Price: 100.
      */
-    DRAMA(100),
+    DRAMA(900),
     /**
      * Genre: fantasy.
      * Price: 100.
      */
-    FANTASY(100),
+    FANTASY(1200),
     /**
      * Genre: historical.
      * Price: 100.
      */
-    HISTORICAL(100),
+    HISTORICAL(800),
     /**
      * Genre: horror.
      * Price: 100.
      */
-    HORROR(100),
+    HORROR(1000),
     /**
      * Genre: mystery.
      * Price: 100.
      */
-    MYSTERY(100),
+    MYSTERY(1000),
     /**
      * Genre: musical.
      * Price: 100.
      */
-    MUSICAL(100),
+    MUSICAL(900),
     /**
      * Genre: romance.
      * Price: 100.
      */
-    ROMANCE(100),
+    ROMANCE(1000),
     /**
      * Genre: science fiction.
      * Price: 100.
      */
-    SCIENCE_FICTION(100),
+    SCIENCE_FICTION(1200),
     /**
      * Genre: thriller.
      * Price: 100.
      */
-    THRILLER(100),
+    THRILLER(1100),
     /**
      * Genre: urban.
      * Price: 100.
      */
-    URBAN(100),
+    URBAN(1000),
     /**
      * Genre: western.
      * Price: 100.
      */
-    WESTERN(100);
+    WESTERN(900);
 
     private final double price;
 
