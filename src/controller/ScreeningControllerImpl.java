@@ -13,7 +13,7 @@ import utilities.CreateCinema;
  */
 public class ScreeningControllerImpl implements ScreeningController {
 
-    private List<List<Map<String, List<Boolean>>>> seatsPosition;
+    private List<List<Map<Character, List<Boolean>>>> seatsPosition;
     /**
      * The number of empty seats for each screening.
      */
@@ -38,8 +38,9 @@ public class ScreeningControllerImpl implements ScreeningController {
     }
 
     @Override
-    public void setSeatsPosition(final List<List<Map<String, List<Boolean>>>> maps) {
-        this.seatsPosition = maps;
+    public void setSeatsPosition(final Map<Character, List<Boolean>> map, final int screening, final int room) {
+        this.seatsPosition.get(room).set(screening, map);
+        CreateCinema.getCinema().getRoomList().get(room).setLayoutRoom(map);
         /* Nel caso serva per un altro metodo
         List<Room> roomList = CreateCinema.getCinema().getRoomList();
         List<Map<String, List<Boolean>>> screenings = new ArrayList<>();
@@ -52,14 +53,14 @@ public class ScreeningControllerImpl implements ScreeningController {
     }
 
     @Override 
-    public List<List<Map<String, List<Boolean>>>> getSeatsPosition() {
+    public List<List<Map<Character, List<Boolean>>>> getSeatsPosition() {
         return this.seatsPosition;
     }
 
     @Override
-    public Map<String, List<Boolean>> selectScreening(final int room, final int screening, 
+    public Map<Character, List<Boolean>> selectScreening(final int room, final int screening, 
             final int nTickets) throws ScreeningException {
-        Map<String, List<Boolean>> map = this.seatsPosition.get(room).get(screening + 1);
+        Map<Character, List<Boolean>> map = this.seatsPosition.get(room).get(screening + 1);
         if (nSeats.get(room).get(screening + 1) < nTickets) {
             throw new ScreeningException();
         }
@@ -92,13 +93,13 @@ public class ScreeningControllerImpl implements ScreeningController {
     }
 
     @Override
-    public List<Map<String, List<Boolean>>> getScreeningListForRoom(final int pos) {
+    public List<Map<Character, List<Boolean>>> getScreeningListForRoom(final int pos) {
         return this.seatsPosition.get(pos);
     }
 
-    private int emptySeats(final Map<String, List<Boolean>> screening) {
+    private int emptySeats(final Map<Character, List<Boolean>> screening) {
         int num = 0;
-        for (Map.Entry<String, List<Boolean>> entry : screening.entrySet()) {
+        for (Map.Entry<Character, List<Boolean>> entry : screening.entrySet()) {
             num += entry.getValue().stream().filter(seat -> seat).count();
         }
         return num;

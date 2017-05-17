@@ -18,9 +18,11 @@ public interface ScreeningController {
     /**
      * 
      * It sets the position of the seats in the room for all the screenings.
-     * @param maps a new list with the position of the seats created after booking other seats.
+     * @param map the new map modified after booking seats.
+     * @param screening in which they are booked seats.
+     * @param room the room in which they want to go.
      */
-    void setSeatsPosition(List<List<Map<String, List<Boolean>>>> maps);
+    void setSeatsPosition(Map<Character, List<Boolean>> map, int screening, int room);
 
     /**
      * 
@@ -28,7 +30,7 @@ public interface ScreeningController {
      *         The list contains the lists of seat maps because there is a map for each screening in a room.
      */
     //The list of Boolean is used to set the seat at false when it is booked.
-    List<List<Map<String, List<Boolean>>>> getSeatsPosition();
+    List<List<Map<Character, List<Boolean>>>> getSeatsPosition();
 
     /**
      * 
@@ -38,7 +40,7 @@ public interface ScreeningController {
      * @return the seats map for that screening.
      * @throws ScreeningException if there aren't enough empty seats.
      */
-    Map<String, List<Boolean>> selectScreening(int room, int screening, int nTickets) 
+    Map<Character, List<Boolean>> selectScreening(int room, int screening, int nTickets) 
            throws ScreeningException;
 
     /**
@@ -64,6 +66,6 @@ public interface ScreeningController {
      * @param pos the room in which they want to book seats.
      * @return the list of screenings for that room.
      */
-    List<Map<String, List<Boolean>>> getScreeningListForRoom(int pos);
+    List<Map<Character, List<Boolean>>> getScreeningListForRoom(int pos);
 
 }
