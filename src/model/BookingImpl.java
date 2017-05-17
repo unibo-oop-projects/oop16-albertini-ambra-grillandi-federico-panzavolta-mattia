@@ -7,9 +7,12 @@ package model;
  */
 public class BookingImpl implements Booking {
 
-
+	private static final double STUDENT_DISCOUNT = 2.5;
+    private static final double UNDER14_DISCOUNT = 3;
+    private final static int MAX_TICKETS = 20;
+    
     private Boolean online;
-    private int nTickets;
+    private final int nTickets;
     private Room room;
     private Film film;
     private int seatsLeft;
@@ -21,13 +24,11 @@ public class BookingImpl implements Booking {
      *           true if you want to buy the tickets online
      * @param room
      *           the room where the film is screened
-     * @param nTickets
-     *           the number of tickets you want to buy
+     *
      */
-    public BookingImpl(final Boolean online, final Room room, final int nTickets) {
+    public BookingImpl(final Boolean online, final int nTickets, final Room room) {
         this.online = online;
-        this.room = room;
-        if (nTickets >= room.getSeats()) {
+        if (nTickets > MAX_TICKETS || nTickets > room.getSeats() || this.isFull()) {
             final String msg = "The number of ticket is more than the number of seats";
             throw new IllegalArgumentException(msg);
         }
@@ -35,6 +36,11 @@ public class BookingImpl implements Booking {
         this.seatsLeft = room.getSeats();
     }
 
+    @Override
+    public void setRoom(final Room room) {
+    	this.room = room;
+    }
+    
     @Override
     public Boolean setOnline() {
         return true;
@@ -46,31 +52,15 @@ public class BookingImpl implements Booking {
     }
 
     @Override
-    public void computePrice(final Discount dis, final Balance b) {
-        final double totalPriceDiscounted = dis.nUnder14 * Discount.UNDER14_DISCOUNT + dis.nStudents * Discount.STUDENT_DISCOUNT;
-        final double totalStandardPrice = dis.nTickets * b.getTicketCost();
+    public double computePrice(final Discount dis, final Balance b) {
+        final double totalPriceDiscounted = dis.getNumberUnder14() * UNDER14_DISCOUNT + dis.getNumberStudents() * STUDENT_DISCOUNT;
+        final double totalStandardPrice = (this.nTickets - (dis.getNumberUnder14() + dis.getNumberStudents())) * b.getTicketCost();
         final double totalPrice = totalPriceDiscounted + totalStandardPrice;
         b.computeBudget(totalPrice);
+        return totalPrice;
     }
 
-    @Override
-    public Boolean isFull() {
+    private Boolean isFull() {
         return this.seatsLeft <= 0;
-    }
-
-    public final class Discount {
-
-        private static final double STUDENT_DISCOUNT = 2.5;
-        private static final double UNDER14_DISCOUNT = 3;
-
-        private final int nStudents;
-        private final int nUnder14;
-        private final int nTickets;
-
-        public Discount(final int nTickets, final int nUnder14, final int nStudents) {
-            this.nTickets = nTickets;
-            this.nUnder14 = nUnder14;
-            this.nStudents = nStudents;
-        }
     }
 }
