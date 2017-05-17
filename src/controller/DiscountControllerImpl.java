@@ -1,7 +1,6 @@
 package controller;
 
 import model.BookingImpl;
-import model.BookingImpl.Discount;
 
 /**
  * Implementation for DiscountController.
@@ -17,18 +16,18 @@ public class DiscountControllerImpl implements DiscountController {
     }
 
     @Override
-    public void setDiscount(final int nTickets, final int nUnder14, final int nStudents) {
-        this.discount = new Discount(nTickets, nUnder14, nStudents);
+    public void setDiscount(final int nUnder14, final int nStudents) {
+        this.discount = new Discount(nUnder14, nStudents);
     }
 
     @Override
     public boolean checkDiscount(final int nTickets, final int nUnder14, final int nStudents) {
-        if (nTickets > Discount.MAX_TICKETS 
+        if (nTickets > BookingImpl.MAX_TICKETS 
                 || nUnder14 > nTickets
                 || nStudents > nTickets) {
             return false;
         }
-        this.setDiscount(nTickets, nUnder14, nStudents);
+        this.setDiscount(nUnder14, nStudents);
         return true;
     }
 

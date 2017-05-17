@@ -20,10 +20,11 @@ public interface BookingController {
      * It sets the booking.
      * @param isOnline is true if the booking is done by the client,
      *        false if it is done by the owner.
+     * @param nTickets the number of tickets to book.
      * @param dis the discount computed for that booking.
      * @return the total price of the booking.
      */
-    double setBooking(boolean isOnline, Discount dis);
+    double setBooking(boolean isOnline, int nTickets, Discount dis);
 
     /**
      * It gets the value of the field bookedRoom.
