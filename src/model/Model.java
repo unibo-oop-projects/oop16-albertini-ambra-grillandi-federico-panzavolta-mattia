@@ -2,39 +2,118 @@ package model;
 
 import java.util.List;
 
+/**
+ * This interface represents the model.
+ * 
+ */
 public interface Model {
-	
-	Film getFilm();
-	
-	double computePrice();
-	
-	double getExpense();
-	
-	double getBudget();
-	
-	double getBoxOffice();
 
-	Discount(int nUnder14, int nStudents);
-	
-	List<Film> getFilmList();
-	
-	List<Room> getRoomList();
-	
-	Film();
-	
-	void buyFilm();
-	
-	void setFilm();
-	
-	String getName();
-	
-	getScreening();
-	
-	String getOwnerPassword();
-	
-	void setOwnerPassword(String ownerPassword);
-	
-	void setStaffPassword(String staffPassword);
-	
-	String getStaffPassword();
+    /**
+     * Return the film.
+     * 
+     * @return this film details
+     */
+    Film getFilm();
+
+    /**
+     * Return the price of the tickets.
+     * 
+     * @return the total price of the tickets bought with discount applied
+     */
+    double computePrice();
+
+    /**
+     * Return the cost to buy a film.
+     * 
+     * @return the cost to buy a film
+     */
+    double getExpense();
+
+    /**
+     * Return the budget of the multiplex.
+     * 
+     * @return the budget of the multiplex
+     */
+    double getBudget();
+
+    /**
+     * Return the total box office.
+     * 
+     * @return the money earned with the sell of the tickets
+     */
+    double getBoxOffice();
+
+    /**
+     * Return a list of film.
+     * 
+     * @return the list of film bought by the director.
+     */
+    List<Film> getFilmList();
+
+    /**
+     * Return a list of rooms.
+     * 
+     * @return the list of rooms inside the cinema.
+     */
+    List<Room> getRoomList();
+
+    /**
+     * @param film
+     *          the film to buy.
+     *
+     *  add a film in the list.
+     */
+    void buyFilm(Film film);
+
+   /**
+     *  Set the film in the room.
+     *
+     *  @param film
+     *         the film that you can watch in this room
+     */
+   void setFilm(Film film);
+
+    /**
+     * Return the film's name.
+     * 
+     * @return the name of this film
+     */
+    String getName();
+
+    /**
+     * Return the number of film screened.
+     * 
+     * @return the number of film screened inside this room
+     */
+    int getScreening();
+
+   /**
+     * Return the owner's password.
+     * 
+     * @return the password used by the owner
+     */
+    String getOwnerPassword();
+
+    /**
+     * Set the owner's password.
+     * 
+     * @param ownerPassword
+     *            the password of the multiplex's owner
+     */
+    void setOwnerPassword(String ownerPassword);
+
+    /**
+     * Set the staff's password.
+     * 
+     * @param staffPassword
+     *             the password of the multiplex's staff
+     */
+    void setStaffPassword(String staffPassword);
+
+    /**
+     * Return the staff's password.
+     * 
+     * @return the password used by the staff
+     */
+    String getStaffPassword();
 }
