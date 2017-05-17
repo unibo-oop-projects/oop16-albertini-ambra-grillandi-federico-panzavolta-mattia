@@ -32,7 +32,7 @@ public class RoomImpl implements Room {
     private int rows;
     private int seatsForRow;
     private Film filmScreenedInThisRoom;
-    private final Map<Character, List<Integer>> seatsDispositionMap;
+    private Map<Character, List<Boolean>> seatsDispositionMap;
 
     /**
      * Builds a new {@link RoomImpl}.
@@ -66,15 +66,18 @@ public class RoomImpl implements Room {
                 }
             }
         }
-        final List<Integer> listOfSeatsForRow = new ArrayList<>();
-        for (int i = 1; i <= seatsForRow; i++) {
-            listOfSeatsForRow.add(i);
+        final List<Boolean> listOfSeatsForRow = new ArrayList<>();
+        for (int i = 0; i < seatsForRow; i++) {
+            listOfSeatsForRow.add(true);
         }
         for (int i = 0; i < rows; i++) {
             seatsDispositionMap.put((char) (i + CONVERSION_TO_CHAR), listOfSeatsForRow);
         }
     }
 
+    public void setLayoutRoom(final Map<Character, List<Boolean>> newMapLayout) {
+        this.seatsDispositionMap =  newMapLayout;
+    }
 
     @Override
     public Film getFilm() {
@@ -111,5 +114,9 @@ public class RoomImpl implements Room {
     @Override
     public int getSeats() {
         return this.seats;
+    }
+    
+    public void reset () {
+    	
     }
 }
