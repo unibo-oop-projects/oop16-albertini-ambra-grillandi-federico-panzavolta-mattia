@@ -1,5 +1,7 @@
 package model;
 
+import utilities.Genre;
+
 /**
  * This interface represents a film.
  * 
@@ -26,7 +28,7 @@ public interface Film {
      * 
      * @return the genre of this film
      */
-     String getGenre();
+     Genre getGenre();
 
      /**
      * Return true if the film is 14 rated.

@@ -71,7 +71,7 @@ public class RoomImpl implements Room {
             listOfSeatsForRow.add(true);
         }
         for (int i = 0; i < rows; i++) {
-            seatsDispositionMap.put((char) (i + CONVERSION_TO_CHAR), listOfSeatsForRow);
+            this.seatsDispositionMap.put((char) (i + CONVERSION_TO_CHAR), listOfSeatsForRow);
         }
     }
 
@@ -122,7 +122,7 @@ public class RoomImpl implements Room {
             listOfSeatsForRow.add(true);
         }
         for (final Map.Entry<Character, List<Boolean>> entry : seatsDispositionMap.entrySet()) {
-        entry.setValue(listOfSeatsForRow);
+            entry.setValue(listOfSeatsForRow);
         }
     }
 }

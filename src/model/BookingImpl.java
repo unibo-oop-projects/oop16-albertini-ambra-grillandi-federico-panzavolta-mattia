@@ -15,7 +15,7 @@ public class BookingImpl implements Booking {
     private final int nTickets;
     private Room room;
     private Film film;
-    private int seatsLeft;
+    private static int seatsLeft;
 
     /**
      * Builds a new {@link BookingImpl}.
@@ -33,7 +33,9 @@ public class BookingImpl implements Booking {
             throw new IllegalArgumentException(msg);
         }
         this.nTickets = nTickets;
-        this.seatsLeft = room.getSeats();
+        if (seatsLeft == 0) {
+            seatsLeft = room.getSeats();
+        }
     }
 
     @Override
@@ -61,6 +63,6 @@ public class BookingImpl implements Booking {
     }
 
     private Boolean isFull() {
-        return this.seatsLeft <= 0;
+        return seatsLeft <= 0;
     }
 }

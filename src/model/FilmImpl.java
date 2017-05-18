@@ -1,5 +1,7 @@
 package model;
 
+import utilities.Genre;
+
 /**
  * 
  * This is an implementation of {@link model.Film}.
@@ -9,7 +11,7 @@ public class FilmImpl implements Film {
 
     private final String name;
     private final int length;
-    private final String genre;
+    private final Genre genre;
     private final boolean over14;
     private final boolean threeDimensional;
 
@@ -28,7 +30,7 @@ public class FilmImpl implements Film {
      *            the film is 3D
      *
      */
-    public FilmImpl(final String name, final int length, final String genre, final boolean over14, final boolean threeDimensional) {
+    public FilmImpl(final String name, final int length, final Genre genre, final boolean over14, final boolean threeDimensional) {
         this.name = name;
         this.length = length;
         this.genre = genre;
@@ -47,7 +49,7 @@ public class FilmImpl implements Film {
     }
 
     @Override
-    public String getGenre() {
+    public Genre getGenre() {
         return this.genre;
     }
 
