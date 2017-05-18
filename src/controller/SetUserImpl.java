@@ -1,5 +1,11 @@
 package controller;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+
+import utilities.CreateCinema;
+
 /**
  * Implementation of SetUser.
  *
@@ -22,6 +28,7 @@ public abstract class SetUserImpl implements SetUser {
 
     @Override
     public void insertPassword(final String password) throws PasswordException {
+        // System.out.println(getPassword());
         if (getPassword() == null) {
             // The password is null, so it is to set.
             setPassword(password);
@@ -39,6 +46,16 @@ public abstract class SetUserImpl implements SetUser {
     @Override
     public boolean checkPassword() {
         return check;
+    }
+
+    @Override
+    public void resetPassword() {
+        setPassword(null);
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE))) {
+            w.flush();
+        } catch (final IOException e) {
+
+        }
     }
 
     /**
