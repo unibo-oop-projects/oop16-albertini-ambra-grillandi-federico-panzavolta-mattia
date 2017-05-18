@@ -224,14 +224,14 @@ public class Test {
             cont.insertPasswordForOwner(ownerPassword);
             assertEquals(testOwner.getOwnerPassword(), ownerPassword);
         } catch (final PasswordException e) {
-            fail("It throws a PasswordException but password is correct");
+            fail("It throws a PasswordException but owner's password is correct");
         }
 
         try {
             cont.insertPasswordForStaff(staffPassword);
             assertEquals(testOwner.getStaffPassword(), staffPassword);
         } catch (final PasswordException e) {
-            fail("It throws a PasswordException but password is correct");
+            fail("It throws a PasswordException but staff's password is correct");
         }
 
         ownerPassword = "123";
@@ -241,16 +241,32 @@ public class Test {
         // Wrong password
         try {
             cont.insertPasswordForOwner(ownerPassword);
-            fail("The password is not correct but the program thinks it is");
+            fail("The owner's password is not correct but the program thinks it is");
         } catch (final PasswordException e) {
             assertFalse(testOwner.getOwnerPassword().equals(ownerPassword));
         }
 
         try {
             cont.insertPasswordForStaff(staffPassword);
-            fail("The password is not correct but the program thinks it is");
+            fail("The staff's password is not correct but the program thinks it is");
         } catch (final PasswordException e) {
             assertFalse(testOwner.getStaffPassword().equals(staffPassword));
+        }
+
+        // Testing resetPasswords().
+        cont.resetPasswords();
+        try {
+            cont.insertPasswordForOwner(ownerPassword);
+            assertEquals(testOwner.getOwnerPassword(), ownerPassword);
+        } catch (final PasswordException e) {
+            fail("It throws a PasswordException but owner's password is correct");
+        }
+
+        try {
+            cont.insertPasswordForStaff(staffPassword);
+            assertEquals(testOwner.getStaffPassword(), staffPassword);
+        } catch (final PasswordException e) {
+            fail("It throws a PasswordException but staff's password is correct");
         }
     }
 }

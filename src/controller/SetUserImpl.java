@@ -28,7 +28,6 @@ public abstract class SetUserImpl implements SetUser {
 
     @Override
     public void insertPassword(final String password) throws PasswordException {
-        // System.out.println(getPassword());
         if (getPassword() == null) {
             // The password is null, so it is to set.
             setPassword(password);
@@ -54,7 +53,7 @@ public abstract class SetUserImpl implements SetUser {
         try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE))) {
             w.flush();
         } catch (final IOException e) {
-
+            System.out.println("ERRORE " + e.getMessage());
         }
     }
 
