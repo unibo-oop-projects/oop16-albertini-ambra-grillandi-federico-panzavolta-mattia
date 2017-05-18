@@ -7,7 +7,6 @@ import model.Film;
 import model.Room;
 import utilities.Genre;
 
-
 /**
  * This is the Controller interface.
  *
@@ -16,65 +15,78 @@ public interface Controller {
 
     /**
      * It is the getter for the field bookingC.
+     *
      * @return the value of the field bookingC.
      */
     BookingController getBookingC();
+
     /**
      * It is the getter for the field discountC.
+     *
      * @return the value of the field discountC.
      */
     DiscountController getDiscountC();
 
     /**
      * It is the getter for the field screeningC.
+     *
      * @return the value of screeningC.
      */
     ScreeningController getScreeningC();
 
     /**
      * It is the getter for ownerC.
+     *
      * @return the value of the field ownerC.
      */
     SetUser getOwnerC();
 
     /**
      * It is the getter of staffC.
+     *
      * @return the value of staffC.
      */
     SetUser getStaffC();
 
-    //These methods use methods of BookingController.
+    // These methods use methods of BookingController.
     /**
      * It searches the room using searchRoom() from BookingController.
-     * @param filmTitle the title of the movie that he wants to book.
-     * @throws IllegalArgumentException if the movie isn't screened in a room.
+     *
+     * @param filmTitle
+     *            the title of the movie that he wants to book.
+     * @throws IllegalArgumentException
+     *             if the movie isn't screened in a room.
      * @return the index of required room.
      */
     int searchRoom(String filmTitle) throws IllegalArgumentException;
 
     /**
      * It sets the booking calling setBooking() from BookingController.
-     * @param isOnline is true if the booking is done by the client,
-     *        false if it is done by the owner.
+     *
+     * @param isOnline
+     *            is true if the booking is done by the client, false if it is done by the owner.
      * @return the price of the booking.
      */
     double booking(boolean isOnline);
 
-    //These methods use methods of CinemaBalance.
+    // These methods use methods of CinemaBalance.
     /**
      * It returns the total balance of the cinema using getTotBalance() of CinemaBalance.
+     *
      * @return the total balance of the cinema.
      */
     double totBalance();
 
     /**
      * It returns the box office of the cinema using getCinemaBoxOffice() of CinemaBalance.
+     *
      * @return the box office of the cinema.
      */
     double cinemaBoxOffice();
 
     /**
      * It returns the expense of the cinema using getCinemaExpense() of CinemaBalance.
+     *
      * @return the expense of the cinema.
      */
     double cinemaExpense();
@@ -82,52 +94,70 @@ public interface Controller {
     // This one uses methods of DiscountController.
     /**
      * It checks the discount on the booking using checkDiscount() of DiscountController.
-     * @param nTickets the number of the tickets that he/she wants to book.
-     * @param nUnder14 the number of the people who want to go to the cinema that are under 14.
-     * @param nStudents the number of students who want to go to the cinema.
-     * @return false if the number of tickets are more than the max of tickets that can be booked,
-     *               if the number of people under 14 are more than the number of tickets,
-     *               if the students are more than the ticket that they are booking.
+     *
+     * @param nTickets
+     *            the number of the tickets that he/she wants to book.
+     * @param nUnder14
+     *            the number of the people who want to go to the cinema that are under 14.
+     * @param nStudents
+     *            the number of students who want to go to the cinema.
+     * @return false if the number of tickets are more than the max of tickets that can be booked, if the number of
+     *         people under 14 are more than the number of tickets, if the students are more than the ticket that they
+     *         are booking.
      */
     boolean checkDiscount(int nTickets, int nUnder14, int nStudents);
 
     // These methods use methods of FilmController.
     /**
      * It uses addFilmList() of FilmController.
+     *
      * @return the list of the possible movies.
      */
     List<Film> addFilmList();
 
     /**
      * It uses addRoomList() of FilmController.
+     *
      * @return the list of room in the cinema.
      */
     List<Room> addRoomList();
 
     /**
      * It uses setFilmInRoom() of FilmController.
-     * @param roomNumber the position of the room in the roomList.
-     * @param title of the film.
-     * @throws TitleException if the film with this title does not exist.
+     *
+     * @param roomNumber
+     *            the position of the room in the roomList.
+     * @param title
+     *            of the film.
+     * @throws TitleException
+     *             if the film with this title does not exist.
      */
     void setFilmInRoom(int roomNumber, String title) throws TitleException;
 
     /**
      * It uses buyNewFilm() of FilmController.
-     * @param roomNumber the position of the room in the roomList.
-     * @param name of the movie.
-     * @param length of the movie.
-     * @param genre of the movie.
-     * @param over14 if this movie can't be seen from people that are less than 14.
-     * @param threeDim if this movie can be screening in 3D.
-     * @throws NewFilmException if the film the owner wants to buy is already in the movie list.
+     *
+     * @param roomNumber
+     *            the position of the room in the roomList.
+     * @param name
+     *            of the movie.
+     * @param length
+     *            of the movie.
+     * @param genre
+     *            of the movie.
+     * @param over14
+     *            if this movie can't be seen from people that are less than 14.
+     * @param threeDim
+     *            if this movie can be screening in 3D.
+     * @throws NewFilmException
+     *             if the film the owner wants to buy is already in the movie list.
      */
-    void buyNewFilm(int roomNumber, String name, int length, 
-            Genre genre, boolean over14, boolean threeDim) 
-                    throws NewFilmException;
+    void buyNewFilm(int roomNumber, String name, int length, Genre genre, boolean over14, boolean threeDim)
+            throws NewFilmException;
 
     /**
      * It uses returnTitles() of FilmController.
+     *
      * @return the list of titles of all the movies bought by the cinema.
      */
     List<String> getTitlesList();
@@ -135,13 +165,16 @@ public interface Controller {
     // These methods use methods of ScreeningController.
     /**
      * It uses getScreeningList() of ScreeningController.
+     *
      * @return the list of screenings.
      */
     List<Integer> getScreeningList();
 
     /**
      * It use getScreeningListForRoom() of ScreeningController.
-     * @param pos the room in which they want to book seats.
+     *
+     * @param pos
+     *            the room in which they want to book seats.
      * @return the list of screenings for that room.
      */
     List<Map<Character, List<Boolean>>> getScreeningListForRoom(int pos);
@@ -149,15 +182,26 @@ public interface Controller {
     // These methods use methods of SetUserImpl.
     /**
      * It sets the owner's password using insertPassword of SetOwner.
-     * @param password the password of the owner.
-     * @throws PasswordException if the password is not correct.
+     *
+     * @param password
+     *            the password of the owner.
+     * @throws PasswordException
+     *             if the password is not correct.
      */
     void insertPasswordForOwner(String password) throws PasswordException;
 
     /**
      * It sets the staff's password using insertPassword() of SetStaff.
-     * @param password the staff's password.
-     * @throws PasswordException if the password is not correct.
+     *
+     * @param password
+     *            the staff's password.
+     * @throws PasswordException
+     *             if the password is not correct.
      */
     void insertPasswordForStaff(String password) throws PasswordException;
+
+    /**
+     * It resets the passwords of owner and staff using resetPassword() of SetUser.
+     */
+    void resetPasswords();
 }

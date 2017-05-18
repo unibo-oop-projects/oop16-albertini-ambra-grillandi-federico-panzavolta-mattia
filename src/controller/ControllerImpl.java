@@ -13,11 +13,11 @@ import utilities.Genre;
  */
 public class ControllerImpl implements Controller {
 
-    private BookingController bookingC;
-    private DiscountController discountC;
-    private ScreeningController screeningC;
-    private SetUser ownerC;
-    private SetUser staffC;
+    private final BookingController bookingC;
+    private final DiscountController discountC;
+    private final ScreeningController screeningC;
+    private final SetUser ownerC;
+    private final SetUser staffC;
 
     private int nTickets;
 
@@ -25,50 +25,50 @@ public class ControllerImpl implements Controller {
      * This is the constructor of ControllerImpl.
      */
     public ControllerImpl() {
-        this.bookingC = new BookingControllerImpl();
-        this.discountC = new DiscountControllerImpl();
-        this.screeningC = new ScreeningControllerImpl();
-        this.ownerC = new SetOwner();
-        this.staffC = new SetStaff();
-        this.nTickets = 0;
+        bookingC = new BookingControllerImpl();
+        discountC = new DiscountControllerImpl();
+        screeningC = new ScreeningControllerImpl();
+        ownerC = new SetOwner();
+        staffC = new SetStaff();
+        nTickets = 0;
     }
 
-   @Override
+    @Override
     public BookingController getBookingC() {
-        return this.bookingC;
+        return bookingC;
     }
 
     @Override
     public DiscountController getDiscountC() {
-        return this.discountC;
+        return discountC;
     }
 
     @Override
     public ScreeningController getScreeningC() {
-        return this.screeningC;
+        return screeningC;
     }
 
     @Override
     public SetUser getOwnerC() {
-        return this.ownerC;
+        return ownerC;
     }
 
-    @Override 
+    @Override
     public SetUser getStaffC() {
-        return this.staffC;
+        return staffC;
     }
 
     // They call methods of BookingController.
 
     @Override
     public int searchRoom(final String filmTitle) throws IllegalArgumentException {
-        this.bookingC.searchRoom(filmTitle);
-        return CreateCinema.getCinema().getRoomList().indexOf(this.bookingC.getBookedRoom());
+        bookingC.searchRoom(filmTitle);
+        return CreateCinema.getCinema().getRoomList().indexOf(bookingC.getBookedRoom());
     }
 
     @Override
     public double booking(final boolean isOnline) {
-        return bookingC.setBooking(isOnline, this.nTickets, this.discountC.getDiscount());
+        return bookingC.setBooking(isOnline, nTickets, discountC.getDiscount());
     }
 
     // They call methods of CinemaBalance.
@@ -93,7 +93,7 @@ public class ControllerImpl implements Controller {
     @Override
     public boolean checkDiscount(final int nTickets, final int nUnder14, final int nStudents) {
         this.nTickets = nTickets;
-        return this.discountC.checkDiscount(nTickets, nUnder14, nStudents);
+        return discountC.checkDiscount(nTickets, nUnder14, nStudents);
     }
 
     // They call methods of FilmController.
@@ -114,9 +114,8 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
-    public void buyNewFilm(final int roomNumber, final String name, final int length, 
-            final Genre genre, final boolean over14, final boolean threeDim) 
-                    throws NewFilmException {
+    public void buyNewFilm(final int roomNumber, final String name, final int length, final Genre genre,
+            final boolean over14, final boolean threeDim) throws NewFilmException {
         FilmController.buyNewFilm(roomNumber, name, length, genre, over14, threeDim);
     }
 
@@ -129,23 +128,28 @@ public class ControllerImpl implements Controller {
 
     @Override
     public List<Integer> getScreeningList() {
-        return this.screeningC.getScreeningList();
+        return screeningC.getScreeningList();
     }
 
     @Override
     public List<Map<Character, List<Boolean>>> getScreeningListForRoom(final int pos) {
-        return this.screeningC.getScreeningListForRoom(pos);
+        return screeningC.getScreeningListForRoom(pos);
     }
 
     // They use methods of SetUserImpl.
 
     @Override
     public void insertPasswordForOwner(final String password) throws PasswordException {
-         this.ownerC.insertPassword(password);
+        ownerC.insertPassword(password);
     }
 
     @Override
     public void insertPasswordForStaff(final String password) throws PasswordException {
-        this.staffC.insertPassword(password);
+        staffC.insertPassword(password);
+    }
+
+    @Override
+    public void resetPasswords() {
+        ownerC.resetPassword();
     }
 }
