@@ -23,7 +23,7 @@ public class DiscountControllerImpl implements DiscountController {
 
     @Override
     public boolean checkDiscount(final int nTickets, final int nUnder14, final int nStudents) {
-        if (nTickets > /* BookingImpl.MAX_TICKETS */5 || nUnder14 > nTickets || nStudents > nTickets) {
+        if (nTickets > /* BookingImpl.MAX_TICKETS */5 || nUnder14 + nStudents > nTickets) {
             return false;
         }
         setDiscount(nUnder14, nStudents);
