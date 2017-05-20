@@ -1,19 +1,16 @@
 package controller;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import model.Booking;
 import model.BookingImpl;
 import model.Discount;
-import model.Cinema;
 import model.Room;
-import model.RoomImpl;
 import utilities.CreateCinema;
 
 /**
  * It implements BookingController.
- * 
+ *
  */
 public class BookingControllerImpl implements BookingController {
 
@@ -22,14 +19,14 @@ public class BookingControllerImpl implements BookingController {
 
     @Override
     public void searchRoom(final String filmTitle) throws IllegalArgumentException {
-        List<Room> roomList = CreateCinema.getCinema().getRoomList();
+        final List<Room> roomList = CreateCinema.getCinema().getRoomList();
         roomList.forEach(room -> {
             // The room with the film "filmTitle" is saved in the field bookedRoom.
             if (room.getFilm().getName().equals(filmTitle)) {
-                this.bookedRoom = room;
+                bookedRoom = room;
             }
         });
-        if (this.bookedRoom == null) {
+        if (bookedRoom == null) {
             throw new IllegalArgumentException();
         }
     }
@@ -38,16 +35,16 @@ public class BookingControllerImpl implements BookingController {
     public double setBooking(final boolean isOnline, final int nTickets, final Discount dis) {
         // Creation of the booking.
         try {
-            Booking booking = new BookingImpl(isOnline, nTickets, this.bookedRoom);
-            return booking.computePrice(dis);
-        } catch (Exception e) {
+            final Booking booking = new BookingImpl(isOnline, nTickets, bookedRoom);
+            return booking.computePrice(dis, CreateCinema.getBalance());
+        } catch (final Exception e) {
             return 0.0;
         }
     }
 
     @Override
     public Room getBookedRoom() {
-        return this.bookedRoom;
+        return bookedRoom;
     }
 
 }

@@ -66,7 +66,7 @@ public final class FilmController {
                 throw new NewFilmException();
             }
         });
-        CreateCinema.getCinema().buyFilm(newFilm);
+        CreateCinema.getCinema().buyFilm(newFilm, CreateCinema.getBalance());
         saveFilm(newFilm.getName());
         try {
             setFilmInRoom(roomNumber, newFilm.getName());

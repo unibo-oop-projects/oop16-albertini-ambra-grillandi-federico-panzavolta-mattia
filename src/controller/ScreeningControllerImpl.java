@@ -1,5 +1,10 @@
 package controller;
 
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -13,24 +18,25 @@ import utilities.CreateCinema;
  */
 public class ScreeningControllerImpl implements ScreeningController {
 
-    private List<List<Map<Character, List<Boolean>>>> seatsPosition;
+    private final List<List<Map<Character, List<Boolean>>>> seatsPosition;
     /**
      * The number of empty seats for each screening.
      */
-    private List<List<Integer>> nSeats;
+    private final List<List<Integer>> nSeats;
 
     /**
      * This is the constructor of the class ScreeningImpl.
      */
     public ScreeningControllerImpl() {
-        this.seatsPosition = new ArrayList<>();
-        this.nSeats = new ArrayList<>();
+        seatsPosition = new ArrayList<>();
+        nSeats = new ArrayList<>();
+        setRooms();
     }
 
     @Override
     public List<Integer> getScreeningList() {
-        List<Room> roomList = CreateCinema.getCinema().getRoomList();
-        List<Integer> screeningList = new ArrayList<>();
+        final List<Room> roomList = CreateCinema.getCinema().getRoomList();
+        final List<Integer> screeningList = new ArrayList<>();
         roomList.forEach(room -> {
             screeningList.add(room.getScreening());
         });
@@ -39,28 +45,21 @@ public class ScreeningControllerImpl implements ScreeningController {
 
     @Override
     public void setSeatsPosition(final Map<Character, List<Boolean>> map, final int screening, final int room) {
-        this.seatsPosition.get(room).set(screening, map);
+        seatsPosition.get(room).set(screening, map);
         CreateCinema.getCinema().getRoomList().get(room).setLayoutRoom(map);
-        /* Nel caso serva per un altro metodo
-        List<Room> roomList = CreateCinema.getCinema().getRoomList();
-        List<Map<String, List<Boolean>>> screenings = new ArrayList<>();
-        roomList.forEach(room -> {
-            for (int i = 0; i < room.getScreening(); i++) {
-                screenings.add(getSeatsMap(room));
-            }
-            this.seatsPosition.add(screenings);
-        });*/
-    }
+        saveSeatsPosition();
 
-    @Override 
-    public List<List<Map<Character, List<Boolean>>>> getSeatsPosition() {
-        return this.seatsPosition;
     }
 
     @Override
-    public Map<Character, List<Boolean>> selectScreening(final int room, final int screening, 
-            final int nTickets) throws ScreeningException {
-        Map<Character, List<Boolean>> map = this.seatsPosition.get(room).get(screening + 1);
+    public List<List<Map<Character, List<Boolean>>>> getSeatsPosition() {
+        return seatsPosition;
+    }
+
+    @Override
+    public Map<Character, List<Boolean>> selectScreening(final int room, final int screening, final int nTickets)
+            throws ScreeningException {
+        final Map<Character, List<Boolean>> map = seatsPosition.get(room).get(screening + 1);
         if (nSeats.get(room).get(screening + 1) < nTickets) {
             throw new ScreeningException();
         }
@@ -78,30 +77,76 @@ public class ScreeningControllerImpl implements ScreeningController {
 
     @Override
     public void setNSeats() {
-        List<Integer> seats = new ArrayList<>();
-        this.seatsPosition.forEach(room -> {
+        final List<Integer> seats = new ArrayList<>();
+        seatsPosition.forEach(room -> {
             room.forEach(screening -> {
                 seats.add(emptySeats(screening));
             });
-            this.nSeats.add(seats);
+            nSeats.add(seats);
         });
     }
 
     @Override
     public List<List<Integer>> getNSeats() {
-        return this.nSeats;
+        return nSeats;
     }
 
     @Override
     public List<Map<Character, List<Boolean>>> getScreeningListForRoom(final int pos) {
-        return this.seatsPosition.get(pos);
+        return seatsPosition.get(pos);
     }
 
     private int emptySeats(final Map<Character, List<Boolean>> screening) {
         int num = 0;
-        for (Map.Entry<Character, List<Boolean>> entry : screening.entrySet()) {
+        for (final Map.Entry<Character, List<Boolean>> entry : screening.entrySet()) {
             num += entry.getValue().stream().filter(seat -> seat).count();
         }
         return num;
     }
+
+    private void saveSeatsPosition() {
+        try (ObjectOutputStream o = new ObjectOutputStream(new FileOutputStream(CreateCinema.FILE))) {
+            seatsPosition.forEach(room -> {
+                try {
+                    o.writeObject("ROOM " + seatsPosition.indexOf(room));
+                    room.forEach(screening -> {
+                        try {
+                            o.writeObject("SCREENING " + room.indexOf(screening));
+                            o.writeObject(screening);
+                        } catch (final IOException e) {
+                            System.err.println(e.getMessage());
+                        }
+                    });
+                } catch (final IOException e) {
+                    System.err.println(e.getMessage());
+                }
+            });
+        } catch (final Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }
+
+    private void readSeatsPosition() throws IOException {
+        try (ObjectInputStream i = new ObjectInputStream(new FileInputStream(CreateCinema.FILE))) {
+            i.readObject();
+        } catch (final Exception e) {
+            throw new IOException();
+        }
+    }
+
+    private void setRooms() {
+        try {
+            readSeatsPosition();
+        } catch (final IOException e) {
+            final List<Room> roomList = CreateCinema.getCinema().getRoomList();
+            final List<Map<Character, List<Boolean>>> screenings = new ArrayList<>();
+            roomList.forEach(room -> {
+                for (int i = 0; i < room.getScreening(); i++) {
+                    screenings.add(room.getDispositionMap());
+                }
+                seatsPosition.add(screenings);
+            });
+        }
+    }
+
 }
