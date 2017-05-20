@@ -9,7 +9,6 @@ import java.util.List;
 
 import model.Cinema;
 import model.Film;
-import model.FilmImpl;
 import model.Owner;
 import model.Room;
 import utilities.CreateCinema;
@@ -33,16 +32,15 @@ public class Test {
     /**
      * Test of Controller.
      */
-    @org.junit.Test
-    public void testController() {
-        // Testing methods of FilmController.
-        testFilmController();
-        // Testing DiscountController and BookingController.
-        testBookingDiscountController(); // Discount funziona.
-        // Testing SetUser.
-        // testSetUser(); // funziona.
-        testCinemaBalance();
-    }
+    // @org.junit.Test
+    // public void testController() {
+    // // Testing methods of FilmController.
+    // // testFilmController();
+    // // Testing DiscountController and BookingController.
+    // testBookingDiscountController(); // Discount funziona.
+    // // Testing SetUser.
+    // // testSetUser(); // funziona.
+    // }
 
     /**
      * Test of BookingController and DiscountController.
@@ -111,120 +109,144 @@ public class Test {
         // assertTrue(price.equals(?));
     }
 
-    /**
-     * Test of CinemaBalance.
-     */
-    @org.junit.Test
-    public void testCinemaBalance() {
-        final Double balance = cont.totBalance();
-        assertTrue(balance.equals(BALANCE));
-        // Double boxOffice = cont.cinemaBoxOffice();
-        // assertTrue(boxOffice.equals(?));
-        // Double expense = cont.cinemaExpense();
-        // assertTrue(expense.equals(?));
-    }
-
     // /**
-    // * Test of FilmController.
+    // * Test of CinemaBalance.
     // */
+    // @org.junit.Test
+    // public void testCinemaBalance() {
+    // final Double balance = cont.totBalance();
+    // assertTrue(balance.equals(BALANCE));
+    // // Double boxOffice = cont.cinemaBoxOffice();
+    // // assertTrue(boxOffice.equals(?));
+    // // Double expense = cont.cinemaExpense();
+    // // assertTrue(expense.equals(?));
+    // }
+
+    /**
+     * Test of FilmController.
+     */
     @org.junit.Test
     public void testFilmController() {
         List<Film> filmList;
         List<Room> roomList;
-        final List<String> titleList;
-        Film film1;
-        final Film film2;
-        final Film film3;
+        List<String> titleList;
         final String errorStr = new String("Error: it does not have to throw an exception");
-        final String title = new String("Title");
-        final int length = LENGTH;
-        final Genre genre = Genre.ACTION;
-        final int room = 0;
-        final int filmListSize = 0;
+        String title = new String("Title");
+        int length = LENGTH;
+        Genre genre = Genre.ACTION;
+        int room = 0;
+        int filmListSize = 0;
+        CreateCinema.setCinema();
         // Testing addFilmList() and addRoomList().
         filmList = cont.addFilmList();
         assertEquals(filmList, testCinema.getFilmList());
         assertTrue(filmList.isEmpty());
         roomList = cont.addRoomList();
         assertEquals(roomList, testCinema.getRoomList());
-        assertTrue(roomList.isEmpty());
+        assertTrue(roomList.size() == testCinema.getRoomList().size());
         // -- TEST 1 --
-        film1 = new FilmImpl(title, length, genre, false, false);
         // Testing buyNewFilm() and setFilmInRoom() of FilmController.
         try {
             cont.buyNewFilm(room, title, length, genre, false, false);
             assertEquals(testCinema.getFilmList().size(), 1);
-            assertEquals(testCinema.getRoomList().get(room).getFilm(), film1);
+            assertEquals(testCinema.getFilmList().get(room), filmList.get(room));
+            assertEquals(testCinema.getRoomList().get(room).getFilm().getName(), title);
+            assertEquals(testCinema.getRoomList().get(room).getFilm().getLenght(), length);
+            assertEquals(testCinema.getRoomList().get(room).getFilm().getGenre(), genre);
+            assertFalse(testCinema.getRoomList().get(room).getFilm().isOver14());
+            assertFalse(testCinema.getRoomList().get(room).getFilm().is3D());
+
         } catch (final NewFilmException e) {
             fail(errorStr);
         }
-        // // Testing exception.
-        // try {
-        // cont.buyNewFilm(2, title, length, genre, false, false);
-        // fail("This film already exists in the film list");
-        // } catch (NewFilmException e) {
-        // assertEquals(testCinema.getFilmList().size(), 1);
-        // assertEquals(testCinema.getRoomList().get(2), null);
-        // }
-        // // Testing addFilmList() and addRoomList().
-        // filmList = cont.addFilmList();
-        // assertEquals(filmList, testCinema.getFilmList());
-        // roomList = cont.addRoomList();
-        // assertEquals(roomList, testCinema.getRoomList());
-        // // Testing getTitlesList().
-        // filmListSize = testCinema.getFilmList().size();
-        // titleList = cont.getTitlesList();
-        // assertEquals(titleList.size(), filmListSize);
-        // assertEquals(titleList.get(filmListSize - 1), film1.getName());
-        //
-        // // -- TEST 2 --
-        // title = "Name";
-        // length -= 10;
-        // genre = Genre.FANTASY;
-        // room = 2;
-        // film2 = new FilmImpl(title, length, genre, false, true);
-        // // Testing buyNewFilm() and setFilmInRoom() of FilmController.
-        // try {
-        // cont.buyNewFilm(room, title, length, genre, false, true);
-        // assertEquals(testCinema.getFilmList().size(), 2);
-        // assertEquals(testCinema.getRoomList().get(room).getFilm(), film2);
-        // } catch (NewFilmException e) {
-        // fail(errorStr);
-        // }
-        // // Testing getTitlesList().
-        // filmListSize = testCinema.getFilmList().size();
-        // titleList = cont.getTitlesList();
-        // assertEquals(titleList.size(), filmListSize);
-        // assertEquals(titleList.get(filmListSize - 1), film2.getName());
-        //
-        // // -- TEST 3 --
-        // title = "Film";
-        // length = LENGTH;
-        // genre = Genre.HORROR;
-        // room = 1;
-        // film3 = new FilmImpl(title, length, genre, true, false);
-        // // Testing buyNewFilm() and setFilmInRoom() of FilmController.
-        // try {
-        // cont.buyNewFilm(room, title, length, genre, true, false);
-        // assertEquals(testCinema.getFilmList().size(), 3);
-        // assertEquals(testCinema.getRoomList().get(room).getFilm(), film3);
-        // } catch (NewFilmException e) {
-        // fail(errorStr);
-        // }
-        // // Testing getTitlesList().
-        // filmListSize = testCinema.getFilmList().size();
-        // titleList = cont.getTitlesList();
-        // assertEquals(titleList.size(), filmListSize);
-        // assertEquals(titleList.get(filmListSize - 1), film3.getName());
-        // }
-        //
-        // /**
-        // * Test of ScreeningController.
-        // */
-        // @org.junit.Test
-        // public void testScreeningController() {
-        //
+        // Testing exception.
+        try {
+            cont.buyNewFilm(2, title, length, genre, false, false);
+            fail("This film already exists in the film list");
+        } catch (final NewFilmException e) {
+            assertEquals(testCinema.getFilmList().size(), 1);
+        }
+        // Testing addFilmList() and addRoomList().
+        filmList = cont.addFilmList();
+        assertEquals(filmList, testCinema.getFilmList());
+        roomList = cont.addRoomList();
+        assertEquals(roomList, testCinema.getRoomList());
+        // Testing getTitlesList().
+        filmListSize = testCinema.getFilmList().size();
+        titleList = cont.getTitlesList();
+        assertEquals(titleList.size(), filmListSize);
+        assertEquals(titleList.get(filmListSize - 1), title);
+
+        // -- TEST 2 --
+        title = "Name";
+        length -= 10;
+        genre = Genre.FANTASY;
+        room = 2;
+        // Testing buyNewFilm() and setFilmInRoom() of FilmController.
+        try {
+            cont.buyNewFilm(room, title, length, genre, false, true);
+            assertEquals(testCinema.getFilmList().size(), 2);
+            assertEquals(testCinema.getFilmList(), filmList);
+            assertEquals(testCinema.getRoomList().get(room).getFilm().getName(), title);
+            assertEquals(testCinema.getRoomList().get(room).getFilm().getLenght(), length);
+            assertEquals(testCinema.getRoomList().get(room).getFilm().getGenre(), genre);
+            assertFalse(testCinema.getRoomList().get(room).getFilm().isOver14());
+            assertTrue(testCinema.getRoomList().get(room).getFilm().is3D());
+        } catch (final NewFilmException e) {
+            System.out.println("errore");
+            fail(errorStr);
+        }
+        // Testing getTitlesList().
+        filmListSize = testCinema.getFilmList().size();
+        titleList = cont.getTitlesList();
+        assertEquals(titleList.size(), filmListSize);
+        assertEquals(titleList.get(filmListSize - 1), title);
+
+        // -- TEST 3 --
+        title = "Film";
+        length = LENGTH;
+        genre = Genre.HORROR;
+        room = 1;
+        // Testing buyNewFilm() and setFilmInRoom() of FilmController.
+        try {
+            cont.buyNewFilm(room, title, length, genre, true, false);
+            assertEquals(testCinema.getFilmList().size(), 3);
+            assertEquals(testCinema.getFilmList(), filmList);
+            assertEquals(testCinema.getRoomList().get(room).getFilm().getName(), title);
+            assertEquals(testCinema.getRoomList().get(room).getFilm().getLenght(), length);
+            assertEquals(testCinema.getRoomList().get(room).getFilm().getGenre(), genre);
+            assertTrue(testCinema.getRoomList().get(room).getFilm().isOver14());
+            assertFalse(testCinema.getRoomList().get(room).getFilm().is3D());
+        } catch (final NewFilmException e) {
+            fail(errorStr);
+        }
+        // Testing getTitlesList().
+        filmListSize = testCinema.getFilmList().size();
+        titleList = cont.getTitlesList();
+        assertEquals(titleList.size(), filmListSize);
+        assertEquals(titleList.get(filmListSize - 1), title);
+
+        title = testCinema.getFilmList().get(1).getName();
+        length = testCinema.getFilmList().get(1).getLenght();
+        genre = testCinema.getFilmList().get(1).getGenre();
+
+        // Testing exception.
+        try {
+            cont.buyNewFilm(3, title, length, genre, testCinema.getFilmList().get(1).isOver14(),
+                    testCinema.getFilmList().get(1).is3D());
+            fail("This film already exists in the film list");
+        } catch (final NewFilmException e) {
+            assertEquals(testCinema.getFilmList().size(), 3);
+        }
     }
+
+    // /**
+    // * Test of ScreeningController.
+    // */
+    // @org.junit.Test
+    // public void testScreeningController() {
+    //
+    // }
 
     /**
      * Test of SetUser.

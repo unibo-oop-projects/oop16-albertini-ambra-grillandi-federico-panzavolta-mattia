@@ -1,8 +1,5 @@
 package controller;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -62,12 +59,13 @@ public final class FilmController {
     public static void buyNewFilm(final int roomNumber, final String name, final int length, final Genre genre,
             final boolean over14, final boolean threeDim) throws NewFilmException {
         final Film newFilm = new FilmImpl(name, length, genre, over14, threeDim);
-        if (CreateCinema.getCinema().getFilmList().stream().anyMatch(film -> film.equals(newFilm))) {
+        if (CreateCinema.getCinema().getFilmList().stream()
+                .anyMatch(film -> film.getName().equals(newFilm.getName()))) {
             throw new NewFilmException();
         }
 
         CreateCinema.getCinema().buyFilm(newFilm, CreateCinema.getBalance());
-        saveFilm(newFilm.getName());
+        // saveFilm(newFilm.getName());
         try {
             setFilmInRoom(roomNumber, newFilm.getName());
         } catch (final TitleException t) {
@@ -111,19 +109,20 @@ public final class FilmController {
     private static Film findFilm(final String title) throws TitleException {
         final List<Film> film = CreateCinema.getCinema().getFilmList();
         // It searches the film with that title in the list.
-        film.stream().filter(f -> f.getName().equals(title)).close();
+        final List<Film> filmList = new ArrayList<>(
+                Arrays.asList(film.stream().filter(f -> f.getName().equals(title)).toArray(Film[]::new)));
         // It throws the exception if the new size of the list is different from 1.
-        if (film.size() != 1) {
+        if (filmList.size() != 1) {
             throw new TitleException();
         }
-        return film.get(0);
+        return filmList.get(0);
     }
 
-    private static void saveFilm(final String filmTitle) {
-        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE, true))) {
-            w.append(filmTitle);
-        } catch (final IOException e) {
-            System.out.println("ERROR: " + e.getMessage());
-        }
-    }
+    // private static void saveFilm(final String filmTitle) {
+    // try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE, true))) {
+    // w.append(filmTitle);
+    // } catch (final IOException e) {
+    // System.err.println("ERROR: " + e.getMessage());
+    // }
+    // }
 }
