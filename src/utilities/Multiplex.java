@@ -13,9 +13,12 @@ public final class Multiplex {
 
     /**
      * Main method.
-     * @param args main arguments.
+     * 
+     * @param args
+     *            main arguments.
      */
     public static void main(final String[] args) {
+        CreateCinema.setCinema();
         new ViewImpl().startingView();
     }
 
