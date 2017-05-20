@@ -132,6 +132,11 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
+    public void setSeatsPosition(final Map<Character, List<Boolean>> map, final int screening, final int room) {
+        screeningC.setSeatsPosition(map, screening, room);
+    }
+
+    @Override
     public List<Map<Character, List<Boolean>>> getScreeningListForRoom(final int pos) {
         return screeningC.getScreeningListForRoom(pos);
     }
