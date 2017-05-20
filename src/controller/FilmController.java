@@ -56,22 +56,22 @@ public final class FilmController {
      * @param threeDim
      *            if this movie can be screening in 3D.
      * @throws NewFilmException
-     *             if the film the owner wants to buy is already in the movie list.
+     *             if the movie is already in the film list.
+     *
      */
     public static void buyNewFilm(final int roomNumber, final String name, final int length, final Genre genre,
             final boolean over14, final boolean threeDim) throws NewFilmException {
         final Film newFilm = new FilmImpl(name, length, genre, over14, threeDim);
-        CreateCinema.getCinema().getFilmList().forEach(film -> {
-            if (film.equals(newFilm)) {
-                throw new NewFilmException();
-            }
-        });
+        if (CreateCinema.getCinema().getFilmList().stream().anyMatch(film -> film.equals(newFilm))) {
+            throw new NewFilmException();
+        }
+
         CreateCinema.getCinema().buyFilm(newFilm, CreateCinema.getBalance());
         saveFilm(newFilm.getName());
         try {
             setFilmInRoom(roomNumber, newFilm.getName());
         } catch (final TitleException t) {
-            throw new TitleException();
+            System.err.println(t.getMessage());
         }
     }
 

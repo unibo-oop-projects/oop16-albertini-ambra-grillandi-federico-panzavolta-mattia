@@ -46,7 +46,7 @@ public class ScreeningControllerImpl implements ScreeningController {
     @Override
     public void setSeatsPosition(final Map<Character, List<Boolean>> map, final int screening, final int room) {
         seatsPosition.get(room).set(screening, map);
-        CreateCinema.getCinema().getRoomList().get(room).setLayoutRoom(map);
+        // CreateCinema.getCinema().getRoomList().get(room).setLayoutRoom(map);
         saveSeatsPosition();
 
     }
@@ -138,14 +138,14 @@ public class ScreeningControllerImpl implements ScreeningController {
         try {
             readSeatsPosition();
         } catch (final IOException e) {
-            final List<Room> roomList = CreateCinema.getCinema().getRoomList();
-            final List<Map<Character, List<Boolean>>> screenings = new ArrayList<>();
-            roomList.forEach(room -> {
-                for (int i = 0; i < room.getScreening(); i++) {
-                    screenings.add(room.getDispositionMap());
-                }
-                seatsPosition.add(screenings);
-            });
+            // final List<Room> roomList = CreateCinema.getCinema().getRoomList();
+            // final List<Map<Character, List<Boolean>>> screenings = new ArrayList<>();
+            // roomList.forEach(room -> {
+            // for (int i = 0; i < room.getScreening(); i++) {
+            // screenings.add(room.getDispositionMap());
+            // }
+            // seatsPosition.add(screenings);
+            // });
         }
         saveSeatsPosition();
     }
