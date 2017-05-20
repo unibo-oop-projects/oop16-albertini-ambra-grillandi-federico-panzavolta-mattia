@@ -50,20 +50,20 @@ public class BalanceImpl implements Balance {
 
     @Override
     public void incBoxOffice(final double money) {
-        this.totalBudget += money;
+        this.boxOffice += money;
+        computeBudget(getBoxOffice());
     }
 
     @Override
     public void incExpense(final Genre g) {
-        this.expense = g.getPrice();
-        computeBudget(this.expense);
+        this.expense = -g.getPrice();
+        computeBudget(getExpense());
     }
 
     @Override
     public void computeBudget(final double expense) {
-        if (this.totalBudget >= expense) {
-            this.totalBudget = this.totalBudget - expense;
-        } else {
+        this.totalBudget = this.totalBudget + expense;
+        if (this.totalBudget < 0) {
             final String msg = "You went bankrupt";
             throw new IllegalArgumentException(msg);
         }

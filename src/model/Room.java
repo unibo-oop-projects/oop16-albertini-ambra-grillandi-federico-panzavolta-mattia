@@ -11,6 +11,14 @@ import java.util.Map;
 public interface Room {
 
     /**
+     *  Update the layout of the room with the seats that are booked.
+     *
+     *  @param newMapLayout
+     *         the layout of the room
+     */
+    void setLayoutRoom(final Map<Character, List<Boolean>> newMapLayout);
+
+    /**
      * Return the film.
      * 
      * @return this film details
@@ -54,5 +62,17 @@ public interface Room {
      * @return the number of seats in this room.
      */
     int getSeats();
+
+    /**
+     * Reset the layout of the room with all the seats to true (not booked).
+     */
+    void reset();
+
+    /**
+     * Return the name of the room.
+     * 
+     * @return the name of this room.
+     */
+    String getRoomName();
 
 }

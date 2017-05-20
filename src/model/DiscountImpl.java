@@ -15,10 +15,12 @@ public  class DiscountImpl implements Discount {
         this.nStudents = nStudents;
     }
 
+    @Override
     public int getNumberStudents() {
         return nStudents;
     }
 
+    @Override
     public int getNumberUnder14() {
         return nUnder14;
     }

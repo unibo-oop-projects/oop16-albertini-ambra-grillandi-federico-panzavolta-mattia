@@ -15,7 +15,8 @@ public class BookingImpl implements Booking {
     private final int nTickets;
     private Room room;
     private Film film;
-    private static int seatsLeft;
+    private int seatsLeft;
+    private int firstConstructorCall;
 
     /**
      * Builds a new {@link BookingImpl}.
@@ -28,14 +29,21 @@ public class BookingImpl implements Booking {
      */
     public BookingImpl(final Boolean online, final int nTickets, final Room room) {
         this.online = online;
-        if (nTickets > MAX_TICKETS || this.isFull()) {
+        if (nTickets > MAX_TICKETS) {
             final String msg = "The number of ticket is more than the number of seats";
             throw new IllegalArgumentException(msg);
+        } else {
+        	if (isFull()) {
+        		final String msg = "The number of ticket is more than the number of seats";
+                throw new IllegalArgumentException(msg);
+        	}
+        }
+        if (firstConstructorCall == 0) {
+        	seatsLeft = room.getSeats();
+        	firstConstructorCall++;
         }
         this.nTickets = nTickets;
-        if (seatsLeft == 0) {
-            seatsLeft = room.getSeats();
-        }
+        seatsLeft -= this.nTickets;
     }
 
     @Override
@@ -58,11 +66,11 @@ public class BookingImpl implements Booking {
         final double totalPriceDiscounted = dis.getNumberUnder14() * UNDER14_DISCOUNT + dis.getNumberStudents() * STUDENT_DISCOUNT;
         final double totalStandardPrice = (this.nTickets - (dis.getNumberUnder14() + dis.getNumberStudents())) * b.getTicketCost();
         final double totalPrice = totalPriceDiscounted + totalStandardPrice;
-        b.computeBudget(totalPrice);
+        b.incBoxOffice(totalPrice);
         return totalPrice;
     }
 
     private Boolean isFull() {
-        return seatsLeft <= 0;
+        return (seatsLeft <= 0 || seatsLeft - this.nTickets < 0);
     }
 }

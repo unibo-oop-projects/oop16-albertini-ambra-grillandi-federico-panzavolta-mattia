@@ -5,7 +5,17 @@ package model;
  */
 public interface Discount {
 
-	int getNumberStudents();
-	
-	int getNumberUnder14();
+    /**
+     * Return the number of students who booked a ticket.
+     * 
+     * @return the number of students.
+     */
+    int getNumberStudents();
+
+    /**
+     * Return the number of people under 14 who booked a ticket.
+     * 
+     * @return the number of people under 14
+     */
+    int getNumberUnder14();
 }

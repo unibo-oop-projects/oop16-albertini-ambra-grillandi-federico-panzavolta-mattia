@@ -2,8 +2,6 @@ package model;
 
 import java.util.List;
 
-import utilities.Genre;
-
 /**
  * This interface represents a cinema.
  */

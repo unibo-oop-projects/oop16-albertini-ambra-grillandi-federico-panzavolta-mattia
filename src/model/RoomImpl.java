@@ -26,7 +26,7 @@ public class RoomImpl implements Room {
     private static final int TWO_PROJECTIONS = 2;
     private static final int CONVERSION_TO_CHAR = 65;
 
-    private String roomName;
+    private final String roomName;
     private final int seats;
     private int nScreenings;
     private int rows;
@@ -75,6 +75,7 @@ public class RoomImpl implements Room {
         }
     }
 
+    @Override
     public void setLayoutRoom(final Map<Character, List<Boolean>> newMapLayout) {
         this.seatsDispositionMap =  newMapLayout;
     }
@@ -121,6 +122,7 @@ public class RoomImpl implements Room {
         return this.seats;
     }
 
+    @Override
     public void reset() {
         final List<Boolean> listOfSeatsForRow = new ArrayList<>();
         for (int i = 0; i < seatsForRow; i++) {
@@ -129,5 +131,10 @@ public class RoomImpl implements Room {
         for (final Map.Entry<Character, List<Boolean>> entry : seatsDispositionMap.entrySet()) {
             entry.setValue(listOfSeatsForRow);
         }
+    }
+
+    @Override
+    public String getRoomName() {
+        return roomName;
     }
 }
