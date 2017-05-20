@@ -1,5 +1,8 @@
 package model;
 
+import java.util.List;
+import java.util.Map;
+
 /**
  * This interface represents a room.
  * 
@@ -37,6 +40,13 @@ public interface Room {
      * @return the number of film screened inside this room
      */
     int getScreening();
+
+    /**
+     * Return the room layout.
+     * 
+     * @return the disposition of the seats in this room
+     */
+    Map<Character, List<Boolean>> getLayoutRoom();
 
     /**
      * Return the number of seats.

@@ -9,6 +9,11 @@ import java.util.List;
 public interface Model {
 
     /**
+     * The maximum number of tickets you can buy every time.
+     */
+    int MAX_TICKETS = 20;
+
+    /**
      * Return the film.
      * 
      * @return this film details

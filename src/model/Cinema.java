@@ -24,7 +24,7 @@ public interface Cinema {
      *
      *  add a film in the list.
      */
-    void buyFilm(Film film, Genre g, Balance b);
+    void buyFilm(Film film, Balance b);
 
      /**
      *  add a film to watch in a room.

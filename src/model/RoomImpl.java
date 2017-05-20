@@ -112,6 +112,11 @@ public class RoomImpl implements Room {
     }
 
     @Override
+    public Map<Character, List<Boolean>> getLayoutRoom() {
+        return this.seatsDispositionMap;
+    }
+
+    @Override
     public int getSeats() {
         return this.seats;
     }

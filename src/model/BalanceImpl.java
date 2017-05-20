@@ -23,7 +23,7 @@ public class BalanceImpl implements Balance {
      *             the price of the ticket
      * 
      */
-    public BalanceImpl(final int ticketCost) {
+    public BalanceImpl(final double ticketCost) {
         this.ticketCost = ticketCost;
         this.totalBudget = INITIAL_BUDGET;
     }
