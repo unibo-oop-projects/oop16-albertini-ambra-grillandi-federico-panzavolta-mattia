@@ -25,9 +25,9 @@ public interface Cinema {
     void buyFilm(Film film, Balance b);
 
      /**
-     *  add a film to watch in a room.
+     *  add a room in the multiplex.
      */
-    void addInRoom();
+    void addRoom(Room room);
 
      /**
      * Return a list of film.

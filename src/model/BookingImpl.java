@@ -16,7 +16,7 @@ public class BookingImpl implements Booking {
     private Room room;
     private Film film;
     private int seatsLeft;
-    private int firstConstructorCall;
+    private int firstConstructorCall = 0;
 
     /**
      * Builds a new {@link BookingImpl}.
@@ -28,19 +28,19 @@ public class BookingImpl implements Booking {
      *
      */
     public BookingImpl(final Boolean online, final int nTickets, final Room room) {
+        if (firstConstructorCall == 0) {
+            seatsLeft = room.getSeats();
+            firstConstructorCall++;
+        }
         this.online = online;
         if (nTickets > MAX_TICKETS) {
             final String msg = "The number of ticket is more than the number of seats";
             throw new IllegalArgumentException(msg);
         } else {
-        	if (isFull()) {
-        		final String msg = "The number of ticket is more than the number of seats";
+            if (isFull()) {
+                final String msg = "The number of ticket is more than the number of seats";
                 throw new IllegalArgumentException(msg);
-        	}
-        }
-        if (firstConstructorCall == 0) {
-        	seatsLeft = room.getSeats();
-        	firstConstructorCall++;
+           }
         }
         this.nTickets = nTickets;
         seatsLeft -= this.nTickets;

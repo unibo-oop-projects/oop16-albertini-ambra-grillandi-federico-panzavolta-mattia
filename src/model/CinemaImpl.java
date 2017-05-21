@@ -45,8 +45,12 @@ public class CinemaImpl implements Cinema {
     }
 
     @Override
-    public void addInRoom() {
+    public void addRoom(final Room room) {
+        this.rooms.add(room);
+    }
 
+    public int getNRooms() {
+        return nRooms;
     }
 
     @Override

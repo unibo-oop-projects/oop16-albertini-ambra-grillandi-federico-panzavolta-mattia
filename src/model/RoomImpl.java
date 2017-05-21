@@ -81,7 +81,7 @@ public class RoomImpl implements Room {
     }
 
     @Override
-    public Film getFilm() {
+    public Film getFilmScreened() {
         return this.filmScreenedInThisRoom;
     }
 

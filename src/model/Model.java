@@ -13,14 +13,14 @@ public interface Model {
      * 
      * @return this film details
      */
-    Film getFilm();
+    Film getFilmScreened();
 
     /**
      * Return the price of the tickets.
      * 
      * @return the total price of the tickets bought with discount applied
      */
-    double computePrice();
+    double computePrice(Discount dis, Balance b);
 
     /**
      * Return the cost to buy a film.
@@ -63,7 +63,7 @@ public interface Model {
      *
      *  add a film in the list.
      */
-    void buyFilm(Film film);
+    void buyFilm(Film film, Balance b);
 
    /**
      *  Set the film in the room.

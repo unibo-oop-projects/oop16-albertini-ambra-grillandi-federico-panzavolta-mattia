@@ -23,7 +23,7 @@ public interface Room {
      * 
      * @return this film details
      */
-    Film getFilm();
+    Film getFilmScreened();
 
     /**
      *  Set the film in the room.
