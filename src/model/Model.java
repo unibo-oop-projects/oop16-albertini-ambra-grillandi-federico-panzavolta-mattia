@@ -13,14 +13,14 @@ public interface Model {
      * 
      * @return this film details
      */
-    Film getFilmScreened();
+    Film getFilmScreened(Room roomM);
 
     /**
      * Return the price of the tickets.
      * 
      * @return the total price of the tickets bought with discount applied
      */
-    double computePrice(Discount dis, Balance b);
+    double computePrice(Booking bookingM, Discount dis, Balance b);
 
     /**
      * Return the cost to buy a film.
@@ -78,14 +78,14 @@ public interface Model {
      * 
      * @return the name of this film
      */
-    String getName();
+    String getName(Film movie);
 
     /**
      * Return the number of film screened.
      * 
      * @return the number of film screened inside this room
      */
-    int getScreening();
+    int getScreening(Room roomM);
 
    /**
      * Return the owner's password.
