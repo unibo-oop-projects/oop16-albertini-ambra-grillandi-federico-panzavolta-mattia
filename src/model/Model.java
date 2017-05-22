@@ -18,6 +18,10 @@ public interface Model {
 	
 	Discount createDiscount(int nUnder14, int nStudents);
 	
+	Balance createBalance(double ticketCost);
+	
+	Owner createOwner();
+	
 	Balance getBalance();
 	
 	Cinema getCinema();
@@ -90,14 +94,14 @@ public interface Model {
      *  @param film
      *         the film that you can watch in this room
      */
-   void setFilm(Film film);
+   void setFilm(Film filmM, Room roomM);
 
     /**
      * Return the film's name.
      * 
      * @return the name of this film
      */
-    String getName(Film movie);
+    String getName(Film filmM);
 
     /**
      * Return the number of film screened.

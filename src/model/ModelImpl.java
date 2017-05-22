@@ -8,16 +8,14 @@ public class ModelImpl implements Model{
 
     public static final int MAX_TICKETS = 20;
 
-    private final Balance balance;
-    private final Cinema cinema;
+    private Balance balance;
+    private Cinema cinema;
     private Film film;
-    private final Owner owner;
+    private Owner owner;
     private Room room;
 
     public ModelImpl() {
-        balance = new BalanceImpl(0);
-        cinema = new CinemaImpl(0);
-        owner = new OwnerImpl();
+    	
     }
 
     public Film createFilm(final String name, final int length, final Genre genre, final boolean over14, final boolean threeDimensional) {
@@ -36,6 +34,21 @@ public class ModelImpl implements Model{
     
     public Discount createDiscount(final int nUnder14, final int nStudents) {
     	return new DiscountImpl(nUnder14, nStudents);
+    }
+    
+    public Cinema createCinema(final int nRooms) {
+    	this.cinema = new CinemaImpl(nRooms);
+    	return this.cinema;
+    }
+    
+    public Balance createBalance(final double ticketCost) {
+    	this.balance = new BalanceImpl (ticketCost);
+    	return this.balance;
+    }
+    
+    public Owner createOwner() {
+    	this.owner = new OwnerImpl();
+    	return this.owner;
     }
     
     public Balance getBalance() {
@@ -94,13 +107,13 @@ public class ModelImpl implements Model{
     }
 
     @Override
-    public void buyFilm(final Film film, final Balance b) {
-        this.cinema.buyFilm(film, b);
+    public void buyFilm(final Film filmM, final Balance balanceM) {
+        this.cinema.buyFilm(filmM, balanceM);
     }
 
     @Override
-    public void setFilm(final Film film) {
-        this.room.setFilm(film);
+    public void setFilm(final Film filmM, final Room roomM) {
+        roomM.setFilm(filmM);
     }
 
     @Override
