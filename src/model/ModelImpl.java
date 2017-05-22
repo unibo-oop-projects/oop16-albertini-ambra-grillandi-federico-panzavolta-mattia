@@ -2,58 +2,60 @@ package model;
 
 import java.util.List;
 
+import utilities.Genre;
+
 public class ModelImpl implements Model{
 
-    private static final int MAX_TICKETS = 20;
+    public static final int MAX_TICKETS = 20;
 
     private final Balance balance;
     private final Cinema cinema;
-    private final Film film;
+    private Film film;
     private final Owner owner;
-    private final Room room;
+    private Room room;
 
     public ModelImpl() {
         balance = new BalanceImpl(0);
         cinema = new CinemaImpl(0);
-        film = new FilmImpl(null, 0, null, false, false);
         owner = new OwnerImpl();
-        room = new RoomImpl(null, 0);
     }
 
-    public Film createFilm() {
-    	return new FilmImpl(null, 0, null, false, false);
+    public Film createFilm(final String name, final int length, final Genre genre, final boolean over14, final boolean threeDimensional) {
+    	this.film = new FilmImpl(name, length, genre, threeDimensional, threeDimensional);
+    	return this.film;
     }
     
-    public Room ceateRoom() {
-    	return new RoomImpl(null, 0);
+    public Room createRoom(final String roomName, final int seats) {
+    	this.room = new RoomImpl(roomName, seats);
+    	return this.room;
     }
     
-    public Booking createBooking () {
-    	return new BookingImpl(null, 0, room);
+    public Booking createBooking(final Boolean online, final int nTickets, final Room room) {
+    	return new BookingImpl(online, nTickets, room);
     }
     
-    public Discount createDiscount() {
-    	return new DiscountImpl(0, 0);
+    public Discount createDiscount(final int nUnder14, final int nStudents) {
+    	return new DiscountImpl(nUnder14, nStudents);
     }
     
     public Balance getBalance() {
-        return balance;
+        return this.balance;
     }
 
     public Cinema getCinema() {
-        return cinema;
+        return this.cinema;
     }
 
     public Film getFilm() {
-        return film;
+        return this.film;
     }
 
     public Owner getOwner() {
-        return owner;
+        return this.owner;
     }
 
     public Room getRoom() {
-        return room;
+        return this.room;
     }
     
     @Override
@@ -68,37 +70,37 @@ public class ModelImpl implements Model{
 
     @Override
     public double getExpense() {
-        return balance.getExpense();
+        return this.balance.getExpense();
     }
 
     @Override
     public double getBudget() {
-        return balance.getBudget();
+        return this.balance.getBudget();
     }
 
     @Override
     public double getBoxOffice() {
-        return balance.getBoxOffice();
+        return this.balance.getBoxOffice();
     }
 
     @Override
     public List<Film> getFilmList() {
-        return cinema.getFilmList();
+        return this.cinema.getFilmList();
     }
 
     @Override
     public List<Room> getRoomList() {
-        return cinema.getRoomList();
+        return this.cinema.getRoomList();
     }
 
     @Override
     public void buyFilm(final Film film, final Balance b) {
-        cinema.buyFilm(film, b);
+        this.cinema.buyFilm(film, b);
     }
 
     @Override
     public void setFilm(final Film film) {
-        room.setFilm(film);
+        this.room.setFilm(film);
     }
 
     @Override
@@ -113,21 +115,21 @@ public class ModelImpl implements Model{
 
     @Override
     public String getOwnerPassword() {
-        return owner.getOwnerPassword();
+        return this.owner.getOwnerPassword();
     }
 
     @Override
     public void setOwnerPassword(final String ownerPassword) {
-        owner.setOwnerPassword(ownerPassword);
+        this.owner.setOwnerPassword(ownerPassword);
     }
 
     @Override
     public void setStaffPassword(final String staffPassword) {
-        owner.setStaffPassword(staffPassword);
+        this.owner.setStaffPassword(staffPassword);
     }
 
     @Override
     public String getStaffPassword() {
-        return owner.getStaffPassword();
+        return this.owner.getStaffPassword();
     }
 }

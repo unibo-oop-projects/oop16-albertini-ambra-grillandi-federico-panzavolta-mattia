@@ -2,12 +2,31 @@ package model;
 
 import java.util.List;
 
+import utilities.Genre;
+
 /**
  * This interface represents the model.
  * 
  */
 public interface Model {
 
+	Film createFilm(String name, int length, Genre genre, boolean over14, boolean threeDimensional);
+	
+	Room createRoom(String roomName, int seats);
+	
+	Booking createBooking(Boolean online, int nTickets, Room room);
+	
+	Discount createDiscount(int nUnder14, int nStudents);
+	
+	Balance getBalance();
+	
+	Cinema getCinema();
+	
+	Film getFilm();
+	
+	Owner getOwner();
+	
+	Room getRoom();
     /**
      * Return the film.
      * 
