@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.List;
 
 import model.Film;
-import model.FilmImpl;
 import model.Room;
 import utilities.CreateCinema;
 import utilities.Genre;
@@ -58,7 +57,7 @@ public final class FilmController {
      */
     public static void buyNewFilm(final int roomNumber, final String name, final int length, final Genre genre,
             final boolean over14, final boolean threeDim) throws NewFilmException {
-        final Film newFilm = new FilmImpl(name, length, genre, over14, threeDim);
+        final Film newFilm = CreateCinema.getCinema().createFilm(name, length, genre, over14, threeDim);
         if (CreateCinema.getCinema().getFilmList().stream().anyMatch(
                 film -> CreateCinema.getCinema().getName(film).equals(CreateCinema.getCinema().getName(newFilm)))) {
             throw new NewFilmException();
@@ -67,7 +66,7 @@ public final class FilmController {
         CreateCinema.getCinema().buyFilm(newFilm, CreateCinema.getCinema().getBalance());
         // saveFilm(newFilm.getName());
         try {
-            setFilmInRoom(roomNumber, CreateCinema.getCinema().getName(film));
+            setFilmInRoom(roomNumber, CreateCinema.getCinema().getName(newFilm));
         } catch (final TitleException t) {
             System.err.println(t.getMessage());
         }

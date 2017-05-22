@@ -15,20 +15,20 @@ public final class CinemaBalance {
      * @return the budget of the cinema.
      */
     public static double getTotBalance() {
-        return CreateCinema.getBalance().getBudget();
+        return CreateCinema.getCinema().getBudget();
     }
 
     /**
      * @return the gain of the cinema considering how much is earned with the tickets sold.
      */
     public static double getCinemaBoxOffice() {
-        return CreateCinema.getBalance().getBoxOffice();
+        return CreateCinema.getCinema().getBoxOffice();
     }
 
     /**
      * @return the expense of the cinema considering the cost of the movies.
      */
     public static double getCinemaExpense() {
-        return CreateCinema.getBalance().getExpense();
+        return CreateCinema.getCinema().getExpense();
     }
 }
