@@ -28,15 +28,15 @@ public class SetStaff extends SetUserImpl {
 
     @Override
     protected String getPassword() {
-        if (CreateCinema.getOwner().getStaffPassword() == null) {
-            CreateCinema.getOwner().setStaffPassword(readPassword());
+        if (CreateCinema.getCinema().getStaffPassword() == null) {
+            CreateCinema.getCinema().setStaffPassword(readPassword());
         }
-        return CreateCinema.getOwner().getStaffPassword();
+        return CreateCinema.getCinema().getStaffPassword();
     }
 
     @Override
     protected void setPassword(final String password) {
-        CreateCinema.getOwner().setStaffPassword(password);
+        CreateCinema.getCinema().setStaffPassword(password);
     }
 
     @Override

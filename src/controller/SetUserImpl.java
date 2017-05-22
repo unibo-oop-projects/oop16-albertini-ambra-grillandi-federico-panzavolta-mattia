@@ -50,8 +50,8 @@ public abstract class SetUserImpl implements SetUser {
     @Override
     public void resetPassword() {
         setPassword(null);
-        CreateCinema.getOwner().setOwnerPassword(null);
-        CreateCinema.getOwner().setStaffPassword(null);
+        CreateCinema.getCinema().setOwnerPassword(null);
+        CreateCinema.getCinema().setStaffPassword(null);
         try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE))) {
             w.flush();
         } catch (final IOException e) {
