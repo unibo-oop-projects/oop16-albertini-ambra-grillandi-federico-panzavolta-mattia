@@ -2,6 +2,7 @@ package controller;
 
 import model.Discount;
 import model.DiscountImpl;
+import model.ModelImpl;
 
 /**
  * Implementation for DiscountController.
@@ -23,7 +24,7 @@ public class DiscountControllerImpl implements DiscountController {
 
     @Override
     public boolean checkDiscount(final int nTickets, final int nUnder14, final int nStudents) {
-        if (nTickets > /* BookingImpl.MAX_TICKETS */5 || nUnder14 + nStudents > nTickets) {
+        if (nTickets > ModelImpl.MAX_TICKETS || nUnder14 + nStudents > nTickets) {
             return false;
         }
         setDiscount(nUnder14, nStudents);

@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import model.Room;
 import utilities.CreateCinema;
 
 /**
@@ -35,9 +34,8 @@ public class ScreeningControllerImpl implements ScreeningController {
 
     @Override
     public List<Integer> getScreeningList() {
-        final List<Room> roomList = CreateCinema.getCinema().getRoomList();
         final List<Integer> screeningList = new ArrayList<>();
-        roomList.forEach(room -> {
+        CreateCinema.getCinema().getRoomList().forEach(room -> {
             screeningList.add(room.getScreening());
         });
         return screeningList;
