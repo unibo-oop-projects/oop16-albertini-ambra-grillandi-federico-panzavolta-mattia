@@ -1,8 +1,8 @@
 package controller;
 
 import model.Discount;
-import model.DiscountImpl;
 import model.ModelImpl;
+import utilities.CreateCinema;
 
 /**
  * Implementation for DiscountController.
@@ -19,7 +19,7 @@ public class DiscountControllerImpl implements DiscountController {
 
     @Override
     public void setDiscount(final int nUnder14, final int nStudents) {
-        discount = new DiscountImpl(nUnder14, nStudents);
+        discount = CreateCinema.getCinema().createDiscount(nUnder14, nStudents);
     }
 
     @Override

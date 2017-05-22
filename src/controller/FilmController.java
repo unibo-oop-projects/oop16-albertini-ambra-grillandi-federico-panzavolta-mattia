@@ -58,8 +58,9 @@ public final class FilmController {
     public static void buyNewFilm(final int roomNumber, final String name, final int length, final Genre genre,
             final boolean over14, final boolean threeDim) throws NewFilmException {
         final Film newFilm = CreateCinema.getCinema().createFilm(name, length, genre, over14, threeDim);
-        if (CreateCinema.getCinema().getFilmList().stream().anyMatch(
-                film -> CreateCinema.getCinema().getName(film).equals(CreateCinema.getCinema().getName(newFilm)))) {
+        if (CreateCinema.getCinema().getFilmList().stream()
+                .anyMatch(film -> CreateCinema.getCinema().getName(film).equals(CreateCinema.getCinema()
+                        .getName(CreateCinema.getCinema().createFilm(name, length, genre, over14, threeDim))))) {
             throw new NewFilmException();
         }
 
