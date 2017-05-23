@@ -20,6 +20,8 @@ public interface Model {
 	
 	Balance createBalance(double ticketCost);
 	
+	Cinema createCinema(int nRooms);
+	
 	Owner createOwner();
 	
 	Balance getBalance();
@@ -52,6 +54,8 @@ public interface Model {
      */
     double getExpense();
 
+    void setExpense(double expense);
+    
     /**
      * Return the budget of the multiplex.
      * 
@@ -59,12 +63,16 @@ public interface Model {
      */
     double getBudget();
 
+    void setBudget(double budget);
+    
     /**
      * Return the total box office.
      * 
      * @return the money earned with the sell of the tickets
      */
     double getBoxOffice();
+    
+    void setBoxOffice(double boxOffice);
 
     /**
      * Return a list of film.

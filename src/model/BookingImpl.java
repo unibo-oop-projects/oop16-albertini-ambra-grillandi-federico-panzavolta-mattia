@@ -62,11 +62,11 @@ public class BookingImpl implements Booking {
     }
 
     @Override
-    public double computePrice(final Discount dis, final Balance b) {
-        final double totalPriceDiscounted = dis.getNumberUnder14() * UNDER14_DISCOUNT + dis.getNumberStudents() * STUDENT_DISCOUNT;
-        final double totalStandardPrice = (this.nTickets - (dis.getNumberUnder14() + dis.getNumberStudents())) * b.getTicketCost();
+    public double computePrice(final Discount discount, final Balance balance) {
+        final double totalPriceDiscounted = discount.getNumberUnder14() * UNDER14_DISCOUNT + discount.getNumberStudents() * STUDENT_DISCOUNT;
+        final double totalStandardPrice = (this.nTickets - (discount.getNumberUnder14() + discount.getNumberStudents())) * balance.getTicketCost();
         final double totalPrice = totalPriceDiscounted + totalStandardPrice;
-        b.incBoxOffice(totalPrice);
+        balance.incBoxOffice(totalPrice);
         return totalPrice;
     }
 
