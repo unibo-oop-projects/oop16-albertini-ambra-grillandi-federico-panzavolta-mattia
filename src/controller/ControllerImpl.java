@@ -68,7 +68,9 @@ public class ControllerImpl implements Controller {
 
     @Override
     public double booking(final boolean isOnline) {
-        return bookingC.setBooking(isOnline, nTickets, discountC.getDiscount());
+        final double price = bookingC.setBooking(isOnline, nTickets, discountC.getDiscount());
+        CinemaBalance.saveBalance();
+        return price;
     }
 
     // They call methods of CinemaBalance.
@@ -117,6 +119,7 @@ public class ControllerImpl implements Controller {
     public void buyNewFilm(final int roomNumber, final String name, final int length, final Genre genre,
             final boolean over14, final boolean threeDim) throws NewFilmException {
         FilmController.buyNewFilm(roomNumber, name, length, genre, over14, threeDim);
+        CinemaBalance.saveBalance();
     }
 
     @Override

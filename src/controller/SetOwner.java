@@ -45,7 +45,7 @@ public class SetOwner extends SetUserImpl {
             w.write(OWNER_STR + getPassword());
             w.newLine();
         } catch (final IOException e) {
-            System.out.println("ERRORE " + e.getMessage());
+            System.err.println("ERRORE " + e.getMessage());
         }
     }
 

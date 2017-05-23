@@ -20,7 +20,7 @@ public final class CreateCinema {
     private static final int N_ROOMS = 4;
     private static final int SEATS = 150;
     private static final double TICKET_PRICE = 6.0;
-    private static Model modelCinema = new ModelImpl();
+    private static ModelImpl modelCinema = new ModelImpl();
 
     private CreateCinema() {
     }

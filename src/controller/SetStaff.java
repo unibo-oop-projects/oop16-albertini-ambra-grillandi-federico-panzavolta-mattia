@@ -46,7 +46,7 @@ public class SetStaff extends SetUserImpl {
             Files.write(Paths.get(CreateCinema.FILE), text.getBytes(), StandardOpenOption.APPEND);
 
         } catch (final IOException e) {
-            System.out.println("ERRORE " + e.getMessage());
+            System.err.println("ERRORE " + e.getMessage());
         }
     }
 
