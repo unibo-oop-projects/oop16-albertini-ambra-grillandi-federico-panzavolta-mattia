@@ -85,7 +85,7 @@ public final class FilmController {
      */
     public static void setFilmInRoom(final int roomNumber, final String title) throws TitleException {
         final Film film = findFilm(title);
-        CreateCinema.getCinema().setFilm(addRoomList().get(roomNumber), film);
+        CreateCinema.getCinema().setFilm(film, addRoomList().get(roomNumber));
     }
 
     /**
