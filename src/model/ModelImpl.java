@@ -13,9 +13,14 @@ public class ModelImpl implements Model{
     private Film film;
     private Owner owner;
     private Room room;
-
-    public ModelImpl() {
-    	
+    private double expense;
+    private double boxOffice;
+    private double budget;
+    
+    public ModelImpl(final int nRooms, final double ticketCost) {
+    	this.cinema = new CinemaImpl(nRooms);
+    	this.balance = new BalanceImpl(ticketCost);
+    	this.owner = new OwnerImpl();
     }
 
     public Film createFilm(final String name, final int length, final Genre genre, final boolean over14, final boolean threeDimensional) {
@@ -77,23 +82,35 @@ public class ModelImpl implements Model{
     }
 
     @Override
-    public double computePrice(final Booking bookingM, final Discount dis, final Balance b) {
-        return bookingM.computePrice(dis, b);
+    public double computePrice(final Booking bookingM, final Discount discountM, final Balance balanceM) {
+        return bookingM.computePrice(discountM, balanceM);
     }
 
     @Override
     public double getExpense() {
         return this.balance.getExpense();
     }
+    
+    public void setExpense(double expense) {
+		this.expense = expense;
+	}
 
     @Override
     public double getBudget() {
         return this.balance.getBudget();
     }
+    
+    public void setBudget(double budget) {
+        this.budget = budget;
+    }
 
     @Override
     public double getBoxOffice() {
         return this.balance.getBoxOffice();
+    }
+    
+    public void setBoxOffice(double boxOffice) {
+    	this.boxOffice = boxOffice;
     }
 
     @Override
@@ -145,4 +162,5 @@ public class ModelImpl implements Model{
     public String getStaffPassword() {
         return this.owner.getStaffPassword();
     }
+
 }

@@ -39,9 +39,9 @@ public class CinemaImpl implements Cinema {
     }
 
     @Override
-    public void buyFilm(final Film film, final Balance b) {
+    public void buyFilm(final Film film, final Balance balance) {
        this.films.add(film);
-       b.computeBudget(film.getGenre().getPrice());
+       balance.computeBudget(film.getGenre().getPrice());
     }
 
     @Override
@@ -49,6 +49,7 @@ public class CinemaImpl implements Cinema {
         this.rooms.add(room);
     }
 
+    @Override
     public int getNRooms() {
         return nRooms;
     }
