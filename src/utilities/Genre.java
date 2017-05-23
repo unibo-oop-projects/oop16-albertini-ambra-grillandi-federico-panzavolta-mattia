@@ -78,15 +78,10 @@ public enum Genre {
 
     /**
      * It returns the price of a genre.
-     * 
+     *
      * @return the price.
      */
     public double getPrice() {
         return price;
-    }
-
-    @Override
-    public String toString() {
-        return name();
     }
 }

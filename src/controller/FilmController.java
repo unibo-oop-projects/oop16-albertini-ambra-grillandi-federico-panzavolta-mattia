@@ -211,6 +211,13 @@ public final class FilmController {
     }
 
     private static void saveRoom() {
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE, true))) {
+            w.append("N. ROOMS: " + CreateCinema.getCinema().getRoomList().size());
+            CreateCinema.getCinema().getRoomList().forEach(r -> {
 
+            });
+        } catch (final IOException e) {
+
+        }
     }
 }
