@@ -20,7 +20,7 @@ public final class CreateCinema {
     private static final int N_ROOMS = 4;
     private static final int SEATS = 150;
     private static final double TICKET_PRICE = 6.0;
-    private static ModelImpl modelCinema = new ModelImpl();
+    private static ModelImpl modelCinema = new ModelImpl(N_ROOMS, TICKET_PRICE);
 
     private CreateCinema() {
     }
@@ -37,9 +37,6 @@ public final class CreateCinema {
      */
     public static void setCinema() {
         final String roomName = new String("SALA");
-        modelCinema.createCinema(N_ROOMS);
-        modelCinema.createBalance(TICKET_PRICE);
-        modelCinema.createOwner();
         for (int i = 0; i < N_ROOMS; i++) {
             modelCinema.getRoomList().add(modelCinema.createRoom(roomName + String.valueOf(i), SEATS));
         }
