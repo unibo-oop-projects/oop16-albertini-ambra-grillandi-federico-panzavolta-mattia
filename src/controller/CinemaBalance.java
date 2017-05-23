@@ -59,6 +59,7 @@ public final class CinemaBalance {
      */
     public static void saveBalance() {
         try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE, true))) {
+            w.newLine();
             w.write(BALANCE_STR + getTotBalance());
             w.write(BOX_OFFICE_STR + getCinemaBoxOffice());
             w.write(EXPENSE_STR + getCinemaExpense());
@@ -73,13 +74,13 @@ public final class CinemaBalance {
                     .parseDouble(r.lines().filter(l -> l.contains(check)).toString().substring(check.length()));
             switch (check) {
             case BALANCE_STR:
-                // setBugdet()
+                CreateCinema.getCinema().setBudget(d);
                 break;
             case BOX_OFFICE_STR:
-                // setBO()
+                CreateCinema.getCinema().setBoxOffice(d);
                 break;
             default:
-                // SETExpense()
+                CreateCinema.getCinema().setExpense(d);
             }
             return d;
         } catch (final IOException e) {
