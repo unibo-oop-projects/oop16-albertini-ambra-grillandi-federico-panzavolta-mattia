@@ -44,7 +44,6 @@ public class SetStaff extends SetUserImpl {
         final String text = STAFF_STR + getPassword();
         try {
             Files.write(Paths.get(CreateCinema.FILE), text.getBytes(), StandardOpenOption.APPEND);
-
         } catch (final IOException e) {
             System.err.println("ERRORE " + e.getMessage());
         }

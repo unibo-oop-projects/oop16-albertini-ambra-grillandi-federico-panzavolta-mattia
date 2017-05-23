@@ -1,5 +1,10 @@
 package controller;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -14,6 +19,13 @@ import utilities.Genre;
  */
 public final class FilmController {
 
+    private static final String FILM_STR = "FILM";
+    private static final String TITLE_STR = "TITLE: ";
+    private static final String LENGTH_STR = "LENGTH: ";
+    private static final String GENRE_STR = "GENRE: ";
+    private static final String OVER_14_STR = "OVER 14: ";
+    private static final String THREE_DIM_STR = "3D: ";
+
     private FilmController() {
 
     }
@@ -24,6 +36,11 @@ public final class FilmController {
      * @return the list of the possible movies.
      */
     public static List<Film> addFilmList() {
+        if (CreateCinema.getCinema().getFilmList().isEmpty()) {
+            readFilm().forEach(f -> {
+                CreateCinema.getCinema().getFilmList().add(f);
+            });
+        }
         return CreateCinema.getCinema().getFilmList();
     }
 
@@ -65,7 +82,7 @@ public final class FilmController {
         }
 
         CreateCinema.getCinema().buyFilm(newFilm, CreateCinema.getCinema().getBalance());
-        // saveFilm(newFilm.getName());
+        saveFilm(name, length, genre, over14, threeDim, CreateCinema.getCinema().getFilmList().size());
         try {
             setFilmInRoom(roomNumber, CreateCinema.getCinema().getName(newFilm));
         } catch (final TitleException t) {
@@ -119,11 +136,81 @@ public final class FilmController {
         return filmList.get(0);
     }
 
-    // private static void saveFilm(final String filmTitle) {
-    // try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE, true))) {
-    // w.append(filmTitle);
-    // } catch (final IOException e) {
-    // System.err.println("ERROR: " + e.getMessage());
-    // }
-    // }
+    /**
+     * It is used to save films bought by the cinema in the file.
+     *
+     * @param filmTitle
+     *            the title of the film.
+     * @param length
+     *            the length of the film.
+     * @param genre
+     *            the genre of the film.
+     * @param over14
+     *            if people under 14 can watch the film or not.
+     * @param threeDim
+     *            if the film is in 3D or not.
+     * @param pos
+     *            the position of the film in the film list of the cinema.
+     */
+    private static void saveFilm(final String filmTitle, final int length, final Genre genre, final boolean over14,
+            final boolean threeDim, final int pos) {
+        final String filmStr = new String(FILM_STR + pos);
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE, true))) {
+            w.append(filmStr + ":");
+            w.write(TITLE_STR + filmTitle);
+            w.write(LENGTH_STR + length);
+            w.write(GENRE_STR + genre.toString());
+            w.write(OVER_14_STR + over14);
+            w.write(THREE_DIM_STR + threeDim);
+        } catch (final IOException e) {
+            System.err.println("ERROR: " + e.getMessage());
+        }
+    }
+
+    /**
+     * It is used to read films from the file.
+     *
+     * @return the list of film.
+     */
+    private static List<Film> readFilm() {
+        final List<Film> filmList = new ArrayList<>();
+        final List<String> titleList = new ArrayList<>();
+        final List<Integer> lengthList = new ArrayList<>();
+        final List<Genre> genreList = new ArrayList<>();
+        final List<Boolean> over14List = new ArrayList<>();
+        final List<Boolean> threeDimList = new ArrayList<>();
+        try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE))) {
+            r.lines().forEach(l -> {
+                switch (l) {
+                case TITLE_STR + "*":
+                    titleList.add(l.substring(TITLE_STR.length()));
+                    break;
+                case LENGTH_STR + "*":
+                    lengthList.add(Integer.parseInt(l.substring(LENGTH_STR.length())));
+                    break;
+                case GENRE_STR + "*":
+                    genreList.add(Genre.valueOf(l.substring(GENRE_STR.length())));
+                    break;
+                case OVER_14_STR + "*":
+                    over14List.add(Boolean.valueOf(l.substring(OVER_14_STR.length())));
+                    break;
+                case THREE_DIM_STR + "*":
+                    threeDimList.add(Boolean.valueOf(l.substring(THREE_DIM_STR.length())));
+                    break;
+                default:
+                }
+            });
+            for (int i = 0; i < titleList.size(); i++) {
+                filmList.add(CreateCinema.getCinema().createFilm(titleList.get(i), lengthList.get(i), genreList.get(i),
+                        over14List.get(i), threeDimList.get(i)));
+            }
+            return filmList;
+        } catch (final IOException e) {
+            return filmList;
+        }
+    }
+
+    private static void saveRoom() {
+
+    }
 }
