@@ -31,14 +31,16 @@ public class SelectFilm extends JFrame {
     private String selectedFilm;
 
     private final ControllerImpl controller = new ControllerImpl();
+    private final ViewImpl view = new ViewImpl();
     private final JPanel panel = new JPanel();
     private JComboBox<String> cbox;
     private final JButton submit = new JButton("submit");
 
     /**
      * Build a new GUI for choose the movie to watch.
+     * @param nTickets the parameter to know the number of booked tickets.
      */
-    public SelectFilm() {
+    public SelectFilm(final int nTickets) {
         super();
 
         //Set dimension of the window
@@ -60,9 +62,10 @@ public class SelectFilm extends JFrame {
 
         //Add actionListener to submit button
         this.submit.addActionListener(e -> {
+            //Set the selectedRoom, call the view's method selectSeatsInRoom and set this GUI not visible
             final int selectedRoom = this.controller.searchRoom(this.selectedFilm);
             this.setVisible(false);
-            new SelectSeatsInRoom(selectedRoom);
+            this.view.selectSeatsInRoom(selectedRoom, nTickets);
         });
 
         //Fix last setting
@@ -95,6 +98,7 @@ public class SelectFilm extends JFrame {
 
         //Add ActionListener to JComboBox
         this.cbox.addActionListener(e -> {
+            //Set the selectedFilm and enabled submit button
             this.selectedFilm = (String) cbox.getSelectedItem();
             this.submit.setEnabled(true);
         });
@@ -105,6 +109,6 @@ public class SelectFilm extends JFrame {
     }
 
     public static void main(final String... args) {
-        new SelectFilm();
+        new SelectFilm(5);
     }
 }

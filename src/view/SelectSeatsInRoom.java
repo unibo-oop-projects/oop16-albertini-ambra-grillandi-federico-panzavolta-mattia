@@ -38,6 +38,8 @@ public class SelectSeatsInRoom extends JFrame {
     private static final String TITLE = "Select Seats";
 
     private int selectedProjection;
+    private final int selectedRoom;
+    private int nTickets;
     private final List<JRadioButton> list = new ArrayList<>();
 
     private final ControllerImpl controller = new ControllerImpl();
@@ -46,11 +48,14 @@ public class SelectSeatsInRoom extends JFrame {
     /**
      * The constructor of class to select the seats for watching the film.
      * @param selectedRoom the parameter to know the room in which the film are projected.
+     * @param nTickets the parameter to know the number of booked tickets.
      */
-    public SelectSeatsInRoom(final int selectedRoom) {
+    public SelectSeatsInRoom(final int selectedRoom, final int nTickets) {
         super();
 
-        //deve passarmi anche il numero di posti selezionati oppure richiamo un metodo apposta
+        //Set nTickets and selectedRoom
+        this.selectedRoom = selectedRoom;
+        this.nTickets = nTickets;
 
         //Set dimension of the window
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -66,7 +71,7 @@ public class SelectSeatsInRoom extends JFrame {
         this.panel.setBorder(b2);
 
         //Insert the component to the panel
-        this.panel.add(this.northPanel(selectedRoom), BorderLayout.NORTH);
+        this.panel.add(this.northPanel(), BorderLayout.NORTH);
 
         //Fix last setting
         this.setTitle(TITLE);
@@ -83,8 +88,9 @@ public class SelectSeatsInRoom extends JFrame {
         //Create the central panel
         final JPanel centralPanel = new JPanel();
 
-        //Ottengo la lista di mappe di posti per ogni serata con un metodo che non so e salvo in una variabile
-        final Map<String, List<Boolean>> selectedProjection =  new HashMap<>(); //= Metodo da cui ottengo la lista.get(this.selectedProjection);
+        /*final List<Map<Character, List<Boolean>>> selectedProjection =
+                this.controller.getScreeningListForRoom(this.selectedRoom);*/
+        final Map<Character, List<Boolean>> selectedProjection =  new HashMap<>();
         final List<Boolean> bool = new ArrayList<>();
         bool.add(true);
         bool.add(false);
@@ -96,10 +102,10 @@ public class SelectSeatsInRoom extends JFrame {
         bool.add(false);
         bool.add(true);
         bool.add(false);
-        selectedProjection.put("A", bool);
-        selectedProjection.put("B", bool);
-        selectedProjection.put("C", bool);
-        selectedProjection.put("D", bool);
+        selectedProjection.put('A', bool);
+        selectedProjection.put('B', bool);
+        selectedProjection.put('C', bool);
+        selectedProjection.put('D', bool);
 
         //Set the dimension of GridLayout
         final int x = selectedProjection.size();
@@ -115,7 +121,7 @@ public class SelectSeatsInRoom extends JFrame {
         centralPanel.setBorder(b2);
 
         //Insert one button for each seats in the room
-        for (final Map.Entry<String, List<Boolean>> entry : selectedProjection.entrySet()) {
+        for (final Map.Entry<Character, List<Boolean>> entry : selectedProjection.entrySet()) {
             final String fila = new String("F" + entry.getKey());
             for (int i = 0; i < y; i++) {
 
@@ -140,8 +146,13 @@ public class SelectSeatsInRoom extends JFrame {
                             //Change color of the button, red if becomes false, white otherwise
                             if (!newValue.get(position).booleanValue()) {
                                 button.setForeground(Color.RED);
+                                nTickets--;
+                                if (nTickets == 0) {
+                                    System.out.println("Ciao");
+                                }
                             } else {
                                 button.setForeground(Color.WHITE);
+                                nTickets++;
                             }
                         }
                     });
@@ -159,7 +170,7 @@ public class SelectSeatsInRoom extends JFrame {
      * @param selectedRoom the parameter to know the room in which the film are projected.
      * @return the panel to set as northern panel.
      */
-    private JPanel northPanel(final int selectedRoom) {
+    private JPanel northPanel() {
         //Create the northern panel
         final JPanel northPanel = new JPanel();
 
@@ -167,7 +178,7 @@ public class SelectSeatsInRoom extends JFrame {
         northPanel.setBackground(Color.WHITE);
 
         //Insert one button for each projection in panel
-        final int numProjections = /*new ScreeningControllerImpl().getScreeningList().get(selectedRoom)*/2;
+        final int numProjections = /*this.controller.getScreeningList().get(this.selectedRoom)*/2;
         final ButtonGroup bg = new ButtonGroup();
         for (int i = 0; i < numProjections; i++) {
             //Set text and name for JButton
@@ -190,6 +201,6 @@ public class SelectSeatsInRoom extends JFrame {
     }
 
     public static void main(String[] args) {
-        new SelectSeatsInRoom(0);
+        new SelectSeatsInRoom(0, 1);
     }
 }

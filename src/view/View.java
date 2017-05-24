@@ -22,14 +22,16 @@ public interface View {
 
     /**
      * This method initialize a new instance of class SelectFilm.
+     * @param nTickets the parameter to know the number of booked tickets.
      */
-    void selectFilm();
+    void selectFilm(final int nTickets);
 
     /**
      * This method initialize a new instance of class SelectSeatsInRoom.
      * @param selectedRoom the parameter to know the room in which the film are projected.
+     * @param nTickets the parameter to know the number of booked tickets.
      */
-    void selectSeatsInRoom(final int selectedRoom);
+    void selectSeatsInRoom(final int selectedRoom, final int nTickets);
 
     /**
      * This method initialize a new instance of class SetDiscount.

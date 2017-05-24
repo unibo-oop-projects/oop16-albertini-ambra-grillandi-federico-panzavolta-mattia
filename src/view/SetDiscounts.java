@@ -37,8 +37,10 @@ public class SetDiscounts extends JFrame {
 
     private final boolean online;
     private double price;
+    private int nTickets;
 
     private final ControllerImpl controller = new ControllerImpl();
+    private final ViewImpl view = new ViewImpl();
     private final JPanel panel = new JPanel();
     private final JButton submit = new JButton("Submit");
 
@@ -163,10 +165,11 @@ public class SetDiscounts extends JFrame {
      */
     private boolean controlDiscount() {
         try {
-            final int nTickets = Integer.parseInt(this.ticketsText.getText());
+            //Set the discount's parameters
+            this.nTickets = Integer.parseInt(this.ticketsText.getText());
             final int nUnder14 = Integer.parseInt(this.yearsText.getText());
             final int nStudents = Integer.parseInt(this.studentsText.getText());
-            //this.controller.checkDiscount(nTickets, nUnder14, nStudents);
+            //this.controller.checkDiscount(this.nTickets, nUnder14, nStudents);
             this.price = 6; //this.controller.booking(online);
             return true;
         } catch (Exception e) {
@@ -192,9 +195,10 @@ public class SetDiscounts extends JFrame {
                     studentsError.setVisible(true);
                     studentsText.setText(null);
                 } else {
+                    //Show the JDialog CheckUp, call the view's method selectFilm and set this GUI not visible
                     new CheckUp();
                     setVisible(false);
-                    new SelectFilm();
+                    view.selectFilm(nTickets);
                 }
             }
         };

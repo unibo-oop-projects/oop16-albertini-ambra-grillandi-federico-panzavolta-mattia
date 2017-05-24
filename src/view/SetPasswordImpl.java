@@ -98,13 +98,14 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
 
                 if (!pass.isEmpty() && pass.equals(new String(verifyPassword.getPassword()))) {
                     try {
+                        //Set the owner password and this GUI not visible
                         controller.insertPasswordForOwner(new String(password.getPassword()));
                         setVisible(false);
                     } catch (PasswordException e) {
-                        passwordNotCorrect();
+                        passwordWrong();
                     }
                 } else {
-                    passwordNotCorrect();
+                    passwordWrong();
                 }
             }
         });
@@ -123,13 +124,14 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
 
                 if (!pass.isEmpty() && pass.equals(new String(verifyPassword.getPassword()))) {
                     try {
+                        //Set the staff password and this GUI not visible
                         controller.insertPasswordForStaff(new String(password.getPassword()));
                         setVisible(false);
                     } catch (PasswordException e) {
-                        passwordNotCorrect();
+                        passwordWrong();
                     }
                 } else {
-                    passwordNotCorrect();
+                    passwordWrong();
                 }
             }
         });
@@ -141,7 +143,7 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
     /**
      * This method set visible the error label and null the text of TextField if password is wrong.
      */
-    private void passwordNotCorrect() {
+    private void passwordWrong() {
         this.password.setText(null);
         this.verifyPassword.setText(null);
         this.passwordError.setVisible(true);

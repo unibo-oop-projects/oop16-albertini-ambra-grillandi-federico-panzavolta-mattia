@@ -22,13 +22,13 @@ public class ViewImpl implements View {
     }
 
     @Override
-    public void selectFilm() {
-        new SelectFilm();
+    public void selectFilm(final int nTickets) {
+        new SelectFilm(nTickets);
     }
 
     @Override
-    public void selectSeatsInRoom(final int selectedRoom) {
-        new SelectSeatsInRoom(selectedRoom);
+    public void selectSeatsInRoom(final int selectedRoom, final int nTickets) {
+        new SelectSeatsInRoom(selectedRoom, nTickets);
     }
 
     @Override

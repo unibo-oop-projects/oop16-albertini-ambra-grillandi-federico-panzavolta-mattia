@@ -14,7 +14,6 @@ import javax.swing.JPasswordField;
 
 import controller.ControllerImpl;
 import controller.PasswordException;
-
 /**
  * The class to verify passwords.
  */
@@ -26,6 +25,7 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
     private static final String TITLE = "Enter the correct password";
 
     private final ControllerImpl controller = new ControllerImpl();
+    private final ViewImpl view = new ViewImpl();
     private final JLabel text = new JLabel("Insert the correct password:");
 
     private final JPasswordField password = new JPasswordField(15);
@@ -82,15 +82,17 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
     @Override
     public void listenerForOwner() {
         this.submit.addActionListener(new ActionListener() {
+            /*Verify the input password with owner's password, call the view's method roomManagement
+            and set this GUI not visible*/
 
             @Override
             public void actionPerformed(final ActionEvent e) {
                 try {
                     controller.insertPasswordForOwner(new String(password.getPassword()));
                     setVisible(false);
-                    new RoomManagment();
+                    view.roomManagement();
                 } catch (PasswordException e1) {
-                    passwordNotCorrect();
+                    passwordWrong();
                 }
             }
         });
@@ -101,15 +103,17 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
     @Override
     public void listenerForStaff() {
         this.submit.addActionListener(new ActionListener() {
+            /*Verify the input password with staff's password, call the view's method setDiscount
+            and set this GUI not visible*/
 
             @Override
             public void actionPerformed(final ActionEvent e) {
                 try {
                     controller.insertPasswordForStaff(new String(password.getPassword()));
                     setVisible(false);
-                    new SetDiscounts(false);
+                    view.setDiscount(false);
                 } catch (PasswordException e1) {
-                    passwordNotCorrect();
+                    passwordWrong();
                 }
             }
         });
@@ -120,7 +124,7 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
     /**
      * This method set visible the error label and null the text of TextField if password is wrong.
      */
-    private void passwordNotCorrect() {
+    private void passwordWrong() {
         this.password.setText(null);
         this.passwordError.setVisible(true);
     }

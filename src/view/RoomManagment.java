@@ -204,8 +204,9 @@ public class RoomManagment extends JFrame {
         //Create Array with every type of genre
         final Genre[] genres = Genre.values();
 
-        //Insert in JComboBox genres and actionListener
+        //Insert in JComboBox genres
         this.cbox = new JComboBox<>(genres);
+        //Add an actionListener to set the selectedGenre
         this.cbox.addActionListener(e -> this.selectedGenre = (Genre) this.cbox.getSelectedItem());
 
         //Fix last setting
@@ -239,11 +240,15 @@ public class RoomManagment extends JFrame {
             @Override
             public void actionPerformed(final ActionEvent arg0) {
                 try {
+                    //Create a new film  whit the parameters extract from the buttons
                     final String name = nameText.getText();
                     final int length = Integer.parseInt(lengthText.getText());
                     final Genre genre = Genre.valueOf(selectedGenre.name());
                     System.out.println("" + selectedRoom + name + length + genre + isOver14 + is3D);
                     //controller.buyNewFilm(selectedRoom, name, length, selectedGenre, isOver14, is3D);
+
+                    //Return to the ownerMenu
+                    new ViewImpl().ownerMenu();
                 } catch (Exception e) {
                     if (selectedFilm == null) {
                         clearCentralPanel();
@@ -251,6 +256,7 @@ public class RoomManagment extends JFrame {
                         lengthError.setVisible(true);
                         genreError.setVisible(true);
                     } else {
+                        //if the user has select an existent film
                         /*try {
                             controller.setFilmInRoom(selectedRoom, selectedFilm);
                         } catch (TitleException e1) { }*/
@@ -283,6 +289,7 @@ public class RoomManagment extends JFrame {
             final JRadioButton button = new JRadioButton("Sala n° " + (room + 1), false);
             button.setName(String.valueOf(room));
             button.addActionListener(e -> {
+                //Set the selectedRoom and enabled submit button
                 this.selectedRoom = Integer.parseInt(button.getName());
                 this.submit.setEnabled(true);
             });
@@ -319,6 +326,7 @@ public class RoomManagment extends JFrame {
         for (final String film : films) {
             final JRadioButton button = new JRadioButton(film, false);
             button.addActionListener(e -> {
+                //Set selectedFilm and clear central panel
                 this.selectedFilm = film;
                 this.clearCentralPanel();
             });

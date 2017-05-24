@@ -27,6 +27,7 @@ public class StartingView extends JFrame {
     private static final int TEXT_DIMENSION = 14;
 
     private final ControllerImpl controller = new ControllerImpl();
+    private final ViewImpl view = new ViewImpl();
     private final JPanel panel = new JPanel();
 
     private final JButton owner = new JButton("Owner");
@@ -67,16 +68,19 @@ public class StartingView extends JFrame {
 
         //Add actionListner to the three button
         this.owner.addActionListener(e -> {
-            new VerifyPasswordImpl().listenerForOwner();
+            //Call the view's method verifyOwnerPassword
+            this.view.verifyOwnerPassword();
         });
 
         this.staff.addActionListener(e -> {
-            new VerifyPasswordImpl().listenerForStaff();
+            //Call the view's method verifyStaffPassword
+            this.view.verifyStaffPassword();
         });
 
         this.client.addActionListener(e -> {
+            ///Call the view's method setDiscount and set this GUI not visible
             this.setVisible(false);
-            new SetDiscounts(true);
+            this.view.setDiscount(true);
         });
 
         //Fix last setting
@@ -88,11 +92,11 @@ public class StartingView extends JFrame {
 
         //Set owner's password only if he doesn't have it
         if (!controller.getOwnerC().checkPassword()) {
-            new SetPasswordImpl().listenerForOwner();
+            this.view.setOwnerPassword();
         }
         //Set staff's password only if he doesn't have it
         if (!controller.getStaffC().checkPassword()) {
-            new SetPasswordImpl().listenerForStaff();
+            this.view.setStaffPassword();
         }
     }
 
