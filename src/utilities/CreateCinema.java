@@ -1,6 +1,5 @@
 package utilities;
 
-import model.Model;
 import model.ModelImpl;
 
 /**
@@ -10,9 +9,21 @@ import model.ModelImpl;
 public final class CreateCinema {
 
     /**
+     * It is the file in which room informations will be saved.
+     */
+    public static final String FILE_R = "src\\utilities\\Room.txt";
+    /**
      * It is the file in which passwords will be saved.
      */
-    public static final String FILE = "C:\\Users\\Ambra\\Desktop\\prova.txt";
+    public static final String FILE_O = "src\\utilities\\Owner.txt";
+    /**
+     * It is the file in which the balance will be saved.
+     */
+    public static final String FILE_B = "src\\utilities\\Balance.txt";
+    /**
+     * It is the file in which films will be saved.
+     */
+    public static final String FILE_F = "src\\utilities\\Film.txt";
 
     /**
      * It is the number of rooms that the cinema will contain.
@@ -28,7 +39,7 @@ public final class CreateCinema {
     /**
      * @return the model of the cinema.
      */
-    public static Model getCinema() {
+    public static ModelImpl getCinema() {
         return modelCinema;
     }
 
