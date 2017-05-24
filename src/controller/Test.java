@@ -8,7 +8,7 @@ import static org.junit.Assert.fail;
 import java.util.List;
 
 import model.Film;
-import model.Model;
+import model.ModelImpl;
 import model.Room;
 import utilities.CreateCinema;
 import utilities.Genre;
@@ -21,7 +21,7 @@ public class Test {
 
     private static final int LENGTH = 120;
     private static final int MAX_TICKETS = 20;
-    private static Model testCinema = CreateCinema.getCinema();
+    private static ModelImpl testCinema = CreateCinema.getCinema();
 
     private final Controller cont = new ControllerImpl();
 
@@ -215,13 +215,16 @@ public class Test {
         assertTrue(expense.equals(testCinema.getExpense()));
     }
 
-    // /**
-    // * Test of ScreeningController.
-    // */
-    // @org.junit.Test
-    // public void testScreeningController() {
-    //
-    // }
+    /**
+     * Test of ScreeningController.
+     */
+    @org.junit.Test
+    public void testScreeningController() {
+        assertEquals(cont.getScreeningList().size(), testCinema.getRoomList().size());
+        for (int i = 0; i < testCinema.getRoomList().size(); i++) {
+            assertTrue(testCinema.getScreening(testCinema.getRoomList().get(i)) == cont.getScreeningList().get(i));
+        }
+    }
 
     /**
      * Test of SetUser.
