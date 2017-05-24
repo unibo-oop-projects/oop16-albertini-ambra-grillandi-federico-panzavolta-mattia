@@ -36,8 +36,9 @@ public final class FilmController {
      * @return the list of the possible movies.
      */
     public static List<Film> addFilmList() {
-        if (CreateCinema.getCinema().getFilmList().isEmpty()) {
-            readFilm().forEach(f -> {
+        final List<Film> filmList = readFilm();
+        if (CreateCinema.getCinema().getFilmList().isEmpty() && !filmList.isEmpty()) {
+            filmList.forEach(f -> {
                 CreateCinema.getCinema().getFilmList().add(f);
             });
         }
@@ -50,6 +51,15 @@ public final class FilmController {
      * @return the list of room in the cinema.
      */
     public static List<Room> addRoomList() {
+        final List<Room> roomList = readRoom();
+        if (CreateCinema.getCinema().getRoomList().isEmpty() && !roomList.isEmpty()) {
+            roomList.forEach(r -> {
+                CreateCinema.getCinema().getRoomList().add(r);
+            });
+        }
+        if (!CreateCinema.getCinema().getRoomList().isEmpty()) {
+            saveRoom();
+        }
         return CreateCinema.getCinema().getRoomList();
     }
 
@@ -214,10 +224,27 @@ public final class FilmController {
         try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE, true))) {
             w.append("N. ROOMS: " + CreateCinema.getCinema().getRoomList().size());
             CreateCinema.getCinema().getRoomList().forEach(r -> {
-
+                try {
+                    w.write(CreateCinema.getCinema().getRoomName(r) + ": " + CreateCinema.getCinema().getSeats(r));
+                } catch (final IOException e) {
+                    System.err.println(e.getMessage());
+                }
             });
         } catch (final IOException e) {
+            System.err.println(e.getMessage());
+        }
+    }
 
+    private static List<Room> readRoom() {
+        final List<Room> roomList = new ArrayList<>();
+        try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE))) {
+            r.lines().forEach(l -> {
+                roomList.add(CreateCinema.getCinema().createRoom(l.substring(0, "*: ".length() - 2),
+                        Integer.parseInt(l.substring("*: ".length()))));
+            });
+            return roomList;
+        } catch (final IOException e) {
+            return roomList;
         }
     }
 }
