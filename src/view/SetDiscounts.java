@@ -205,7 +205,7 @@ public class SetDiscounts extends JFrame {
     }
 
     /**
-     * This class build a JDialog to show at the user his booking's price;
+     * This class build a JDialog to show at the user his booking's price.
      */
     private final class CheckUp extends JDialog {
 

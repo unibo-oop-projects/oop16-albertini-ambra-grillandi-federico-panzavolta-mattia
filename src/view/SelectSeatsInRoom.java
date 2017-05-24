@@ -16,7 +16,9 @@ import java.util.Map;
 import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.border.Border;
@@ -43,6 +45,7 @@ public class SelectSeatsInRoom extends JFrame {
     private final List<JRadioButton> list = new ArrayList<>();
 
     private final ControllerImpl controller = new ControllerImpl();
+    private final ViewImpl view = new ViewImpl();
     private final JPanel panel = new JPanel();
 
     /**
@@ -138,21 +141,25 @@ public class SelectSeatsInRoom extends JFrame {
                         public void actionPerformed(final ActionEvent arg0) {
                             //Change the value of the selected seat and disable the northern panel
                             final int position = Integer.parseInt(button.getName());
-                            final List<Boolean> newValue = entry.getValue();
-                            newValue.set(position, !newValue.get(position).booleanValue());
-                            entry.setValue(newValue);
-                            list.stream().forEach(i -> i.setEnabled(false));
+                            if (nTickets > 0 || (!entry.getValue().get(position).booleanValue())) {
+                                final List<Boolean> newValue = entry.getValue();
+                                newValue.set(position, !newValue.get(position).booleanValue());
+                                entry.setValue(newValue);
+                                list.stream().forEach(i -> i.setEnabled(false));
 
-                            //Change color of the button, red if becomes false, white otherwise
-                            if (!newValue.get(position).booleanValue()) {
-                                button.setForeground(Color.RED);
-                                nTickets--;
-                                if (nTickets == 0) {
-                                    System.out.println("Ciao");
+                                //Change color of the button, red if becomes false, white otherwise
+                                if (!newValue.get(position).booleanValue()) {
+                                    button.setForeground(Color.RED);
+                                    //Decreases the number of remained tickets and if became 0, start the CheckUp
+                                    nTickets--;
+                                    if (nTickets == 0) {
+                                        new CheckUp();
+                                    }
+                                } else {
+                                    //Incremented the number of remained tickets
+                                    button.setForeground(Color.WHITE);
+                                    nTickets++;
                                 }
-                            } else {
-                                button.setForeground(Color.WHITE);
-                                nTickets++;
                             }
                         }
                     });
@@ -198,6 +205,32 @@ public class SelectSeatsInRoom extends JFrame {
             northPanel.add(button);
         }
         return northPanel;
+    }
+
+    /**
+     * This class build a JDialog to ask at the user the confirm of the selected seats.
+     */
+    private final class CheckUp extends JDialog {
+
+        private static final long serialVersionUID = 8297385410397788874L;
+        private static final String TITLE = "Check Up";
+        private static final String TEXT = "You have selected your seats for the projection, do you wanna comfirm?";
+
+        /**
+         * This is the constructor of the class CheckUp.
+         */
+        CheckUp() {
+            super();
+
+            //Build a showMessageDialog to show the price of tickets at the user 
+            final int answer = JOptionPane.showConfirmDialog(this, TEXT, TITLE, JOptionPane.YES_NO_OPTION);
+
+            //Set the GUI not visible and return to startingView
+            if (answer == JOptionPane.YES_OPTION) {
+                SelectSeatsInRoom.this.setVisible(false);
+                view.startingView();
+            }
+        }
     }
 
     public static void main(String[] args) {
