@@ -43,7 +43,7 @@ public class SetStaff extends SetUserImpl {
     protected void savePassword() {
         final String text = STAFF_STR + getPassword();
         try {
-            Files.write(Paths.get(CreateCinema.FILE), text.getBytes(), StandardOpenOption.APPEND);
+            Files.write(Paths.get(CreateCinema.FILE_O), text.getBytes(), StandardOpenOption.APPEND);
         } catch (final IOException e) {
             System.err.println("ERRORE " + e.getMessage());
         }
@@ -51,7 +51,7 @@ public class SetStaff extends SetUserImpl {
 
     @Override
     protected String readPassword() {
-        try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE))) {
+        try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE_O))) {
             final List<String> list = new ArrayList<>(
                     Arrays.asList(r.lines().filter(l -> l.equals("STAFF: *")).toArray(String[]::new)));
             if (list.size() != 0) {

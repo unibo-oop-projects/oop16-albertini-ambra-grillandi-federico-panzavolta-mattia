@@ -41,8 +41,8 @@ public class SetOwner extends SetUserImpl {
 
     @Override
     protected void savePassword() {
-        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE))) {
-            w.write(OWNER_STR + getPassword());
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE_O, true))) {
+            w.append(OWNER_STR + getPassword());
             w.newLine();
         } catch (final IOException e) {
             System.err.println("ERRORE " + e.getMessage());
@@ -51,7 +51,7 @@ public class SetOwner extends SetUserImpl {
 
     @Override
     protected String readPassword() {
-        try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE))) {
+        try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE_O))) {
             final List<String> list = new ArrayList<>(
                     Arrays.asList(r.lines().filter(l -> l.equals("OWNER: *")).toArray(String[]::new)));
             if (list.size() != 0) {

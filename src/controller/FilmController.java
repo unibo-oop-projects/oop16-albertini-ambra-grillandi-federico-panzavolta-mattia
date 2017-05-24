@@ -25,6 +25,7 @@ public final class FilmController {
     private static final String GENRE_STR = "GENRE: ";
     private static final String OVER_14_STR = "OVER 14: ";
     private static final String THREE_DIM_STR = "3D: ";
+    private static final String ROOM_STR = "Room: ";
 
     private FilmController() {
 
@@ -165,13 +166,19 @@ public final class FilmController {
     private static void saveFilm(final String filmTitle, final int length, final Genre genre, final boolean over14,
             final boolean threeDim, final int pos) {
         final String filmStr = new String(FILM_STR + pos);
-        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE, true))) {
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE_F, true))) {
             w.append(filmStr + ":");
+            w.newLine();
             w.write(TITLE_STR + filmTitle);
+            w.newLine();
             w.write(LENGTH_STR + length);
+            w.newLine();
             w.write(GENRE_STR + genre.toString());
+            w.newLine();
             w.write(OVER_14_STR + over14);
+            w.newLine();
             w.write(THREE_DIM_STR + threeDim);
+            w.newLine();
         } catch (final IOException e) {
             System.err.println("ERROR: " + e.getMessage());
         }
@@ -189,7 +196,7 @@ public final class FilmController {
         final List<Genre> genreList = new ArrayList<>();
         final List<Boolean> over14List = new ArrayList<>();
         final List<Boolean> threeDimList = new ArrayList<>();
-        try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE))) {
+        try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE_F))) {
             r.lines().forEach(l -> {
                 switch (l) {
                 case TITLE_STR + "*":
@@ -221,11 +228,14 @@ public final class FilmController {
     }
 
     private static void saveRoom() {
-        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE, true))) {
-            w.append("N. ROOMS: " + CreateCinema.getCinema().getRoomList().size());
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE_R))) {
+            w.write("N. ROOMS: " + String.valueOf(CreateCinema.getCinema().getRoomList().size()));
+            w.newLine();
             CreateCinema.getCinema().getRoomList().forEach(r -> {
                 try {
-                    w.write(CreateCinema.getCinema().getRoomName(r) + ": " + CreateCinema.getCinema().getSeats(r));
+                    w.write(CreateCinema.getCinema().getRoomName(r) + ": "
+                            + String.valueOf(CreateCinema.getCinema().getSeats(r)));
+                    w.newLine();
                 } catch (final IOException e) {
                     System.err.println(e.getMessage());
                 }
@@ -237,8 +247,10 @@ public final class FilmController {
 
     private static List<Room> readRoom() {
         final List<Room> roomList = new ArrayList<>();
-        try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE))) {
-            r.lines().forEach(l -> {
+        try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE_R))) {
+            final List<String> str = new ArrayList<>(
+                    Arrays.asList(r.lines().filter(l -> l.contains(ROOM_STR)).toArray(String[]::new)));
+            str.forEach(l -> {
                 roomList.add(CreateCinema.getCinema().createRoom(l.substring(0, "*: ".length() - 2),
                         Integer.parseInt(l.substring("*: ".length()))));
             });

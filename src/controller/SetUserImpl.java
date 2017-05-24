@@ -52,7 +52,7 @@ public abstract class SetUserImpl implements SetUser {
         setPassword(null);
         CreateCinema.getCinema().setOwnerPassword(null);
         CreateCinema.getCinema().setStaffPassword(null);
-        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE))) {
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE_O))) {
             w.flush();
         } catch (final IOException e) {
             System.out.println("ERRORE " + e.getMessage());

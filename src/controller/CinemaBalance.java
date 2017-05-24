@@ -5,6 +5,9 @@ import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 import utilities.CreateCinema;
 
@@ -58,20 +61,23 @@ public final class CinemaBalance {
      * It saves the balance and its informations in the file.
      */
     public static void saveBalance() {
-        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE, true))) {
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE_B))) {
+            w.write(BALANCE_STR + String.valueOf(CreateCinema.getCinema().getBudget()));
             w.newLine();
-            w.write(BALANCE_STR + getTotBalance());
-            w.write(BOX_OFFICE_STR + getCinemaBoxOffice());
-            w.write(EXPENSE_STR + getCinemaExpense());
+            w.write(BOX_OFFICE_STR + String.valueOf(CreateCinema.getCinema().getBoxOffice()));
+            w.newLine();
+            w.write(EXPENSE_STR + String.valueOf(CreateCinema.getCinema().getExpense()));
+            w.newLine();
         } catch (final IOException e) {
             System.err.println("ERRORE " + e.getMessage());
         }
     }
 
     private static double readBalance(final String check) {
-        try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE))) {
-            final double d = Double
-                    .parseDouble(r.lines().filter(l -> l.contains(check)).toString().substring(check.length()));
+        try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE_B))) {
+            final List<String> str = new ArrayList<>(
+                    Arrays.asList(r.lines().filter(l -> l.contains(check)).toArray(String[]::new)));
+            final double d = Double.parseDouble(str.get(0).substring(check.length()));
             switch (check) {
             case BALANCE_STR:
                 CreateCinema.getCinema().setBudget(d);
