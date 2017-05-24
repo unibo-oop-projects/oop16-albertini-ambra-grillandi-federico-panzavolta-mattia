@@ -51,7 +51,7 @@ public interface Model {
      */
     double getExpense();
 
-    void setExpense(double expense, Balance balance);
+    void setExpense(double expense);
     
     /**
      * Return the budget of the multiplex.
@@ -60,7 +60,7 @@ public interface Model {
      */
     double getBudget();
 
-    void setBudget(double budget, Balance balance);
+    void setBudget(double budget);
     
     /**
      * Return the total box office.
@@ -69,7 +69,7 @@ public interface Model {
      */
     double getBoxOffice();
     
-    void setBoxOffice(double boxOffice, Balance balance);
+    void setBoxOffice(double boxOffice);
 
     /**
      * Return a list of film.
@@ -144,4 +144,8 @@ public interface Model {
      * @return the password used by the staff
      */
     String getStaffPassword();
+    
+    String getRoomName(Room room);
+    
+    int getSeats(Room room);
 }

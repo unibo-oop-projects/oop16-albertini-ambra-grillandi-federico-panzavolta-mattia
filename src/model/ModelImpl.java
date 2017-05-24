@@ -77,8 +77,8 @@ public class ModelImpl implements Model{
         return this.balance.getExpense();
     }
     
-    public void setExpense(double expense, Balance balance) {
-		balance.setExpense(expense);
+    public void setExpense(double expense) {
+		this.balance.setExpense(expense);
 	}
 
     @Override
@@ -86,8 +86,8 @@ public class ModelImpl implements Model{
         return this.balance.getBudget();
     }
     
-    public void setBudget(double budget, Balance balance) {
-        balance.setBudget(budget);
+    public void setBudget(double budget) {
+        this.balance.setBudget(budget);
     }
 
     @Override
@@ -95,8 +95,8 @@ public class ModelImpl implements Model{
         return this.balance.getBoxOffice();
     }
     
-    public void setBoxOffice(double boxOffice, Balance balance) {
-    	balance.setBoxOffice(boxOffice);
+    public void setBoxOffice(double boxOffice) {
+    	this.balance.setBoxOffice(boxOffice);
     }
 
     @Override
@@ -155,5 +155,13 @@ public class ModelImpl implements Model{
     
     public void setLayoutRoom(final Map<Character, List<Boolean>> newMapLayout, final Room room) {
         room.setLayoutRoom(newMapLayout);
+    }
+    
+    public String getRoomName(Room room) {
+        return room.getRoomName();
+    }
+    
+    public int getSeats(Room room) {
+        return room.getSeats();
     }
 }

@@ -15,6 +15,7 @@ public interface Room {
      *
      *  @param newMapLayout
      *         the layout of the room
+     * @return 
      */
     void setLayoutRoom(final Map<Character, List<Boolean>> newMapLayout);
 
