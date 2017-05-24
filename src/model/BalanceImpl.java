@@ -28,6 +28,18 @@ public class BalanceImpl implements Balance {
         this.totalBudget = INITIAL_BUDGET;
     }
 
+    public void setExpense(final double expense) {
+        this.expense = expense;
+    }
+
+    public void setBudget(final double budget) {
+        this.totalBudget = budget;
+    }
+
+    public void setBoxOffice(final double boxOffice) {
+        this.boxOffice = boxOffice;
+    }
+
     @Override
     public double getBudget() {
         return this.totalBudget;

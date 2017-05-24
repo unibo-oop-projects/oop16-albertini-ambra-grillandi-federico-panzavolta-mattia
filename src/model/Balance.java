@@ -8,6 +8,12 @@ import utilities.Genre;
  */
 public interface Balance {
 
+	void setExpense(final double expense);
+	
+	void setBudget(final double budget);
+	
+	void setBoxOffice(final double boxOffice);
+	
     /**
      * Return the budget of the multiplex.
      * 

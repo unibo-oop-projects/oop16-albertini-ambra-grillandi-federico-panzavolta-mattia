@@ -1,6 +1,7 @@
 package model;
 
 import java.util.List;
+import java.util.Map;
 
 import utilities.Genre;
 
@@ -10,12 +11,7 @@ public class ModelImpl implements Model{
 
     private Balance balance;
     private Cinema cinema;
-    private Film film;
     private Owner owner;
-    private Room room;
-    private double expense;
-    private double boxOffice;
-    private double budget;
     
     public ModelImpl(final int nRooms, final double ticketCost) {
     	this.cinema = new CinemaImpl(nRooms);
@@ -24,13 +20,11 @@ public class ModelImpl implements Model{
     }
 
     public Film createFilm(final String name, final int length, final Genre genre, final boolean over14, final boolean threeDimensional) {
-    	this.film = new FilmImpl(name, length, genre, threeDimensional, threeDimensional);
-    	return this.film;
+    	return new FilmImpl(name, length, genre, threeDimensional, threeDimensional);
     }
     
     public Room createRoom(final String roomName, final int seats) {
-    	this.room = new RoomImpl(roomName, seats);
-    	return this.room;
+    	return new RoomImpl(roomName, seats);
     }
     
     public Booking createBooking(final Boolean online, final int nTickets, final Room room) {
@@ -64,18 +58,10 @@ public class ModelImpl implements Model{
         return this.cinema;
     }
 
-    public Film getFilm() {
-        return this.film;
-    }
-
     public Owner getOwner() {
         return this.owner;
     }
 
-    public Room getRoom() {
-        return this.room;
-    }
-    
     @Override
     public Film getFilmScreened(final Room roomM) {
         return roomM.getFilmScreened();
@@ -91,8 +77,8 @@ public class ModelImpl implements Model{
         return this.balance.getExpense();
     }
     
-    public void setExpense(double expense) {
-		this.expense = expense;
+    public void setExpense(double expense, Balance balance) {
+		balance.setExpense(expense);
 	}
 
     @Override
@@ -100,8 +86,8 @@ public class ModelImpl implements Model{
         return this.balance.getBudget();
     }
     
-    public void setBudget(double budget) {
-        this.budget = budget;
+    public void setBudget(double budget, Balance balance) {
+        balance.setBudget(budget);
     }
 
     @Override
@@ -109,8 +95,8 @@ public class ModelImpl implements Model{
         return this.balance.getBoxOffice();
     }
     
-    public void setBoxOffice(double boxOffice) {
-    	this.boxOffice = boxOffice;
+    public void setBoxOffice(double boxOffice, Balance balance) {
+    	balance.setBoxOffice(boxOffice);
     }
 
     @Override
@@ -163,4 +149,11 @@ public class ModelImpl implements Model{
         return this.owner.getStaffPassword();
     }
 
+    public Map<Character, List<Boolean>> getLayoutRoom(final Room room) {
+        return room.getLayoutRoom();
+    }
+    
+    public void setLayoutRoom(final Map<Character, List<Boolean>> newMapLayout, final Room room) {
+        room.setLayoutRoom(newMapLayout);
+    }
 }

@@ -44,7 +44,8 @@ public class RoomImpl implements Room {
      */
     public RoomImpl(final String roomName, final int seats) {
         if (seats < MIN_SEATS || seats > MAX_SEATS) {
-            throw new IllegalArgumentException();
+            final String msg = "The number of seats must be between 100 and 400";
+            throw new IllegalArgumentException(msg);
         }
         this.seats = seats;
         this.roomName = roomName;

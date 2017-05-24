@@ -28,11 +28,8 @@ public interface Model {
 	
 	Cinema getCinema();
 	
-	Film getFilm();
-	
 	Owner getOwner();
-	
-	Room getRoom();
+
     /**
      * Return the film.
      * 
@@ -54,7 +51,7 @@ public interface Model {
      */
     double getExpense();
 
-    void setExpense(double expense);
+    void setExpense(double expense, Balance balance);
     
     /**
      * Return the budget of the multiplex.
@@ -63,7 +60,7 @@ public interface Model {
      */
     double getBudget();
 
-    void setBudget(double budget);
+    void setBudget(double budget, Balance balance);
     
     /**
      * Return the total box office.
@@ -72,7 +69,7 @@ public interface Model {
      */
     double getBoxOffice();
     
-    void setBoxOffice(double boxOffice);
+    void setBoxOffice(double boxOffice, Balance balance);
 
     /**
      * Return a list of film.
