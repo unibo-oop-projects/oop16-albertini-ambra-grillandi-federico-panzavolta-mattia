@@ -41,7 +41,6 @@ public class ScreeningControllerImpl implements ScreeningController {
     public void setSeatsPosition(final Map<Character, List<Boolean>> map, final int screening, final int room) {
         seatsPosition.get(room).set(screening, map);
         CreateCinema.getCinema().setLayoutRoom(map, CreateCinema.getCinema().getRoomList().get(room));
-        // saveSeatsPosition();
 
     }
 
@@ -98,36 +97,6 @@ public class ScreeningControllerImpl implements ScreeningController {
     // return num;
     // }
 
-    // private void saveSeatsPosition() {
-    // try (ObjectOutputStream o = new ObjectOutputStream(new FileOutputStream(CreateCinema.FILE))) {
-    // seatsPosition.forEach(room -> {
-    // try {
-    // o.writeObject("ROOM " + seatsPosition.indexOf(room));
-    // room.forEach(screening -> {
-    // try {
-    // o.writeObject("SCREENING " + room.indexOf(screening));
-    // o.writeObject(screening);
-    // } catch (final IOException e) {
-    // System.err.println(e.getMessage());
-    // }
-    // });
-    // } catch (final IOException e) {
-    // System.err.println(e.getMessage());
-    // }
-    // });
-    // } catch (final Exception e) {
-    // System.err.println(e.getMessage());
-    // }
-    // }
-    //
-    // private void readSeatsPosition() throws IOException {
-    // try (ObjectInputStream i = new ObjectInputStream(new FileInputStream(CreateCinema.FILE))) {
-    // i.readObject();
-    // } catch (final Exception e) {
-    // throw new IOException();
-    // }
-    // }
-
     private void setRooms() {
         final List<Room> roomList = CreateCinema.getCinema().getRoomList();
         final List<Map<Character, List<Boolean>>> screenings = new ArrayList<>();
@@ -137,19 +106,6 @@ public class ScreeningControllerImpl implements ScreeningController {
             }
             seatsPosition.add(screenings);
         });
-        // try {
-        // readSeatsPosition();
-        // } catch (final IOException e) {
-        // final List<Room> roomList = CreateCinema.getCinema().getRoomList();
-        // final List<Map<Character, List<Boolean>>> screenings = new ArrayList<>();
-        // roomList.forEach(room -> {
-        // for (int i = 0; i < room.getScreening(); i++) {
-        // screenings.add(CreateCinema.getCinema().getLayoutRoom(room));
-        // }
-        // seatsPosition.add(screenings);
-        // });
-        // }
-        // saveSeatsPosition();
     }
 
 }
