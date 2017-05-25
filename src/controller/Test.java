@@ -268,7 +268,8 @@ public class Test {
         }
 
         // Testing resetPasswords().
-        cont.resetPasswords();
+        cont.reset();
+        assertTrue(testCinema.getFilmList().isEmpty());
         try {
             cont.insertPasswordForOwner(ownerPassword);
             assertEquals(testCinema.getOwnerPassword(), ownerPassword);

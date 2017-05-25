@@ -215,7 +215,8 @@ public interface Controller {
     void insertPasswordForStaff(String password) throws PasswordException;
 
     /**
-     * It resets the passwords of owner and staff using resetPassword() of SetUser.
+     * It resets the passwords of owner and staff using resetPassword() of SetUser and film in the film list using
+     * resetFilm() in FilmController.
      */
-    void resetPasswords();
+    void reset();
 }

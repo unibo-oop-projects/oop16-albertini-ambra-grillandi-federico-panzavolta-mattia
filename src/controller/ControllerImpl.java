@@ -167,7 +167,8 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
-    public void resetPasswords() {
+    public void reset() {
         ownerC.resetPassword();
+        FilmController.resetFilm();
     }
 }

@@ -91,8 +91,11 @@ public final class FilmController {
                         .getName(CreateCinema.getCinema().createFilm(name, length, genre, over14, threeDim))))) {
             throw new NewFilmException();
         }
-
-        CreateCinema.getCinema().buyFilm(newFilm, CreateCinema.getCinema().getBalance());
+        try {
+            CreateCinema.getCinema().buyFilm(newFilm, CreateCinema.getCinema().getBalance());
+        } catch (final IllegalArgumentException e) {
+            throw e;
+        }
         saveFilm(name, length, genre, over14, threeDim, CreateCinema.getCinema().getFilmList().size());
         try {
             setFilmInRoom(roomNumber, CreateCinema.getCinema().getName(newFilm));
@@ -224,6 +227,18 @@ public final class FilmController {
             return filmList;
         } catch (final IOException e) {
             return filmList;
+        }
+    }
+
+    /**
+     * It resets film from the film list.
+     */
+    public static void resetFilm() {
+        CreateCinema.getCinema().getFilmList().removeAll(CreateCinema.getCinema().getFilmList());
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE_F))) {
+            w.flush();
+        } catch (final IOException e) {
+            System.err.println(e.getMessage());
         }
     }
 
