@@ -89,13 +89,14 @@ public class ScreeningControllerImpl implements ScreeningController {
         return seatsPosition.get(pos);
     }
 
-    // private int emptySeats(final Map<Character, List<Boolean>> screening) {
-    // int num = 0;
-    // for (final Map.Entry<Character, List<Boolean>> entry : screening.entrySet()) {
-    // num += entry.getValue().stream().filter(seat -> seat).count();
-    // }
-    // return num;
-    // }
+    @Override
+    public int emptySeats(final Map<Character, List<Boolean>> screening) {
+        int num = 0;
+        for (final Map.Entry<Character, List<Boolean>> entry : screening.entrySet()) {
+            num += entry.getValue().stream().filter(seat -> seat).count();
+        }
+        return num;
+    }
 
     private void setRooms() {
         final List<Room> roomList = CreateCinema.getCinema().getRoomList();

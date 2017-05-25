@@ -151,14 +151,14 @@ public class Test {
         assertEquals(cont.checkDiscount(1, 0, 0), true);
 
         try {
-            pos = cont.searchRoom("Title");
+            pos = cont.searchRoom("Title", 1);
             assertEquals(pos, 0);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
         }
         // Testing the exception.
         try {
-            pos = cont.searchRoom("123");
+            pos = cont.searchRoom("123", 1);
             fail("It had to throw an IllegalArgumentException because this film does not exist");
         } catch (final IllegalArgumentException e) {
             testCinema.getFilmList().forEach(film -> {
@@ -175,7 +175,7 @@ public class Test {
         // Testing checkDiscount().
         assertEquals(cont.checkDiscount(2, 1, 1), true);
         try {
-            pos = cont.searchRoom("Name");
+            pos = cont.searchRoom("Name", 2);
             assertEquals(pos, 2);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
@@ -189,7 +189,7 @@ public class Test {
         // Testing checkDiscount().
         assertEquals(cont.checkDiscount(3, 0, 2), true);
         try {
-            pos = cont.searchRoom("Film");
+            pos = cont.searchRoom("Film", 3);
             assertEquals(pos, 1);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);

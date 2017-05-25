@@ -61,13 +61,16 @@ public class ControllerImpl implements Controller {
     // They call methods of BookingController.
 
     @Override
-    public int searchRoom(final String filmTitle) throws IllegalArgumentException {
+    public int searchRoom(final String filmTitle, final int nTickets) throws IllegalArgumentException {
         try {
             bookingC.searchRoom(filmTitle);
-            final int[] array = CreateCinema.getCinema().getRoomList().stream()
-                    .filter(r -> r.equals(bookingC.getBookedRoom()))
-                    .mapToInt(r -> CreateCinema.getCinema().getRoomList().indexOf(r)).toArray();
-            return array[0];
+            if (nTickets < screeningC.emptySeats(CreateCinema.getCinema().getLayoutRoom(bookingC.getBookedRoom()))) {
+                final int[] array = CreateCinema.getCinema().getRoomList().stream()
+                        .filter(r -> r.equals(bookingC.getBookedRoom()))
+                        .mapToInt(r -> CreateCinema.getCinema().getRoomList().indexOf(r)).toArray();
+                return array[0];
+            }
+            return 0;
         } catch (final IllegalArgumentException e) {
             throw e;
         }

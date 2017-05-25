@@ -17,7 +17,7 @@ public interface ScreeningController {
     /**
      *
      * It sets the position of the seats in the room for all the screenings.
-     * 
+     *
      * @param map
      *            the new map modified after booking seats.
      * @param screening
@@ -65,8 +65,17 @@ public interface ScreeningController {
     // List<List<Integer>> getNSeats();
 
     /**
+     * It returns the number of empty seats in that room for that screening.
+     *
+     * @param screening
+     *            the room map for that screening.
+     * @return the number of empty seats.
+     */
+    int emptySeats(Map<Character, List<Boolean>> screening);
+
+    /**
      * It is used to return at the user the screenings for a specified room.
-     * 
+     *
      * @param pos
      *            the room in which they want to book seats.
      * @return the list of screenings for that room.
