@@ -7,16 +7,16 @@ package model;
  */
 public class BookingImpl implements Booking {
 
-    private static final double STUDENT_DISCOUNT = 2.5;
-    private static final double UNDER14_DISCOUNT = 3;
+    private static final double STUDENT_DISCOUNT = 1/10;
+    private static final double UNDER14_DISCOUNT = 1/5;
+    private static final double ONLINE_PRIZE_INCREMENT = 11/10;
     private static final int MAX_TICKETS = 20;
+    private static final int NO_MORE_SEATS_TO_BOOK = 1;
 
     private Boolean online;
     private final int nTickets;
     private Room room;
     private Film film;
-    private int seatsLeft;
-    private int firstConstructorCall = 0;
 
     /**
      * Builds a new {@link BookingImpl}.
@@ -27,23 +27,25 @@ public class BookingImpl implements Booking {
      *           the room where the film is screened
      *
      */
-    public BookingImpl(final Boolean online, final int nTickets, final Room room) {
-        if (firstConstructorCall == 0) {
-            seatsLeft = room.getSeats();
-            firstConstructorCall++;
-        }
-        this.online = online;
-        if (nTickets > MAX_TICKETS) {
-            final String msg = "The number of ticket is more than the number of seats";
+    public BookingImpl(final Boolean online, final int nTickets, final Room room) throws IllegalArgumentException {
+    	if (room.getSeatsStatus() == NO_MORE_SEATS_TO_BOOK) {
+    		final String msg = "You can't book any more tickets";
             throw new IllegalArgumentException(msg);
-        } else {
-            if (isFull()) {
-                final String msg = "The number of ticket is more than the number of seats";
-                throw new IllegalArgumentException(msg);
-           }
         }
         this.nTickets = nTickets;
-        seatsLeft -= this.nTickets;
+        if (this.nTickets > MAX_TICKETS) {
+            final String msg = "The number of ticket is more than the number of seats";
+            throw new IllegalArgumentException(msg);
+        }
+        if (room.getSeatsLeftToBook() - this.nTickets < 0) {
+            final String msg = "The number of tickets is more than the number of seats";
+            throw new IllegalArgumentException(msg);
+        }
+        if (room.getSeatsLeftToBook() - nTickets == 0) {
+        	room.setSeatsStatus(NO_MORE_SEATS_TO_BOOK);
+        }
+        room.setSeatsLeftToBook(nTickets);
+        this.online = online;
     }
 
     @Override
@@ -63,14 +65,24 @@ public class BookingImpl implements Booking {
 
     @Override
     public double computePrice(final Discount discount, final Balance balance) {
-        final double totalPriceDiscounted = discount.getNumberUnder14() * UNDER14_DISCOUNT + discount.getNumberStudents() * STUDENT_DISCOUNT;
-        final double totalStandardPrice = (this.nTickets - (discount.getNumberUnder14() + discount.getNumberStudents())) * balance.getTicketCost();
-        final double totalPrice = totalPriceDiscounted + totalStandardPrice;
+    	
+        final double totalPriceDiscounted;
+        final double totalStandardPrice;
+        final double totalPrice;
+        if (this.online) {
+        	totalPriceDiscounted = discount.getNumberUnder14() * (balance.getTicketCost() + () 
+        			              (balance.getTicketCost() * UNDER14_DISCOUNT ) + discount.getNumberStudents() * STUDENT_DISCOUNT;
+        	totalStandardPrice = (this.nTickets - (discount.getNumberUnder14() + discount.getNumberStudents())) * balance.getTicketCost();
+        } else {
+        	totalPriceDiscounted = discount.getNumberUnder14() * (balance.getTicketCost() - (balance.getTicketCost()* UNDER14_DISCOUNT )+ discount.getNumberStudents() * STUDENT_DISCOUNT;
+        	totalStandardPrice = (this.nTickets - (discount.getNumberUnder14() + discount.getNumberStudents())) * balance.getTicketCost();
+        }
+        totalPrice = totalPriceDiscounted + totalStandardPrice;
         balance.incBoxOffice(totalPrice);
         return totalPrice;
     }
 
-    private Boolean isFull() {
-        return (seatsLeft <= 0 || seatsLeft - this.nTickets < 0);
+    private Boolean isFull(Room room) {
+        return (room.getSeatsLeftToBook() - this.nTickets < 0);
     }
 }

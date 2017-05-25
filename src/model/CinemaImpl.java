@@ -27,7 +27,7 @@ public class CinemaImpl implements Cinema {
      */
     public CinemaImpl(final int nRooms) {
         if (nRooms < MIN_ROOMS || nRooms > MAX_ROOMS) {
-            final String msg = "The number of rooms inserted is out from the limits; insert a number between 2 and 8";
+            final String msg = "The number of rooms inserted is out from the limits; insert a number between 2 and 8 included";
             throw new IllegalArgumentException(msg);
         }
         this.nRooms = nRooms;
@@ -35,17 +35,25 @@ public class CinemaImpl implements Cinema {
 
     @Override
     public void removeFilm(final Film film) {
-       this.films.remove(this.films.indexOf(film));
+        if (this.films.size() == 0) {
+            final String msg = "There aren't films to remove";
+            throw new IllegalArgumentException(msg);
+        }
+        this.films.remove(this.films.indexOf(film));
     }
 
     @Override
     public void buyFilm(final Film film, final Balance balance) {
-       this.films.add(film);
-       balance.computeBudget(film.getGenre().getPrice());
+        this.films.add(film);
+        balance.computeBudget(film.getGenre().getPrice());
     }
 
     @Override
     public void addRoom(final Room room) {
+        if (this.rooms.size() > getNRooms()) {
+            final String msg = "You can't add any more rooms";
+            throw new IllegalArgumentException(msg);
+        }
         this.rooms.add(room);
     }
 

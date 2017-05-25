@@ -76,4 +76,11 @@ public interface Room {
      */
     String getRoomName();
 
+    void setSeatsLeftToBook(int seatsLeft);
+    
+    int getSeatsLeftToBook();
+    
+    void setSeatsStatus(int status);
+    
+    int getSeatsStatus();
 }

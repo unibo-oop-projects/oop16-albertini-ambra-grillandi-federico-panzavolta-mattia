@@ -33,6 +33,8 @@ public class RoomImpl implements Room {
     private int seatsForRow;
     private Film filmScreenedInThisRoom;
     private Map<Character, List<Boolean>> seatsDispositionMap;
+    private int seatsLeft;
+    private int seatsStatus;
 
     /**
      * Builds a new {@link RoomImpl}.
@@ -99,6 +101,10 @@ public class RoomImpl implements Room {
 
     @Override
     public int setScreening(final int filmLength) {
+        if (this.nScreenings != 0) {
+            final String msg = "You have just setted the number of times this film is screened";
+            throw new IllegalArgumentException(msg);
+        }
         if (filmLength > FILM_LENGHT_FOR_ONE_MORE_SCREENING) {
             this.nScreenings = TWO_PROJECTIONS;
             return this.nScreenings;
@@ -137,5 +143,24 @@ public class RoomImpl implements Room {
     @Override
     public String getRoomName() {
         return roomName;
+    }
+    
+    public void setSeatsLeftToBook(final int nTickets) {
+    	if (this.seatsLeft == 0) {
+    		this.seatsLeft = getSeats();
+    	}
+    	this.seatsLeft -= nTickets;
+    }
+    
+    public int getSeatsLeftToBook() {
+    	return this.seatsLeft;
+    }
+    
+    public void setSeatsStatus(final int status) {
+    	this.seatsStatus = status;
+    }
+    
+    public int getSeatsStatus() {
+    	return this.seatsStatus;
     }
 }
