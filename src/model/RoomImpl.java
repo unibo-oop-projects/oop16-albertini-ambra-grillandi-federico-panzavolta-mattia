@@ -92,7 +92,7 @@ public class RoomImpl implements Room {
     public void setFilm(final Film film) {
         if (this.filmScreenedInThisRoom == null) {
              this.filmScreenedInThisRoom = film;
-             this.nScreenings = setScreening(film.getLenght());
+             this.nScreenings = setScreening(film.getLength());
         } else {
              final String msg = "You can't add any more films in this romm";
              throw new IllegalArgumentException(msg);

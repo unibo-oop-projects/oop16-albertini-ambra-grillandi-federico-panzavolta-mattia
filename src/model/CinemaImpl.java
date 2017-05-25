@@ -45,7 +45,7 @@ public class CinemaImpl implements Cinema {
     @Override
     public void buyFilm(final Film film, final Balance balance) {
         this.films.add(film);
-        balance.computeBudget(film.getGenre().getPrice());
+        balance.incExpense(film.getGenre());
     }
 
     @Override

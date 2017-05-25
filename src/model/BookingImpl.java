@@ -7,13 +7,13 @@ package model;
  */
 public class BookingImpl implements Booking {
 
-    private static final double STUDENT_DISCOUNT = 1/10;
-    private static final double UNDER14_DISCOUNT = 1/5;
-    private static final double ONLINE_PRIZE_INCREMENT = 11/10;
+    private static final double STUDENT_DISCOUNT = 1 / 10;
+    private static final double UNDER14_DISCOUNT = 1 / 5;
+    private static final double ONLINE_PRIZE_INCREMENT = 6 / 5;
     private static final int MAX_TICKETS = 20;
     private static final int NO_MORE_SEATS_TO_BOOK = 1;
 
-    private Boolean online;
+    private final Boolean online;
     private final int nTickets;
     private Room room;
     private Film film;
@@ -65,17 +65,22 @@ public class BookingImpl implements Booking {
 
     @Override
     public double computePrice(final Discount discount, final Balance balance) {
-    	
+
         final double totalPriceDiscounted;
         final double totalStandardPrice;
         final double totalPrice;
+        final double priceIncremented;
         if (this.online) {
-        	totalPriceDiscounted = discount.getNumberUnder14() * (balance.getTicketCost() + () 
-        			              (balance.getTicketCost() * UNDER14_DISCOUNT ) + discount.getNumberStudents() * STUDENT_DISCOUNT;
-        	totalStandardPrice = (this.nTickets - (discount.getNumberUnder14() + discount.getNumberStudents())) * balance.getTicketCost();
+        	priceIncremented = balance.getTicketCost() + balance.getTicketCost() * ONLINE_PRIZE_INCREMENT;
+        	totalPriceDiscounted = discount.getNumberUnder14() * (priceIncremented - (priceIncremented * UNDER14_DISCOUNT))
+        			               + discount.getNumberStudents() * (priceIncremented - (priceIncremented * STUDENT_DISCOUNT));
+        	totalStandardPrice = (this.nTickets - (discount.getNumberUnder14() + discount.getNumberStudents())) * priceIncremented;
         } else {
-        	totalPriceDiscounted = discount.getNumberUnder14() * (balance.getTicketCost() - (balance.getTicketCost()* UNDER14_DISCOUNT )+ discount.getNumberStudents() * STUDENT_DISCOUNT;
-        	totalStandardPrice = (this.nTickets - (discount.getNumberUnder14() + discount.getNumberStudents())) * balance.getTicketCost();
+        	totalPriceDiscounted = discount.getNumberUnder14() * (balance.getTicketCost() - (balance.getTicketCost() 
+        			               * UNDER14_DISCOUNT)) + discount.getNumberStudents() * (balance.getTicketCost()
+        			               - (balance.getTicketCost() * STUDENT_DISCOUNT));
+        	totalStandardPrice = (this.nTickets - (discount.getNumberUnder14() + discount.getNumberStudents()))
+        			             * balance.getTicketCost();
         }
         totalPrice = totalPriceDiscounted + totalStandardPrice;
         balance.incBoxOffice(totalPrice);

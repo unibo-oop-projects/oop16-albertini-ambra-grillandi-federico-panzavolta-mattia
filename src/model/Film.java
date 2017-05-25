@@ -21,7 +21,7 @@ public interface Film {
      * 
      * @return the length of this film
      */
-    int getLenght();
+    int getLength();
 
      /**
      * Return the film's genre.

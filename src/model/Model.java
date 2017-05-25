@@ -91,7 +91,7 @@ public interface Model {
      *
      *  add a film in the list.
      */
-    void buyFilm(Film film, Balance b);
+    void buyFilm(Film film);
 
    /**
      *  Set the film in the room.
@@ -108,6 +108,13 @@ public interface Model {
      */
     String getName(Film filmM);
 
+    int getLength(Film filmM);
+    
+    Genre getGenre(Film filmM);
+    
+    Boolean isOver14(Film filmM);
+    
+    Boolean is3D(Film filmM);
     /**
      * Return the number of film screened.
      * 
@@ -148,4 +155,5 @@ public interface Model {
     String getRoomName(Room room);
     
     int getSeats(Room room);
+    
 }
