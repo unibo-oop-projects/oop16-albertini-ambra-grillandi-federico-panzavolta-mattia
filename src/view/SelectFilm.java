@@ -4,7 +4,6 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.BorderFactory;
@@ -16,27 +15,27 @@ import javax.swing.JPanel;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
-import controller.ControllerImpl;
-
 /**
  * The view for the selection of movie to watch.
  */
 public class SelectFilm extends JFrame {
 
     private static final long serialVersionUID = 1273760231184206216L;
-    private static final double WIDTH_PERC = 0.3;
+
     private static final double HEIGHT_PERC = 0.15;
+    private static final double WIDTH_PERC = 0.3;
     private static final String TEXT = "Select the movie you want to see";
     private static final String TEXT_DIALOG = "There aren't enough free seats for the selected movie,"
             + " please choose another one";
     private static final String TITLE = "Select Movie";
 
-    private String selectedFilm;
-
-    private final ViewImpl view = new ViewImpl();
     private final JPanel panel = new JPanel();
-    private JComboBox<String> cbox;
+    private final JButton mainMenu = new JButton("Main Menu'");
     private final JButton submit = new JButton("submit");
+    private final ViewImpl view = new ViewImpl();
+
+    private JComboBox<String> cbox;
+    private String selectedFilm;
 
     /**
      * Build a new GUI for choose the movie to watch.
@@ -61,6 +60,7 @@ public class SelectFilm extends JFrame {
         this.insertFilmList();
         this.panel.add(this.cbox);
         this.panel.add(this.submit);
+        this.panel.add(this.mainMenu);
 
         //Add actionListener to submit button
         this.submit.addActionListener(e -> {
@@ -70,17 +70,23 @@ public class SelectFilm extends JFrame {
                 this.setVisible(false);
                 this.view.selectSeatsInRoom(selectedRoom, nTickets);
             } else {
+                //If selectedRoom is less then 0, show a message dialog
                 JOptionPane.showMessageDialog(this, TEXT_DIALOG, TITLE, JOptionPane.DEFAULT_OPTION);
-                //Di che deve selezionare un nuovo film, aggiungi bottone menù principale
             }
+        });
+
+        //Add actionListener to mainMenu button
+        this.mainMenu.addActionListener(e -> {
+            this.setVisible(false);
+            this.view.startingView();
         });
 
         //Fix last setting
         this.submit.setEnabled(false);
         this.setTitle(TITLE);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-        this.setLocationRelativeTo(null);
         this.getContentPane().add(this.panel);
+        this.setLocationRelativeTo(null);
         this.setVisible(true);
     }
 
@@ -89,13 +95,13 @@ public class SelectFilm extends JFrame {
      */
     private void insertFilmList() {
         //Insert the films' title in JComboBox
-        //final List<String> film = ViewImpl.getController().getTitlesList();
-        final List<String> film = new ArrayList<>();
+        final List<String> film = ViewImpl.getController().getTitlesList();
+        /*final List<String> film = new ArrayList<>();
         film.add(0, "Avatar");
         film.add(1, "BoxOffice");
         film.add(2, "Rocky");
         film.add(3, "Rambo");
-        film.add(4, "Ava Addams: The Story");
+        film.add(4, "Ava Addams: The Story");*/
         final String[] jb = new String[film.size()];
 
         for (int i = 0; i < film.size(); i++) {
@@ -113,9 +119,5 @@ public class SelectFilm extends JFrame {
         //Set Background color and selectedItem for cbox
         this.cbox.setBackground(Color.WHITE);
         this.cbox.setSelectedItem(null);
-    }
-
-    public static void main(final String... args) {
-        new SelectFilm(5);
     }
 }
