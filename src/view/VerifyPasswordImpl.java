@@ -90,7 +90,7 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
                 try {
                     controller.insertPasswordForOwner(new String(password.getPassword()));
                     setVisible(false);
-                    view.roomManagement();
+                    view.ownerMenu();
                 } catch (PasswordException e1) {
                     passwordWrong();
                 }

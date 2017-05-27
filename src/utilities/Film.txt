@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 FILM1:
 TITLE: Title
@@ -17,3 +18,41 @@ LENGTH: 120
 GENRE: HORROR
 OVER 14: true
 3D: false
+=======
+FILM1:
+TITLE: Rambo
+LENGTH: 124
+GENRE: ACTION
+OVER 14: false
+3D: false
+FILM2:
+TITLE: Rocky 7
+LENGTH: 124
+GENRE: ACTION
+OVER 14: false
+3D: true
+FILM1:
+TITLE: Juventus: The Story
+LENGTH: 120
+GENRE: HISTORICAL
+OVER 14: false
+3D: false
+FILM2:
+TITLE: Rocky
+LENGTH: 123
+GENRE: ACTION
+OVER 14: false
+3D: false
+FILM1:
+TITLE: Ciao
+LENGTH: 123
+GENRE: ADVENTURE
+OVER 14: true
+3D: true
+FILM2:
+TITLE: ehi
+LENGTH: 123
+GENRE: COMEDY
+OVER 14: true
+3D: false
+>>>>>>> 228b7672f4c1fbb9ef2aaf816889e594efe8afbb
