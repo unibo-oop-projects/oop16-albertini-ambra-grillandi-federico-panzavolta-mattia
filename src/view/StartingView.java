@@ -12,26 +12,24 @@ import javax.swing.JPanel;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
-import controller.ControllerImpl;
-
 /**
  * The View launched at the start of application.
  */
 public class StartingView extends JFrame {
 
     private static final long serialVersionUID = 5122287437018348209L;
-    private static final double WIDTH_PERC = 0.5;
-    private static final double HEIGHT_PERC = 0.3;
+
+    private static final double HEIGHT_PERC = 0.15;
+    private static final double WIDTH_PERC = 0.3;
+    private static final int TEXT_DIMENSION = 14;
     private static final String TEXT = "Who you are? Owner, Staff or Client?";
     private static final String TITLE = "Role";
-    private static final int TEXT_DIMENSION = 14;
 
-    private final ViewImpl view = new ViewImpl();
-    private final JPanel panel = new JPanel();
-
+    private final JButton client = new JButton("Client");
     private final JButton owner = new JButton("Owner");
     private final JButton staff = new JButton("Staff");
-    private final JButton client = new JButton("Client");
+    private final JPanel panel = new JPanel();
+    private final ViewImpl view = new ViewImpl();
 
     /**
      * Builds a new GUI.
@@ -85,8 +83,8 @@ public class StartingView extends JFrame {
         //Fix last setting
         this.setTitle(TITLE);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-        this.setLocationRelativeTo(null);
         this.getContentPane().add(this.panel);
+        this.setLocationRelativeTo(null);
         this.setVisible(true);
 
         //Set owner's password only if he doesn't have it
@@ -97,9 +95,5 @@ public class StartingView extends JFrame {
         if (!ViewImpl.getController().checkStaffPassword()) {
             this.view.setStaffPassword();
         }
-    }
-
-    public static void main(final String... args) {
-        new StartingView();
     }
 }
