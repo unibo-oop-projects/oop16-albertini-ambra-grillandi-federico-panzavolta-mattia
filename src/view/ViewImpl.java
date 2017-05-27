@@ -1,14 +1,25 @@
 package view;
 
+import controller.Controller;
+import controller.ControllerImpl;
+
 /**
  * This is an implementation of the interface View.
  */
 public class ViewImpl implements View {
 
+    private static final Controller CONTROLLER = new ControllerImpl();
 
     @Override
     public void cinemaBalance() {
         new CinemaBalance();
+    }
+
+    /**
+     * @return the controller to use in every view class.
+     */
+    public static Controller getController() {
+        return CONTROLLER;
     }
 
     @Override

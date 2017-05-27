@@ -26,7 +26,6 @@ public class StartingView extends JFrame {
     private static final String TITLE = "Role";
     private static final int TEXT_DIMENSION = 14;
 
-    private final ControllerImpl controller = new ControllerImpl();
     private final ViewImpl view = new ViewImpl();
     private final JPanel panel = new JPanel();
 
@@ -91,11 +90,11 @@ public class StartingView extends JFrame {
         this.setVisible(true);
 
         //Set owner's password only if he doesn't have it
-        if (!controller.getOwnerC().checkPassword()) {
+        if (!ViewImpl.getController().getOwnerC().checkPassword()) {
             this.view.setOwnerPassword();
         }
         //Set staff's password only if he doesn't have it
-        if (!controller.getStaffC().checkPassword()) {
+        if (!ViewImpl.getController().getStaffC().checkPassword()) {
             this.view.setStaffPassword();
         }
     }
