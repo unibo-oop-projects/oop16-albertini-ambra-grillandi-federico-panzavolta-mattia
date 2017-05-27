@@ -12,26 +12,24 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 
-import controller.ControllerImpl;
 import controller.PasswordException;
+
 /**
  * The class to verify passwords.
  */
 public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
 
     private static final long serialVersionUID = 6142786591543372289L;
-    private static final int ROWS = 1;
+
     private static final int COLS = 3;
+    private static final int ROWS = 1;
     private static final String TITLE = "Enter the correct password";
 
-    private final ControllerImpl controller = new ControllerImpl();
-    private final ViewImpl view = new ViewImpl();
-    private final JLabel text = new JLabel("Insert the correct password:");
-
-    private final JPasswordField password = new JPasswordField(15);
-    private final JLabel passwordError = new JLabel("Invalid Imput");
-
     private final JButton submit = new JButton("Submit");
+    private final JLabel text = new JLabel("Insert the correct password:");
+    private final JLabel passwordError = new JLabel("Invalid Imput");
+    private final JPasswordField password = new JPasswordField(15);
+    private final ViewImpl view = new ViewImpl();
 
     /**
      * Build the standard GUI to verify passwords.
@@ -68,9 +66,9 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
         centralPanel.setLayout(new GridLayout(ROWS, COLS));
 
         //Add component to panel
-        centralPanel.add(text);
-        centralPanel.add(password);
-        centralPanel.add(passwordError);
+        centralPanel.add(this.text);
+        centralPanel.add(this.password);
+        centralPanel.add(this.passwordError);
 
         //Set passwordError's setting
         this.passwordError.setForeground(Color.RED);
@@ -88,7 +86,7 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 try {
-                    controller.insertPasswordForOwner(new String(password.getPassword()));
+                    ViewImpl.getController().insertPasswordForOwner(new String(password.getPassword()));
                     setVisible(false);
                     view.ownerMenu();
                 } catch (PasswordException e1) {
@@ -109,7 +107,7 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 try {
-                    controller.insertPasswordForStaff(new String(password.getPassword()));
+                    ViewImpl.getController().insertPasswordForStaff(new String(password.getPassword()));
                     setVisible(false);
                     view.setDiscount(false);
                 } catch (PasswordException e1) {
