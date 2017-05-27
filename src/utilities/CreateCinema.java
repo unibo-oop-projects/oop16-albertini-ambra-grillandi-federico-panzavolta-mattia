@@ -1,5 +1,6 @@
 package utilities;
 
+import model.Model;
 import model.ModelImpl;
 
 /**
@@ -31,7 +32,7 @@ public final class CreateCinema {
     private static final int N_ROOMS = 4;
     private static final int SEATS = 150;
     private static final double TICKET_PRICE = 6.0;
-    private static ModelImpl modelCinema = new ModelImpl(N_ROOMS, TICKET_PRICE);
+    private static Model modelCinema = new ModelImpl(N_ROOMS, TICKET_PRICE);
 
     private CreateCinema() {
     }
@@ -39,7 +40,7 @@ public final class CreateCinema {
     /**
      * @return the model of the cinema.
      */
-    public static ModelImpl getCinema() {
+    public static Model getCinema() {
         return modelCinema;
     }
 

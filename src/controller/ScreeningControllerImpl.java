@@ -40,7 +40,7 @@ public class ScreeningControllerImpl implements ScreeningController {
     @Override
     public void setSeatsPosition(final Map<Character, List<Boolean>> map, final int screening, final int room) {
         seatsPosition.get(room).set(screening, map);
-        CreateCinema.getCinema().setLayoutRoom(map, CreateCinema.getCinema().getRoomList().get(room));
+        // CreateCinema.getCinema().setLayoutRoom(map, CreateCinema.getCinema().getRoomList().get(room));
 
     }
 
@@ -103,7 +103,7 @@ public class ScreeningControllerImpl implements ScreeningController {
         final List<Map<Character, List<Boolean>>> screenings = new ArrayList<>();
         roomList.forEach(room -> {
             for (int i = 0; i < room.getScreening(); i++) {
-                screenings.add(CreateCinema.getCinema().getLayoutRoom(room));
+                // screenings.add(CreateCinema.getCinema().getLayoutRoom(room));
             }
             seatsPosition.add(screenings);
         });

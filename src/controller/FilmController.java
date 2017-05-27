@@ -92,7 +92,7 @@ public final class FilmController {
             throw new NewFilmException();
         }
         try {
-            CreateCinema.getCinema().buyFilm(newFilm, CreateCinema.getCinema().getBalance());
+            CreateCinema.getCinema().buyFilm(newFilm);
         } catch (final IllegalArgumentException e) {
             throw e;
         }
