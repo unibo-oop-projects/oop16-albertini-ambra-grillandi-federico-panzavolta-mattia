@@ -9,7 +9,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -24,29 +23,27 @@ import javax.swing.JRadioButton;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
-import controller.ControllerImpl;
-
 /**
  * The GUI to choose seats to sit.
  */
 public class SelectSeatsInRoom extends JFrame {
 
     private static final long serialVersionUID = 7378179324290462602L;
+
     private static final double WIDTH_PERC = 0.5;
     private static final double HEIGHT_PERC = 0.5;
-    private static final String NORTHERN_TEXT = "Select the projection you like";
     private static final String CENTRAL_TEXT = "Select the seats you want, "
             + "ONCE YOU SELECT ONE, YOU CAN'T CHANGE THE PROJECTION ANYMORE";
+    private static final String NORTHERN_TEXT = "Select the projection you like";
     private static final String TITLE = "Select Seats";
 
-    private int selectedProjection;
     private final int selectedRoom;
-    private int nTickets;
-    private final List<JRadioButton> list = new ArrayList<>();
-
-    private final ControllerImpl controller = new ControllerImpl();
-    private final ViewImpl view = new ViewImpl();
     private final JPanel panel = new JPanel();
+    private final List<JRadioButton> list = new ArrayList<>();
+    private final ViewImpl view = new ViewImpl();
+
+    private int selectedProjection;
+    private int nTickets;
 
     /**
      * The constructor of class to select the seats for watching the film.
@@ -79,8 +76,8 @@ public class SelectSeatsInRoom extends JFrame {
         //Fix last setting
         this.setTitle(TITLE);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-        this.setLocationRelativeTo(null);
         this.getContentPane().add(this.panel);
+        this.setLocationRelativeTo(null);
         this.setVisible(true);
     }
 
@@ -91,9 +88,10 @@ public class SelectSeatsInRoom extends JFrame {
         //Create the central panel
         final JPanel centralPanel = new JPanel();
 
-        /*final List<Map<Character, List<Boolean>>> selectedProjection =
-                this.controller.getScreeningListForRoom(this.selectedRoom);*/
-        final Map<Character, List<Boolean>> selectedProjection =  new HashMap<>();
+        final List<Map<Character, List<Boolean>>> selectedProjection =
+                ViewImpl.getController().getScreeningListForRoom(this.selectedRoom);
+        /*final List<Map<Character, List<Boolean>>> selectedProjection = new ArrayList<>();
+        final Map<Character, List<Boolean>> selectedProjection1 =  new HashMap<>();
         final List<Boolean> bool = new ArrayList<>();
         bool.add(true);
         bool.add(false);
@@ -105,14 +103,16 @@ public class SelectSeatsInRoom extends JFrame {
         bool.add(false);
         bool.add(true);
         bool.add(false);
-        selectedProjection.put('A', bool);
-        selectedProjection.put('B', bool);
-        selectedProjection.put('C', bool);
-        selectedProjection.put('D', bool);
+        selectedProjection1.put('A', bool);
+        selectedProjection1.put('B', bool);
+        selectedProjection1.put('C', bool);
+        selectedProjection1.put('D', bool);
+        selectedProjection.add(selectedProjection1);
+        selectedProjection.add(selectedProjection1);*/
 
         //Set the dimension of GridLayout
-        final int x = selectedProjection.size();
-        final int y = selectedProjection.get(selectedProjection.keySet().iterator().next()).size();
+        final int x = selectedProjection.get(this.selectedProjection).size();
+        final int y = selectedProjection.get(this.selectedProjection).values().iterator().next().size();
 
         //Set layout and background color for the panel
         centralPanel.setLayout(new GridLayout(x, y));
@@ -124,7 +124,8 @@ public class SelectSeatsInRoom extends JFrame {
         centralPanel.setBorder(b2);
 
         //Insert one button for each seats in the room
-        for (final Map.Entry<Character, List<Boolean>> entry : selectedProjection.entrySet()) {
+        for (final Map.Entry<Character, List<Boolean>> entry : selectedProjection.get(this.selectedProjection)
+                .entrySet()) {
             final String fila = new String("F" + entry.getKey());
             for (int i = 0; i < y; i++) {
 
@@ -185,7 +186,7 @@ public class SelectSeatsInRoom extends JFrame {
         northPanel.setBackground(Color.WHITE);
 
         //Insert one button for each projection in panel
-        final int numProjections = /*this.controller.getScreeningList().get(this.selectedRoom)*/2;
+        final int numProjections = ViewImpl.getController().getScreeningList().get(this.selectedRoom);
         final ButtonGroup bg = new ButtonGroup();
         for (int i = 0; i < numProjections; i++) {
             //Set text and name for JButton
@@ -213,8 +214,8 @@ public class SelectSeatsInRoom extends JFrame {
     private final class CheckUp extends JDialog {
 
         private static final long serialVersionUID = 8297385410397788874L;
-        private static final String TITLE = "Check Up";
         private static final String TEXT = "You have selected your seats for the projection, do you wanna comfirm?";
+        private static final String TITLE = "Check Up";
 
         /**
          * This is the constructor of the class CheckUp.
@@ -231,9 +232,5 @@ public class SelectSeatsInRoom extends JFrame {
                 view.startingView();
             }
         }
-    }
-
-    public static void main(String[] args) {
-        new SelectSeatsInRoom(0, 1);
     }
 }
