@@ -66,7 +66,10 @@ public class BookingImpl implements Booking {
 
     @Override
     public double computePrice(final Discount discount, final Balance balance) {
-
+        if (this.nTickets < discount.getNumberUnder14() + discount.getNumberStudents()) {
+            final String msg = "The discounted tickets are more than the booked tickets";
+            throw new IllegalArgumentException(msg);
+        }
         final double totalPriceDiscounted;
         final double totalStandardPrice;
         final double totalPrice;

@@ -3,6 +3,9 @@ package model;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.junit.Test;
 
 import utilities.Genre;
@@ -12,7 +15,7 @@ public class TestModel {
 	@Test
     public void testmodel() {
 
-		Model m = new ModelImpl(2, 100.5);
+        final Model m = new ModelImpl(2, 100.5);
         //Test for Film
         final Film f1 = new FilmImpl("Avatar", 100, Genre.ACTION, false, false);
         final Film f2 = new FilmImpl("", 242424, Genre.ANIMATION, false, true);
@@ -44,24 +47,38 @@ public class TestModel {
 
         assertEquals(m.getOwnerPassword(), "lol");
         assertEquals(m.getStaffPassword(), "rqrq");
-        
+
         //Test for Balance
-        
+
         m.buyFilm(f1);
         m.buyFilm(f3);
         assertEquals(m.getBudget(), 9800, 0.0);
+        List<Film> filmList = new ArrayList<>();
+        filmList.add(f1);
+        filmList.add(f3);
+        assertEquals(m.getFilmList(), filmList);
         
         m.addRoom(r3);
         m.addRoom(r4);
-        m.getRoomList();
+        List<Room> roomList = new ArrayList<>();
+        roomList.add(r3);
+        roomList.add(r4);
+        assertEquals(m.getRoomList(), roomList);
+        
+        m.addRoom(r1);
         
         m.removeFilm(f1);
-        assertEquals()
+        filmList.remove(f1);
+        assertEquals(m.getFilmList(), filmList);
         m.removeFilm(f2);
         
         
         //Test for Booking
 
+        final Discount d1 = new DiscountImpl(4, 5);
+        final Booking bo1 = new BookingImpl(true, 15, r1);
+        
+        assertEquals(m.computePrice(bo1, d1, m.getBalance()), 0, 0.0);
     }
 
 }
