@@ -7,21 +7,17 @@ import java.awt.Toolkit;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 
-import controller.ControllerImpl;
-
 /**
  *This is the GUI for view the cinema's balance.
  */
 public class CinemaBalance extends JDialog {
 
     private static final long serialVersionUID = -2585360265374396684L;
-    private static final double WIDTH_PERC = 0.3;
+    private static final double WIDTH_PERC = 0.5;
     private static final double HEIGHT_PERC = 0.15;
     private static final String TITLE = "Cinema Balance";
     private static final int ROWS = 1;
     private static final int COLS = 3;
-
-    private final ControllerImpl controller = new ControllerImpl();
 
     private Double balance;
     private Double boxOffice;
@@ -46,7 +42,6 @@ public class CinemaBalance extends JDialog {
 
         //Fix Setting of this JDialog
         this.setTitle(TITLE);
-        this.setModalityType(JDialog.DEFAULT_MODALITY_TYPE);
         this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         this.setLocationRelativeTo(null);
         this.setVisible(true);
@@ -56,12 +51,8 @@ public class CinemaBalance extends JDialog {
      * This method set the value of balance variables.
      */
     private void setBalanceVariable() {
-        this.balance = this.controller.totBalance();
-        this.boxOffice = this.controller.cinemaBoxOffice();
-        this.cinemaExpanse = this.controller.cinemaExpense();
-    }
-
-    public static void main(String[] args) {
-        new CinemaBalance();
+        this.balance = ViewImpl.getController().totBalance();
+        this.boxOffice = ViewImpl.getController().cinemaBoxOffice();
+        this.cinemaExpanse = ViewImpl.getController().cinemaExpense();
     }
 }
