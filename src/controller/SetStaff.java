@@ -1,11 +1,10 @@
 package controller;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -42,8 +41,8 @@ public class SetStaff extends SetUserImpl {
     @Override
     protected void savePassword() {
         final String text = STAFF_STR + getPassword();
-        try {
-            Files.write(Paths.get(CreateCinema.FILE_O), text.getBytes(), StandardOpenOption.APPEND);
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE_O, true))) {
+            w.write(text);
         } catch (final IOException e) {
             System.err.println("ERRORE " + e.getMessage());
         }
@@ -53,7 +52,7 @@ public class SetStaff extends SetUserImpl {
     protected String readPassword() {
         try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE_O))) {
             final List<String> list = new ArrayList<>(
-                    Arrays.asList(r.lines().filter(l -> l.equals("STAFF: *")).toArray(String[]::new)));
+                    Arrays.asList(r.lines().filter(l -> l.contains(STAFF_STR)).toArray(String[]::new)));
             if (list.size() != 0) {
                 return list.get(0).substring(STAFF_STR.length());
             }

@@ -194,8 +194,23 @@ public interface Controller {
     List<Map<Character, List<Boolean>>> getScreeningListForRoom(int pos);
 
     // These methods use methods of SetUserImpl.
+
     /**
-     * It sets the owner's password using insertPassword of SetOwner.
+     * It checks owner's password using checkPassword() of setUserImpl.
+     *
+     * @return true if the owner has a password, false it is null.
+     */
+    boolean checkOwnerPassword();
+
+    /**
+     * It checks staff's password using checkPassword() of setUserImpl.
+     *
+     * @return true if the staff has a password, false it is null.
+     */
+    boolean checkStaffPassword();
+
+    /**
+     * It sets the owner's password using insertPassword() of SetOwner.
      *
      * @param password
      *            the password of the owner.

@@ -5,9 +5,6 @@ import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 
 import utilities.CreateCinema;
 
@@ -52,10 +49,9 @@ public class SetOwner extends SetUserImpl {
     @Override
     protected String readPassword() {
         try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE_O))) {
-            final List<String> list = new ArrayList<>(
-                    Arrays.asList(r.lines().filter(l -> l.equals("OWNER: *")).toArray(String[]::new)));
-            if (list.size() != 0) {
-                return list.get(0).substring(OWNER_STR.length());
+            final String[] list = r.lines().filter(l -> l.contains(OWNER_STR)).toArray(String[]::new);
+            if (list.length != 0) {
+                return list[0].substring(OWNER_STR.length());
             }
         } catch (final Exception e) {
             return null;

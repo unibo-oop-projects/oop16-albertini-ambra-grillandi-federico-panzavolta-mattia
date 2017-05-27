@@ -229,6 +229,8 @@ public class Test {
         String ownerPassword = new String("Password");
         String staffPassword = new String("Staff");
         // Correct passwords
+        assertFalse(cont.checkOwnerPassword());
+        assertFalse(cont.checkStaffPassword());
         try {
             cont.insertPasswordForOwner(ownerPassword);
             assertEquals(testCinema.getOwnerPassword(), ownerPassword);
@@ -246,6 +248,8 @@ public class Test {
         ownerPassword = "123";
         staffPassword = "123";
         assertFalse(testCinema.getOwnerPassword() == null);
+        assertTrue(cont.checkOwnerPassword());
+        assertTrue(cont.checkStaffPassword());
 
         // Wrong password
         try {
@@ -265,6 +269,8 @@ public class Test {
         // Testing resetPasswords().
         cont.reset();
         assertTrue(testCinema.getFilmList().isEmpty());
+        assertFalse(cont.checkOwnerPassword());
+        assertFalse(cont.checkStaffPassword());
         try {
             cont.insertPasswordForOwner(ownerPassword);
             assertEquals(testCinema.getOwnerPassword(), ownerPassword);
@@ -278,5 +284,6 @@ public class Test {
         } catch (final PasswordException e) {
             fail("It throws a PasswordException but staff's password is correct");
         }
+        // cont.reset();
     }
 }

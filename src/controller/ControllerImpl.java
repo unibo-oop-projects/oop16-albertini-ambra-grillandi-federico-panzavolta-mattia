@@ -69,7 +69,7 @@ public class ControllerImpl implements Controller {
         // .mapToInt(r -> CreateCinema.getCinema().getRoomList().indexOf(r)).toArray();
         // return array[0];
         // }
-        return 0;
+        return -1;
         // } catch (final IllegalArgumentException e) {
         // throw e;
         // }
@@ -154,6 +154,16 @@ public class ControllerImpl implements Controller {
     }
 
     // They use methods of SetUserImpl.
+
+    @Override
+    public boolean checkOwnerPassword() {
+        return ownerC.checkPassword();
+    }
+
+    @Override
+    public boolean checkStaffPassword() {
+        return staffC.checkPassword();
+    }
 
     @Override
     public void insertPasswordForOwner(final String password) throws PasswordException {
