@@ -42,8 +42,8 @@ public class SelectSeatsInRoom extends JFrame {
     private final List<JRadioButton> list = new ArrayList<>();
     private final ViewImpl view = new ViewImpl();
 
-    private int selectedProjection;
     private int nTickets;
+    private int selectedProjection;
 
     /**
      * The constructor of class to select the seats for watching the film.

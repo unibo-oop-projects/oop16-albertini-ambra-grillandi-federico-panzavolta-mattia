@@ -29,9 +29,9 @@ public class SelectFilm extends JFrame {
             + " please choose another one";
     private static final String TITLE = "Select Movie";
 
-    private final JPanel panel = new JPanel();
     private final JButton mainMenu = new JButton("Main Menu'");
     private final JButton submit = new JButton("submit");
+    private final JPanel panel = new JPanel();
     private final ViewImpl view = new ViewImpl();
 
     private JComboBox<String> cbox;
