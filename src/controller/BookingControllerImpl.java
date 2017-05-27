@@ -26,19 +26,17 @@ public class BookingControllerImpl implements BookingController {
             throw new IllegalArgumentException();
         }
 
-        // System.out.println(CreateCinema.getCinema().getName(CreateCinema.getCinema().getFilmScreened(bookedRoom)));
-        // if (bookedRoom == null) {
-        // throw new IllegalArgumentException();
-        // }
     }
 
     @Override
     public double setBooking(final boolean isOnline, final int nTickets, final Discount dis) {
         // Creation of the booking.
         try {
+            System.out.println(bookedRoom.getSeatsLeftToBook() + ", " + bookedRoom.getSeats());
             final Booking booking = CreateCinema.getCinema().createBooking(isOnline, nTickets, bookedRoom);
             return CreateCinema.getCinema().computePrice(booking, dis, CreateCinema.getCinema().getBalance());
         } catch (final Exception e) {
+            System.out.println(e.getMessage());
             return 0.0;
         }
     }

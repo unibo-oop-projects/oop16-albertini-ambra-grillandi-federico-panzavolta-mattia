@@ -1,7 +1,5 @@
 package view;
 
-import controller.Controller;
-
 /**
  * This is the View interface.
  */

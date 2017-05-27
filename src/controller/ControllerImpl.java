@@ -5,6 +5,7 @@ import java.util.Map;
 
 import model.Film;
 import model.Room;
+import utilities.CreateCinema;
 import utilities.Genre;
 
 /**
@@ -61,18 +62,18 @@ public class ControllerImpl implements Controller {
 
     @Override
     public int searchRoom(final String filmTitle, final int nTickets) throws IllegalArgumentException {
-        // try {
-        // bookingC.searchRoom(filmTitle);
-        // if (nTickets < screeningC.emptySeats(CreateCinema.getCinema().getLayoutRoom(bookingC.getBookedRoom()))) {
-        // final int[] array = CreateCinema.getCinema().getRoomList().stream()
-        // .filter(r -> r.equals(bookingC.getBookedRoom()))
-        // .mapToInt(r -> CreateCinema.getCinema().getRoomList().indexOf(r)).toArray();
-        // return array[0];
-        // }
-        return -1;
-        // } catch (final IllegalArgumentException e) {
-        // throw e;
-        // }
+        try {
+            bookingC.searchRoom(filmTitle);
+            if (nTickets < screeningC.emptySeats(CreateCinema.getCinema().getLayoutRoom(bookingC.getBookedRoom()))) {
+                final int[] array = CreateCinema.getCinema().getRoomList().stream()
+                        .filter(r -> r.equals(bookingC.getBookedRoom()))
+                        .mapToInt(r -> CreateCinema.getCinema().getRoomList().indexOf(r)).toArray();
+                return array[0];
+            }
+            return -1;
+        } catch (final IllegalArgumentException e) {
+            throw e;
+        }
     }
 
     @Override
