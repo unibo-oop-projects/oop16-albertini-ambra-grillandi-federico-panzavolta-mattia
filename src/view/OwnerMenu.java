@@ -17,17 +17,17 @@ import javax.swing.border.TitledBorder;
 public class OwnerMenu extends JFrame {
 
     private static final long serialVersionUID = 2266624406058379531L;
-    private static final double WIDTH_PERC = 0.3;
+
     private static final double HEIGHT_PERC = 0.15;
-    private static final String TITLE = "Owner Menu";
+    private static final double WIDTH_PERC = 0.3;
     private static final String TEXT = "What would you like to do?"; 
+    private static final String TITLE = "Owner Menu";
 
-    private final ViewImpl view = new ViewImpl();
-    private final JPanel panel = new JPanel();
-
-    private final JButton roomManagment = new JButton("Room Managment");
     private final JButton balance = new JButton("Balance");
     private final JButton booking = new JButton("Booking");
+    private final JButton roomManagment = new JButton("Room Managment");
+    private final JPanel panel = new JPanel();
+    private final ViewImpl view = new ViewImpl();
 
     /**
      * Build a new GUI for manage the cinema.
@@ -73,12 +73,8 @@ public class OwnerMenu extends JFrame {
         //Fix last setting
         this.setTitle(TITLE);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-        this.setLocationRelativeTo(null);
         this.getContentPane().add(this.panel);
+        this.setLocationRelativeTo(null);
         this.setVisible(true);
-    }
-
-    public static void main(String[] args) {
-        new OwnerMenu();
     }
 }

@@ -5,7 +5,7 @@ import java.util.Map;
 
 import utilities.Genre;
 
-public class ModelImpl implements Model{
+public class ModelImpl implements Model {
 
     public static final int MAX_TICKETS = 20;
 
@@ -181,4 +181,11 @@ public class ModelImpl implements Model{
         return room.getSeats();
     }
     
+    public void addRoom(Room room) {
+    	this.cinema.addRoom(room);
+    }
+    
+    public void removeFilm(Film film) {
+    	this.cinema.removeFilm(film);
+    }
 }

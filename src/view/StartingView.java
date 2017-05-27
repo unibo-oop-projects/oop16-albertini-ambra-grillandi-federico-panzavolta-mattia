@@ -90,11 +90,11 @@ public class StartingView extends JFrame {
         this.setVisible(true);
 
         //Set owner's password only if he doesn't have it
-        if (!ViewImpl.getController().getOwnerC().checkPassword()) {
+        if (!ViewImpl.getController().checkOwnerPassword()) {
             this.view.setOwnerPassword();
         }
         //Set staff's password only if he doesn't have it
-        if (!ViewImpl.getController().getStaffC().checkPassword()) {
+        if (!ViewImpl.getController().checkStaffPassword()) {
             this.view.setStaffPassword();
         }
     }

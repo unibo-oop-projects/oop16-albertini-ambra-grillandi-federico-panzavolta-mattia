@@ -13,11 +13,12 @@ import javax.swing.JLabel;
 public class CinemaBalance extends JDialog {
 
     private static final long serialVersionUID = -2585360265374396684L;
-    private static final double WIDTH_PERC = 0.5;
+
     private static final double HEIGHT_PERC = 0.15;
-    private static final String TITLE = "Cinema Balance";
-    private static final int ROWS = 1;
+    private static final double WIDTH_PERC = 0.5;
     private static final int COLS = 3;
+    private static final int ROWS = 1;
+    private static final String TITLE = "Cinema Balance";
 
     private Double balance;
     private Double boxOffice;

@@ -10,7 +10,6 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.BorderFactory;
@@ -25,7 +24,7 @@ import javax.swing.JTextField;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
-import controller.ControllerImpl;
+import controller.TitleException;
 import utilities.Genre;
 
 /**
@@ -34,40 +33,44 @@ import utilities.Genre;
 public class RoomManagment extends JFrame {
 
     private static final long serialVersionUID = -3605077778726372444L;
-    private static final double WIDTH_PERC = 0.5;
+
     private static final double HEIGHT_PERC = 0.4;
-    private static final String TITLE = "Manage Cinema";
+    private static final double WIDTH_PERC = 0.5;
+    private static final int COLS = 3;
+    private static final int ROWS = 5;
     private static final String CENTRAL_TEXT = "Insert here the parameters to create a new film"
             + " to associate with the selected room";
+    private static final String ERROR_MESSAGE = "Invalid Imput";
     private static final String NORTHERN_TEXT = "Choose the room where you want to change the movie";
     private static final String SOUTHERN_TEXT = "Choose one of the following titles ONLY"
             + " if you want to project a movie you already have";
-    private static final int ROWS = 5;
-    private static final int COLS = 3;
-    private static final String ERROR_MESSAGE = "Invalid Imput";
-
-    private boolean is3D;
-    private boolean isOver14;
-    private Genre selectedGenre;
-    private int selectedRoom;
-    private String selectedFilm;
+    private static final String TITLE = "Manage Cinema";
 
     private final ButtonGroup bg = new ButtonGroup();
-    private final ControllerImpl controller = new ControllerImpl();
-    private JComboBox<Genre> cbox;
+    private final JButton submit = new JButton("Submit");
     private final JPanel panel = new JPanel();
 
     private final JLabel name = new JLabel("Film's name:");
     private final JTextField nameText = new JTextField(30);
     private final JLabel nameError = new JLabel(ERROR_MESSAGE);
+
     private final JLabel length = new JLabel("Film's lenght (in minutes):");
     private final JTextField lengthText = new JTextField(3);
     private final JLabel lengthError = new JLabel(ERROR_MESSAGE);
+
     private final JLabel genre = new JLabel("Film's genre:");
     private final JLabel genreError = new JLabel(ERROR_MESSAGE);
+
     private final JLabel over14 = new JLabel("Film is over14?:");
     private final JLabel threeDim = new JLabel("Film is 3D?:");
-    private final JButton submit = new JButton("Submit");
+    private final ViewImpl view = new ViewImpl();
+
+    private boolean is3D;
+    private boolean isOver14;
+    private Genre selectedGenre;
+    private int selectedRoom;
+    private JComboBox<Genre> cbox;
+    private String selectedFilm;
 
     /**
      * Build a new GUI for change the movie into a selected room.
@@ -128,12 +131,12 @@ public class RoomManagment extends JFrame {
         panel.add(this.lengthText);
         panel.add(this.lengthError);
 
+        //Add KeyListener to lengthText
+        this.lengthText.addKeyListener(this.listenerForText());
+
         //Fix lengthError's setting
         this.lengthError.setForeground(Color.RED);
         this.lengthError.setVisible(false);
-
-        //Add KeyListener to lengthText
-        this.lengthText.addKeyListener(this.listenerForText());
 
         //Insert component over14
         panel.add(this.over14);
@@ -176,8 +179,8 @@ public class RoomManagment extends JFrame {
         panel.add(b4);
 
         //Insert components for setting genre
-        panel.add(this.genre);
         this.insertInJComboBox();
+        panel.add(this.genre);
         panel.add(this.cbox);
         panel.add(this.genreError);
 
@@ -244,11 +247,11 @@ public class RoomManagment extends JFrame {
                     final String name = nameText.getText();
                     final int length = Integer.parseInt(lengthText.getText());
                     final Genre genre = Genre.valueOf(selectedGenre.name());
-                    System.out.println("" + selectedRoom + name + length + genre + isOver14 + is3D);
-                    //controller.buyNewFilm(selectedRoom, name, length, selectedGenre, isOver14, is3D);
+                    ViewImpl.getController().buyNewFilm(selectedRoom, name, length, genre, isOver14, is3D);
 
-                    //Return to the ownerMenu
-                    new ViewImpl().ownerMenu();
+                    //Set the GUI not visible and return to the ownerMenu
+                    setVisible(false);
+                    view.ownerMenu();
                 } catch (Exception e) {
                     if (selectedFilm == null) {
                         clearCentralPanel();
@@ -257,9 +260,12 @@ public class RoomManagment extends JFrame {
                         genreError.setVisible(true);
                     } else {
                         //if the user has select an existent film
-                        /*try {
-                            controller.setFilmInRoom(selectedRoom, selectedFilm);
-                        } catch (TitleException e1) { }*/
+                        try {
+                            ViewImpl.getController().setFilmInRoom(selectedRoom, selectedFilm);
+                        } catch (TitleException e1) {
+                            bg.clearSelection();
+                            selectedFilm = null;
+                        }
                     }
                 }
             }
@@ -282,7 +288,7 @@ public class RoomManagment extends JFrame {
         panel.setBackground(Color.WHITE);
 
         //Insert one button for each room in panel
-        final int rooms = /*this.controller.addRoomList().size()*/ 5;
+        final int rooms = ViewImpl.getController().addRoomList().size();
         final ButtonGroup bg = new ButtonGroup();
 
         for (int room = 0; room < rooms; room++) {
@@ -315,13 +321,13 @@ public class RoomManagment extends JFrame {
         panel.setBackground(Color.WHITE);
 
         //Insert one button for each film in panel
-        //final List<String> films = this.controller.getTitlesList();
-        final List<String> films = new ArrayList<>();
+        final List<String> films = ViewImpl.getController().getTitlesList();
+        /*final List<String> films = new ArrayList<>();
         films.add(0, "Avatar");
         films.add(1, "BoxOffice");
         films.add(2, "Rocky");
         films.add(3, "Rambo");
-        films.add(4, "Ava Addams: The Story");
+        films.add(4, "Ava Addams: The Story");*/
 
         for (final String film : films) {
             final JRadioButton button = new JRadioButton(film, false);
@@ -341,9 +347,5 @@ public class RoomManagment extends JFrame {
         this.submit.setEnabled(false);
 
         return panel;
-    }
-
-    public static void main(String[] args) {
-        new RoomManagment();
     }
 }

@@ -11,7 +11,6 @@ public class BookingImpl implements Booking {
     private static final double UNDER14_DISCOUNT = 1 / 5;
     private static final double ONLINE_PRIZE_INCREMENT = 6 / 5;
     private static final int MAX_TICKETS = 20;
-    private static final int NO_MORE_SEATS_TO_BOOK = 1;
 
     private final Boolean online;
     private final int nTickets;
@@ -23,13 +22,15 @@ public class BookingImpl implements Booking {
      * 
      * @param online
      *           true if you want to buy the tickets online
+     * @param nTickets
+     *           the number of tickets to buy
      * @param room
      *           the room where the film is screened
-     *
+     * 
      */
     public BookingImpl(final Boolean online, final int nTickets, final Room room) throws IllegalArgumentException {
-    	if (room.getSeatsStatus() == NO_MORE_SEATS_TO_BOOK) {
-    		final String msg = "You can't book any more tickets";
+        if (room.isFull()) {
+            final String msg = "You can't book any more tickets";
             throw new IllegalArgumentException(msg);
         }
         this.nTickets = nTickets;
@@ -42,7 +43,7 @@ public class BookingImpl implements Booking {
             throw new IllegalArgumentException(msg);
         }
         if (room.getSeatsLeftToBook() - nTickets == 0) {
-        	room.setSeatsStatus(NO_MORE_SEATS_TO_BOOK);
+            room.setSeatsStatus(true);
         }
         room.setSeatsLeftToBook(nTickets);
         this.online = online;
@@ -71,23 +72,19 @@ public class BookingImpl implements Booking {
         final double totalPrice;
         final double priceIncremented;
         if (this.online) {
-        	priceIncremented = balance.getTicketCost() + balance.getTicketCost() * ONLINE_PRIZE_INCREMENT;
-        	totalPriceDiscounted = discount.getNumberUnder14() * (priceIncremented - (priceIncremented * UNDER14_DISCOUNT))
-        			               + discount.getNumberStudents() * (priceIncremented - (priceIncremented * STUDENT_DISCOUNT));
-        	totalStandardPrice = (this.nTickets - (discount.getNumberUnder14() + discount.getNumberStudents())) * priceIncremented;
+            priceIncremented = balance.getTicketCost() + balance.getTicketCost() * ONLINE_PRIZE_INCREMENT;
+            totalPriceDiscounted = discount.getNumberUnder14() * (priceIncremented - (priceIncremented * UNDER14_DISCOUNT))
+                                   + discount.getNumberStudents() * (priceIncremented - (priceIncremented * STUDENT_DISCOUNT));
+            totalStandardPrice = (this.nTickets - (discount.getNumberUnder14() + discount.getNumberStudents())) * priceIncremented;
         } else {
-        	totalPriceDiscounted = discount.getNumberUnder14() * (balance.getTicketCost() - (balance.getTicketCost() 
-        			               * UNDER14_DISCOUNT)) + discount.getNumberStudents() * (balance.getTicketCost()
-        			               - (balance.getTicketCost() * STUDENT_DISCOUNT));
-        	totalStandardPrice = (this.nTickets - (discount.getNumberUnder14() + discount.getNumberStudents()))
-        			             * balance.getTicketCost();
+            totalPriceDiscounted = discount.getNumberUnder14() * (balance.getTicketCost() - (balance.getTicketCost() 
+                                   * UNDER14_DISCOUNT)) + discount.getNumberStudents() * (balance.getTicketCost()
+                                   - (balance.getTicketCost() * STUDENT_DISCOUNT));
+            totalStandardPrice = (this.nTickets - (discount.getNumberUnder14() + discount.getNumberStudents()))
+                                 * balance.getTicketCost();
         }
         totalPrice = totalPriceDiscounted + totalStandardPrice;
         balance.incBoxOffice(totalPrice);
         return totalPrice;
-    }
-
-    private Boolean isFull(Room room) {
-        return (room.getSeatsLeftToBook() - this.nTickets < 0);
     }
 }

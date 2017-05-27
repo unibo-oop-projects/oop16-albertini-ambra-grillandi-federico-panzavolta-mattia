@@ -156,4 +156,8 @@ public interface Model {
     
     int getSeats(Room room);
     
+    void addRoom(Room room);
+    
+    void removeFilm(Film film);
+    
 }

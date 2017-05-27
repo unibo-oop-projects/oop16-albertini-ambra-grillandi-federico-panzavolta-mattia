@@ -34,7 +34,7 @@ public class RoomImpl implements Room {
     private Film filmScreenedInThisRoom;
     private Map<Character, List<Boolean>> seatsDispositionMap;
     private int seatsLeft;
-    private int seatsStatus;
+    private boolean seatsStatus;
 
     /**
      * Builds a new {@link RoomImpl}.
@@ -50,6 +50,7 @@ public class RoomImpl implements Room {
             throw new IllegalArgumentException(msg);
         }
         this.seats = seats;
+        this.seatsStatus = false;
         this.roomName = roomName;
         this.seatsDispositionMap = new HashMap<>();
         if (this.seats <= FIRST_LIMIT_OF_SEATS) {
@@ -156,11 +157,11 @@ public class RoomImpl implements Room {
     	return this.seatsLeft;
     }
     
-    public void setSeatsStatus(final int status) {
+    public void setSeatsStatus(final boolean status) {
     	this.seatsStatus = status;
     }
     
-    public int getSeatsStatus() {
+    public boolean isFull() {
     	return this.seatsStatus;
     }
 }
