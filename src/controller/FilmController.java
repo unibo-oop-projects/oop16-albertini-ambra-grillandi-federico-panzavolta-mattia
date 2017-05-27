@@ -130,6 +130,18 @@ public final class FilmController {
     }
 
     /**
+     * It resets film from the film list.
+     */
+    public static void resetFilm() {
+        CreateCinema.getCinema().getFilmList().removeAll(CreateCinema.getCinema().getFilmList());
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE_F))) {
+            w.flush();
+        } catch (final IOException e) {
+            System.err.println(e.getMessage());
+        }
+    }
+
+    /**
      * It finds the film that has the title passed as argument.
      *
      * @param title
@@ -231,17 +243,8 @@ public final class FilmController {
     }
 
     /**
-     * It resets film from the film list.
+     * It is used to saver rooms in the film.
      */
-    public static void resetFilm() {
-        CreateCinema.getCinema().getFilmList().removeAll(CreateCinema.getCinema().getFilmList());
-        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE_F))) {
-            w.flush();
-        } catch (final IOException e) {
-            System.err.println(e.getMessage());
-        }
-    }
-
     private static void saveRoom() {
         try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE_R))) {
             w.write("N. ROOMS: " + String.valueOf(CreateCinema.getCinema().getRoomList().size()));
@@ -251,6 +254,11 @@ public final class FilmController {
                     w.write(CreateCinema.getCinema().getRoomName(r) + ": "
                             + String.valueOf(CreateCinema.getCinema().getSeats(r)));
                     w.newLine();
+                    w.write(FILM_STR + " " + CreateCinema.getCinema().getRoomName(r) + ": ");
+                    if (CreateCinema.getCinema().getFilmScreened(r) != null) {
+                        w.write(CreateCinema.getCinema().getName(CreateCinema.getCinema().getFilmScreened(r)));
+                        w.newLine();
+                    }
                 } catch (final IOException e) {
                     System.err.println(e.getMessage());
                 }
@@ -260,17 +268,35 @@ public final class FilmController {
         }
     }
 
+    /**
+     * It is used to read rooms from the file.
+     *
+     * @return the room list.
+     */
     private static List<Room> readRoom() {
         final List<Room> roomList = new ArrayList<>();
         try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE_R))) {
-            final List<String> str = new ArrayList<>(
-                    Arrays.asList(r.lines().filter(l -> l.contains(ROOM_STR)).toArray(String[]::new)));
-            str.forEach(l -> {
+            r.lines().filter(l -> l.contains(ROOM_STR)).forEach(l -> {
                 roomList.add(CreateCinema.getCinema().createRoom(l.substring(0, "*: ".length() - 2),
                         Integer.parseInt(l.substring("*: ".length()))));
             });
+            r.lines().filter(l -> l.contains(FILM_STR)).map(l -> l.substring(FILM_STR.length() + 1)).forEach(l -> {
+                final String roomName = l.substring(0, "*: ".length() - 2);
+                if (!(roomName + ": ").equals(l)) {
+                    for (int i = 0; i < roomList.size(); i++) {
+                        if (CreateCinema.getCinema().getRoomName(roomList.get(i)).equals(roomName)) {
+                            try {
+                                setFilmInRoom(i, l.substring(roomName.length() + 2, l.length()));
+                            } catch (final TitleException e) {
+                                System.err.println(e.getMessage());
+                                throw new IllegalStateException();
+                            }
+                        }
+                    }
+                }
+            });
             return roomList;
-        } catch (final IOException e) {
+        } catch (final Exception e) {
             return roomList;
         }
     }

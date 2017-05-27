@@ -6,12 +6,6 @@ package controller;
  */
 public interface SetUser {
 
-    /*
-     * /** It start the GUI used to set the owner's password.
-     *
-     * void setOwner();
-     */
-
     /**
      * It looks at the user's password. If it is null, the method set a new password. If the password is wrong, it
      * throws an exception.
