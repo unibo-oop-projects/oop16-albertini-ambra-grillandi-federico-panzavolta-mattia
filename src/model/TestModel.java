@@ -36,8 +36,8 @@ public class TestModel {
         m.setFilm(f2, r1);
         assertEquals(m.getFilmScreened(r1), f1);
         assertEquals(m.getRoomName(r1), "A");
-        assertEquals(m.getScreening(r1), 2);
-        
+        assertEquals(m.getScreening(r2), 2);
+
         //Test for Owner
         m.setOwnerPassword("lol");
         m.setStaffPassword("rqrq");
@@ -49,6 +49,17 @@ public class TestModel {
         
         m.buyFilm(f1);
         m.buyFilm(f3);
+        assertEquals(m.getBudget(), 9800, 0.0);
+        
+        m.addRoom(r3);
+        m.addRoom(r4);
+        m.getRoomList();
+        
+        m.removeFilm(f1);
+        assertEquals()
+        m.removeFilm(f2);
+        
+        
         //Test for Booking
 
     }

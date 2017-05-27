@@ -80,7 +80,7 @@ public interface Room {
     
     int getSeatsLeftToBook();
     
-    void setSeatsStatus(int status);
+    void setSeatsStatus(boolean status);
     
-    int getSeatsStatus();
+    boolean isFull();
 }
