@@ -11,6 +11,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
@@ -26,11 +27,12 @@ public class SelectFilm extends JFrame {
     private static final double WIDTH_PERC = 0.3;
     private static final double HEIGHT_PERC = 0.15;
     private static final String TEXT = "Select the movie you want to see";
+    private static final String TEXT_DIALOG = "There aren't enough free seats for the selected movie,"
+            + " please choose another one";
     private static final String TITLE = "Select Movie";
 
     private String selectedFilm;
 
-    private final ControllerImpl controller = new ControllerImpl();
     private final ViewImpl view = new ViewImpl();
     private final JPanel panel = new JPanel();
     private JComboBox<String> cbox;
@@ -63,9 +65,14 @@ public class SelectFilm extends JFrame {
         //Add actionListener to submit button
         this.submit.addActionListener(e -> {
             //Set the selectedRoom, call the view's method selectSeatsInRoom and set this GUI not visible
-            final int selectedRoom = this.controller.searchRoom(this.selectedFilm);
-            this.setVisible(false);
-            this.view.selectSeatsInRoom(selectedRoom, nTickets);
+            final int selectedRoom = ViewImpl.getController().searchRoom(this.selectedFilm, nTickets);
+            if (selectedRoom >= 0) {
+                this.setVisible(false);
+                this.view.selectSeatsInRoom(selectedRoom, nTickets);
+            } else {
+                JOptionPane.showMessageDialog(this, TEXT_DIALOG, TITLE, JOptionPane.DEFAULT_OPTION);
+                //Di che deve selezionare un nuovo film, aggiungi bottone menù principale
+            }
         });
 
         //Fix last setting
@@ -82,7 +89,7 @@ public class SelectFilm extends JFrame {
      */
     private void insertFilmList() {
         //Insert the films' title in JComboBox
-        //final List<String> film = this.controller.getTitlesList();
+        //final List<String> film = ViewImpl.getController().getTitlesList();
         final List<String> film = new ArrayList<>();
         film.add(0, "Avatar");
         film.add(1, "BoxOffice");
