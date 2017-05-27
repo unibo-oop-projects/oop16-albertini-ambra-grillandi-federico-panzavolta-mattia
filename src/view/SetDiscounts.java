@@ -11,7 +11,6 @@ import java.awt.event.ActionListener;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -20,39 +19,42 @@ import javax.swing.JTextField;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
-import controller.ControllerImpl;
-
 /**
  * The view for setting the ticket's discounts.
  */
 public class SetDiscounts extends JFrame {
 
     private static final long serialVersionUID = 2615200234610681003L;
-    private static final double WIDTH_PERC = 0.5;
+
     private static final double HEIGHT_PERC = 0.3;
+    private static final double WIDTH_PERC = 0.5;
     private static final int DISTANCE = 5;
-    private static final String TEXT = "Enter information to purchase the ticket in numerical form";
-    private static final String TITLE = "Discounts";
     private static final String ERROR_MESSAGE = "Invalid Imput";
+    private static final String TEXT = "Enter information to purchase the ticket in numerical form";
+    private static final String TEXT_DIALOG_ONE = "The price amounts to ";
+    private static final String TEXT_DIALOG_TWO = "$. You will pay this amount to the box office"
+            + " at the entrance of the cinema";
+    private static final String TITLE = "Discounts";
 
     private final boolean online;
-    private double price;
-    private int nTickets;
-
-    private final ControllerImpl controller = new ControllerImpl();
-    private final ViewImpl view = new ViewImpl();
-    private final JPanel panel = new JPanel();
     private final JButton submit = new JButton("Submit");
 
     private final JLabel tickets = new JLabel("Number of tickets:");
     private final JTextField ticketsText = new JTextField(3);
     private final JLabel ticketsError = new JLabel(ERROR_MESSAGE);
+
     private final JLabel years = new JLabel("Number of person under 14:");
     private final JTextField yearsText = new JTextField(3);
     private final JLabel yearsError = new JLabel(ERROR_MESSAGE);
+
     private final JLabel students = new JLabel("Number of University' students:");
     private final JTextField studentsText = new JTextField(3);
     private final JLabel studentsError = new JLabel(ERROR_MESSAGE);
+    private final JPanel panel = new JPanel();
+    private final ViewImpl view = new ViewImpl();
+
+    private double price;
+    private int nTickets;
 
     /**
      * Build a new GUI for setting the ticket's discounts.
@@ -155,8 +157,8 @@ public class SetDiscounts extends JFrame {
         //Fix last setting
         this.setTitle(TITLE);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-        this.setLocationRelativeTo(null);
         this.getContentPane().add(this.panel);
+        this.setLocationRelativeTo(null);
         this.setVisible(true);
     }
 
@@ -169,8 +171,8 @@ public class SetDiscounts extends JFrame {
             this.nTickets = Integer.parseInt(this.ticketsText.getText());
             final int nUnder14 = Integer.parseInt(this.yearsText.getText());
             final int nStudents = Integer.parseInt(this.studentsText.getText());
-            //this.controller.checkDiscount(this.nTickets, nUnder14, nStudents);
-            this.price = 6; //this.controller.booking(online);
+            ViewImpl.getController().checkDiscount(this.nTickets, nUnder14, nStudents);
+            this.price = ViewImpl.getController().booking(this.online);
             return true;
         } catch (Exception e) {
             return false;
@@ -195,38 +197,13 @@ public class SetDiscounts extends JFrame {
                     studentsError.setVisible(true);
                     studentsText.setText(null);
                 } else {
-                    //Show the JDialog CheckUp, call the view's method selectFilm and set this GUI not visible
-                    new CheckUp();
+                    //Show a MessageDialog, call the view's method selectFilm and set this GUI not visible
+                    JOptionPane.showMessageDialog(SetDiscounts.this, TEXT_DIALOG_ONE + price + TEXT_DIALOG_TWO,
+                            TITLE, JOptionPane.DEFAULT_OPTION);
                     setVisible(false);
                     view.selectFilm(nTickets);
                 }
             }
         };
-    }
-
-    /**
-     * This class build a JDialog to show at the user his booking's price.
-     */
-    private final class CheckUp extends JDialog {
-
-        private static final long serialVersionUID = 8297385410397788974L;
-        private static final String TITLE = "Check Up";
-        private static final String TEXT_ONE = "The price amounts to ";
-        private static final String TEXT_TWO = "$. You will pay this amount to the box office"
-                + " at the entrance of the cinema";
-
-        /**
-         * This is the constructor of the class CheckUp.
-         */
-        CheckUp() {
-            super();
-
-            //Build a showMessageDialog to show the price of tickets at the user 
-            JOptionPane.showMessageDialog(this, TEXT_ONE + price + TEXT_TWO, TITLE, JOptionPane.DEFAULT_OPTION);
-        }
-    }
-
-    public static void main(final String... args) {
-        new SetDiscounts(true);
     }
 }
