@@ -26,6 +26,7 @@ public final class FilmController {
     private static final String OVER_14_STR = "OVER 14: ";
     private static final String THREE_DIM_STR = "3D: ";
     private static final String ROOM_STR = "Room: ";
+    private static final String ERROR = "You can't add a film in a room that has already a film screened if there are empty rooms";
 
     private FilmController() {
 
@@ -116,6 +117,17 @@ public final class FilmController {
      */
     public static void setFilmInRoom(final int roomNumber, final String title) throws TitleException {
         final Film film = findFilm(title);
+        final boolean check;
+        // It checks if there is a film screened in that room. If there is it, it checks if the other rooms in the
+        // cinema have a film screened. If they haven't it throws an exception because setting a new film in a room
+        // already full is impossible if there are other empty rooms.
+        if (CreateCinema.getCinema().getFilmScreened(CreateCinema.getCinema().getRoomList().get(roomNumber)) != null) {
+            check = CreateCinema.getCinema().getRoomList().stream()
+                    .anyMatch(r -> CreateCinema.getCinema().getFilmScreened(r).equals(null));
+            if (check) {
+                throw new IllegalStateException(ERROR);
+            }
+        }
         CreateCinema.getCinema().setFilm(film, addRoomList().get(roomNumber));
     }
 
@@ -213,23 +225,20 @@ public final class FilmController {
         final List<Boolean> threeDimList = new ArrayList<>();
         try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE_F))) {
             r.lines().forEach(l -> {
-                switch (l) {
-                case TITLE_STR + "*":
+                if (l.contains(TITLE_STR)) {
                     titleList.add(l.substring(TITLE_STR.length()));
-                    break;
-                case LENGTH_STR + "*":
+                }
+                if (l.contains(LENGTH_STR)) {
                     lengthList.add(Integer.parseInt(l.substring(LENGTH_STR.length())));
-                    break;
-                case GENRE_STR + "*":
+                }
+                if (l.contains(GENRE_STR)) {
                     genreList.add(Genre.valueOf(l.substring(GENRE_STR.length())));
-                    break;
-                case OVER_14_STR + "*":
+                }
+                if (l.contains(OVER_14_STR)) {
                     over14List.add(Boolean.valueOf(l.substring(OVER_14_STR.length())));
-                    break;
-                case THREE_DIM_STR + "*":
+                }
+                if (l.contains(THREE_DIM_STR)) {
                     threeDimList.add(Boolean.valueOf(l.substring(THREE_DIM_STR.length())));
-                    break;
-                default:
                 }
             });
             for (int i = 0; i < titleList.size(); i++) {
