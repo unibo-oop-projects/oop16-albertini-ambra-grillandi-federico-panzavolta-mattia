@@ -192,4 +192,6 @@ public class ModelImpl implements Model {
     public double getTicketCost() {
         return this.balance.getTicketCost();
     }
+    
+    
 }

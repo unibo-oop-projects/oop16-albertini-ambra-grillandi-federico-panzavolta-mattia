@@ -1,6 +1,7 @@
 package model;
 
 import java.util.List;
+import java.util.Map;
 
 import utilities.Genre;
 
@@ -152,6 +153,10 @@ public interface Model {
      */
     String getStaffPassword();
     
+    Map<Character, List<Boolean>> getLayoutRoom(Room room);
+    
+    void setLayoutRoom(Map<Character, List<Boolean>> newMapLayout, Room room);
+    
     String getRoomName(Room room);
     
     int getSeats(Room room);
@@ -161,5 +166,8 @@ public interface Model {
     void removeFilm(Film film);
     
     double getTicketCost();
+    
+   
+    
     
 }
