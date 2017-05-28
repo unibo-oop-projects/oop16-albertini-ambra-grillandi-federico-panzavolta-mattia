@@ -8,7 +8,7 @@ import static org.junit.Assert.fail;
 import java.util.List;
 
 import model.Film;
-import model.ModelImpl;
+import model.Model;
 import model.Room;
 import utilities.CreateCinema;
 import utilities.Genre;
@@ -21,7 +21,13 @@ public class Test {
 
     private static final int LENGTH = 120;
     private static final int MAX_TICKETS = 20;
-    private static ModelImpl testCinema = CreateCinema.getCinema();
+    private static final double EXPECTED_PRICE = 6.0;
+    private static final double EXPECTED_PRICE_ONLINE = 7.2;
+    private static final double E_P_1_STUDENT = 5.4;
+    private static final double E_P_1_STUDENT_ONLINE = 6.48;
+    private static final double E_P_U14 = 4.8;
+    private static final double E_P_U14_ONLINE = 5.76;
+    private static Model testCinema = CreateCinema.getCinema();
 
     private final Controller cont = new ControllerImpl();
 
@@ -85,15 +91,28 @@ public class Test {
         length -= 10;
         genre = Genre.FANTASY;
         room = 2;
-        // Testing buyNewFilm() and setFilmInRoom() of FilmController.
+        // Testing exception for the room with buyNewFilm().
         try {
-            cont.buyNewFilm(room, title, length, genre, false, true);
+            cont.buyNewFilm(0, title, length, genre, false, true);
+            fail("This film can't be setted in this room.");
+        } catch (final Exception e) {
             assertEquals(testCinema.getFilmList().size(), 2);
             assertEquals(testCinema.getFilmList(), filmList);
+            assertFalse(testCinema.getName(testCinema.getFilmScreened(testCinema.getRoomList().get(0))).equals(title));
+        }
+        // Testing buyNewFilm() and setFilmInRoom() of FilmController.
+        try {
+            cont.setFilmInRoom(room, title);
             assertEquals(testCinema.getName(testCinema.getFilmScreened(testCinema.getRoomList().get(room))), title);
-        } catch (final NewFilmException e) {
-            System.out.println("errore");
+        } catch (final Exception e) {
             fail(errorStr);
+        }
+        // Testing exception for the room with setFilmInRoom().
+        try {
+            cont.setFilmInRoom(0, title);
+            fail("This film can't be setted in this room.");
+        } catch (final Exception e) {
+            assertFalse(testCinema.getName(testCinema.getFilmScreened(testCinema.getRoomList().get(0))).equals(title));
         }
         // Testing getTitlesList().
         filmListSize = testCinema.getFilmList().size();
@@ -170,9 +189,37 @@ public class Test {
         assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(0));
         // Testing booking().
         price = cont.booking(true);
-        assertTrue(price.equals(6.0));
+        assertTrue(price.equals(EXPECTED_PRICE_ONLINE));
         price = cont.booking(false);
-        assertTrue(price.equals(6.0));
+        assertTrue(price.equals(EXPECTED_PRICE));
+        // Testing checkDiscount().
+        assertEquals(cont.checkDiscount(1, 0, 1), true);
+        try {
+            pos = cont.searchRoom("Name", 2);
+            assertEquals(pos, 2);
+        } catch (final IllegalArgumentException e) {
+            fail(errorStr);
+        }
+        assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(2));
+        // Testing booking().
+        price = cont.booking(true);
+        assertTrue(price.equals(E_P_1_STUDENT_ONLINE));
+        price = cont.booking(false);
+        assertTrue(price.equals(E_P_1_STUDENT));
+        // Testing checkDiscount().
+        assertEquals(cont.checkDiscount(1, 1, 0), true);
+        try {
+            pos = cont.searchRoom("Name", 2);
+            assertEquals(pos, 2);
+        } catch (final IllegalArgumentException e) {
+            fail(errorStr);
+        }
+        assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(2));
+        // Testing booking().
+        price = cont.booking(true);
+        assertTrue(price.equals(E_P_U14_ONLINE));
+        price = cont.booking(false);
+        assertTrue(price.equals(E_P_U14));
         // Testing checkDiscount().
         assertEquals(cont.checkDiscount(2, 1, 1), true);
         try {
@@ -184,9 +231,9 @@ public class Test {
         assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(2));
         // Testing booking().
         price = cont.booking(true);
-        assertTrue(price.equals(5.5));
+        assertTrue(price.equals(E_P_1_STUDENT_ONLINE + E_P_U14_ONLINE));
         price = cont.booking(false);
-        assertTrue(price.equals(5.5));
+        assertTrue(price.equals(E_P_1_STUDENT + E_P_U14));
         // Testing checkDiscount().
         assertEquals(cont.checkDiscount(3, 0, 2), true);
         try {
@@ -198,9 +245,37 @@ public class Test {
         assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(1));
         // Testing booking().
         price = cont.booking(true);
-        assertTrue(price.equals(11.0));
+        assertTrue(price.equals(EXPECTED_PRICE_ONLINE + 2 * E_P_1_STUDENT_ONLINE));
         price = cont.booking(false);
-        assertTrue(price.equals(11.0));
+        assertTrue(price.equals(EXPECTED_PRICE + 2 * E_P_1_STUDENT));
+        // Testing checkDiscount().
+        assertEquals(cont.checkDiscount(3, 2, 0), true);
+        try {
+            pos = cont.searchRoom("Film", 3);
+            assertEquals(pos, 1);
+        } catch (final IllegalArgumentException e) {
+            fail(errorStr);
+        }
+        assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(1));
+        // Testing booking().
+        price = cont.booking(true);
+        assertTrue(price.equals(EXPECTED_PRICE_ONLINE + 2 * E_P_U14_ONLINE));
+        price = cont.booking(false);
+        assertTrue(price.equals(EXPECTED_PRICE + 2 * E_P_U14));
+        // Testing checkDiscount().
+        assertEquals(cont.checkDiscount(4, 2, 2), true);
+        try {
+            pos = cont.searchRoom("Film", 3);
+            assertEquals(pos, 1);
+        } catch (final IllegalArgumentException e) {
+            fail(errorStr);
+        }
+        assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(1));
+        // Testing booking().
+        price = cont.booking(true);
+        assertTrue(price.equals(2 * E_P_1_STUDENT_ONLINE + 2 * E_P_U14_ONLINE));
+        price = cont.booking(false);
+        assertTrue(price.equals(2 * E_P_1_STUDENT + 2 * E_P_U14));
     }
 
     /**

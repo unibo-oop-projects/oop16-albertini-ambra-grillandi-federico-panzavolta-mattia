@@ -32,7 +32,6 @@ public class BookingControllerImpl implements BookingController {
     public double setBooking(final boolean isOnline, final int nTickets, final Discount dis) {
         // Creation of the booking.
         try {
-            System.out.println(bookedRoom.getSeatsLeftToBook() + ", " + bookedRoom.getSeats());
             final Booking booking = CreateCinema.getCinema().createBooking(isOnline, nTickets, bookedRoom);
             return CreateCinema.getCinema().computePrice(booking, dis, CreateCinema.getCinema().getBalance());
         } catch (final Exception e) {
