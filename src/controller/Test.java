@@ -148,6 +148,7 @@ public class Test {
         assertEquals(cont.checkDiscount(3, 4, 0), false);
         assertEquals(cont.checkDiscount(3, 0, 4), false);
         assertEquals(cont.checkDiscount(3, 2, 3), false);
+        assertEquals(cont.checkDiscount(1, 1, 1), false);
         assertEquals(cont.checkDiscount(1, 0, 0), true);
 
         try {
