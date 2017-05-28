@@ -8,12 +8,30 @@ import utilities.Genre;
  */
 public interface Balance {
 
-	void setExpense(final double expense);
-	
-	void setBudget(final double budget);
-	
-	void setBoxOffice(final double boxOffice);
-	
+    /**
+     * Set the expense to buy a new film.
+     * 
+     * @param expense
+     *        the price to buy the new film
+     */
+    void setExpense(double expense);
+
+    /**
+     * Set the budget of the multiplex.
+     * 
+     * @param budget
+     *        the money owned by the multiplex
+     */
+    void setBudget(double budget);
+
+    /**
+     * Set the box office of the tickets sold.
+     * 
+     * @param boxOffice
+     *        the money gained after the selling of the tickets
+     */
+    void setBoxOffice(double boxOffice);
+
     /**
      * Return the budget of the multiplex.
      * 

@@ -20,9 +20,9 @@ public interface Room {
     void setLayoutRoom(final Map<Character, List<Boolean>> newMapLayout);
 
     /**
-     * Return the film.
+     * Return the film screened in this room.
      * 
-     * @return this film details
+     * @return the film screened in this room
      */
     Film getFilmScreened();
 
@@ -60,7 +60,7 @@ public interface Room {
     /**
      * Return the number of seats.
      * 
-     * @return the number of seats in this room.
+     * @return the number of seats in this room
      */
     int getSeats();
 
@@ -72,15 +72,37 @@ public interface Room {
     /**
      * Return the name of the room.
      * 
-     * @return the name of this room.
+     * @return the name of this room
      */
     String getRoomName();
 
+    /**
+     *  Set the number of seats left to book.
+     *
+     *  @param seatsLeft
+     *          the number of seats left to book in this room
+     */
     void setSeatsLeftToBook(int seatsLeft);
-    
+
+    /**
+     * Return the number of seats left to book.
+     * 
+     * @return the the number of seats left to book in this room
+     */
     int getSeatsLeftToBook();
-    
+
+    /**
+     *  Set the status of this room's booked seats.
+     *
+     *  @param status
+     *         true if all the seats in this room are all booked
+     */
     void setSeatsStatus(boolean status);
-    
+
+    /**
+     * Return true if all the seats in this room are all booked.
+     * 
+     * @return true if all the seats in this room are all booked
+     */
     boolean isFull();
 }

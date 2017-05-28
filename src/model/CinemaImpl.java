@@ -39,7 +39,7 @@ public class CinemaImpl implements Cinema {
             final String msg = "There aren't films to remove";
             throw new IllegalArgumentException(msg);
         }
-        this.films.remove(this.films.indexOf(film));
+        this.films.remove(film);
     }
 
     @Override
@@ -50,7 +50,7 @@ public class CinemaImpl implements Cinema {
 
     @Override
     public void addRoom(final Room room) {
-        if (this.rooms.size() > getNRooms()) {
+        if (this.rooms.size() >= getNRooms()) {
             final String msg = "You can't add any more rooms";
             throw new IllegalArgumentException(msg);
         }
