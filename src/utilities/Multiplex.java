@@ -1,5 +1,6 @@
 package utilities;
 
+import view.View;
 import view.ViewImpl;
 
 /**
@@ -13,13 +14,14 @@ public final class Multiplex {
 
     /**
      * Main method.
-     * 
+     *
      * @param args
      *            main arguments.
      */
     public static void main(final String[] args) {
         CreateCinema.setCinema();
-        new ViewImpl().startingView();
+        final View view = new ViewImpl();
+        view.startingView();
     }
 
 }
