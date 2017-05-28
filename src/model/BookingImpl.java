@@ -7,12 +7,12 @@ package model;
  */
 public class BookingImpl implements Booking {
 
-    private static final double STUDENT_DISCOUNT = 1 / 10;
-    private static final double UNDER14_DISCOUNT = 1 / 5;
-    private static final double ONLINE_PRIZE_INCREMENT = 6 / 5;
+    private static final double STUDENT_DISCOUNT = 0.1;
+    private static final double UNDER14_DISCOUNT = 0.2;
+    private static final double ONLINE_PRIZE_INCREMENT = 0.2;
     private static final int MAX_TICKETS = 20;
 
-    private final Boolean online;
+    private Boolean online;
     private final int nTickets;
     private Room room;
     private Film film;
