@@ -20,8 +20,8 @@ public class ControllerImpl implements Controller {
     private final SetUser ownerC;
     private final SetUser staffC;
 
-    private int nTickets;
-    private Discount discount;
+    private int nTickets = 0;
+    private Discount discount = null;
 
     /**
      * This is the constructor of ControllerImpl.
@@ -32,8 +32,6 @@ public class ControllerImpl implements Controller {
         screeningC = new ScreeningControllerImpl();
         ownerC = new SetOwner();
         staffC = new SetStaff();
-        nTickets = 0;
-        discount = null;
     }
 
     @Override

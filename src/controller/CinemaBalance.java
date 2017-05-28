@@ -62,6 +62,8 @@ public final class CinemaBalance {
      */
     public static void saveBalance() {
         try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE_B))) {
+            // It will save budget, box office and expense in different lines,
+            // after a string used to recognize them.
             w.write(BALANCE_STR + String.valueOf(CreateCinema.getCinema().getBudget()));
             w.newLine();
             w.write(BOX_OFFICE_STR + String.valueOf(CreateCinema.getCinema().getBoxOffice()));
@@ -73,18 +75,30 @@ public final class CinemaBalance {
         }
     }
 
+    /**
+     * It reads the budget, the box office or the expense from file, using check to know which field of balance it has
+     * to read.
+     *
+     * @param check
+     *            is a string that is used to read budget, box office or expense from file.
+     * @return the value read.
+     */
     private static double readBalance(final String check) {
         try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE_B))) {
+            // Creation of a list with the lines of the file that contain the string contained also in check.
             final List<String> str = new ArrayList<>(
                     Arrays.asList(r.lines().filter(l -> l.contains(check)).toArray(String[]::new)));
             final double d = Double.parseDouble(str.get(0).substring(check.length()));
             switch (check) {
+            // If the string is equal to the value of BALANCE_STR it will set the budget.
             case BALANCE_STR:
                 CreateCinema.getCinema().setBudget(d);
                 break;
+            // If the string is equal to the value of BOX_OFFICE_STR it will set the box office.
             case BOX_OFFICE_STR:
                 CreateCinema.getCinema().setBoxOffice(d);
                 break;
+            // If the string is not equal to BALANCE_STR and BOX_OFFICE_STR, it will set the expense.
             default:
                 CreateCinema.getCinema().setExpense(d);
             }

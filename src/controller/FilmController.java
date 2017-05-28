@@ -25,8 +25,10 @@ public final class FilmController {
     private static final String GENRE_STR = "GENRE: ";
     private static final String OVER_14_STR = "OVER 14: ";
     private static final String THREE_DIM_STR = "3D: ";
-    private static final String ROOM_STR = "Room: ";
-    private static final String ERROR = "You can't add a film in a room that has already a film screened if there are empty rooms";
+    private static final String ROOM_STR = "ROOM: ";
+    private static final String SEATS_STR = "N .SEATS: ";
+    private static final String ERROR = "You can't add a film in a room that has "
+            + "already a film screened if there are empty rooms";
 
     private FilmController() {
 
@@ -39,6 +41,8 @@ public final class FilmController {
      */
     public static List<Film> addFilmList() {
         final List<Film> filmList = readFilm();
+        // If the film list of the cinema is empty but the film list read by the file is not,
+        // all the films of the list read will be added in the film list of the cinema.
         if (CreateCinema.getCinema().getFilmList().isEmpty() && !filmList.isEmpty()) {
             filmList.forEach(f -> {
                 CreateCinema.getCinema().getFilmList().add(f);
@@ -53,14 +57,21 @@ public final class FilmController {
      * @return the list of room in the cinema.
      */
     public static List<Room> addRoomList() {
-        final List<Room> roomList = readRoom();
-        if (CreateCinema.getCinema().getRoomList().isEmpty() && !roomList.isEmpty()) {
-            roomList.forEach(r -> {
-                CreateCinema.getCinema().getRoomList().add(r);
-            });
-        }
-        if (!CreateCinema.getCinema().getRoomList().isEmpty()) {
-            saveRoom();
+        if (CreateCinema.getCinema().getRoomList().stream()
+                .allMatch(r -> CreateCinema.getCinema().getFilmScreened(r) == null)) {
+            final List<String> list = readRoom();
+            if (!list.isEmpty()) {
+                list.forEach(f -> {
+                    if (!f.equals(" ")) {
+                        try {
+                            CreateCinema.getCinema().setFilm(findFilm(f),
+                                    CreateCinema.getCinema().getRoomList().get(list.indexOf(f)));
+                        } catch (final TitleException e) {
+
+                        }
+                    }
+                });
+            }
         }
         return CreateCinema.getCinema().getRoomList();
     }
@@ -87,17 +98,20 @@ public final class FilmController {
     public static void buyNewFilm(final int roomNumber, final String name, final int length, final Genre genre,
             final boolean over14, final boolean threeDim) throws NewFilmException {
         final Film newFilm = CreateCinema.getCinema().createFilm(name, length, genre, over14, threeDim);
-        if (CreateCinema.getCinema().getFilmList().stream()
-                .anyMatch(film -> CreateCinema.getCinema().getName(film).equals(CreateCinema.getCinema()
-                        .getName(CreateCinema.getCinema().createFilm(name, length, genre, over14, threeDim))))) {
+        // If the new film title is equal to a film already in the film list, it will throw a NewFilmException.
+        if (CreateCinema.getCinema().getFilmList().stream().anyMatch(
+                film -> CreateCinema.getCinema().getName(film).equals(CreateCinema.getCinema().getName(newFilm)))) {
             throw new NewFilmException();
         }
+        // The film is not in the film list, so the owner has to buy it.
         try {
             CreateCinema.getCinema().buyFilm(newFilm);
         } catch (final IllegalArgumentException e) {
             throw e;
         }
+        // Loading of the new film in the file.
         saveFilm(name, length, genre, over14, threeDim, CreateCinema.getCinema().getFilmList().size());
+        // It will set the new film in the room number 'roomNumber'.
         try {
             setFilmInRoom(roomNumber, CreateCinema.getCinema().getName(newFilm));
         } catch (final TitleException t) {
@@ -118,8 +132,9 @@ public final class FilmController {
     public static void setFilmInRoom(final int roomNumber, final String title) throws TitleException {
         final Film film = findFilm(title);
         final boolean check;
-        // It checks if there is a film screened in that room. If there is it, it checks if the other rooms in the
-        // cinema have a film screened. If they haven't it throws an exception because setting a new film in a room
+        // It checks if there is a film screened in that room. If there is it,
+        // it checks if the other rooms in the cinema have a film screened.
+        // If they haven't it throws an exception because setting a new film in a room
         // already full is impossible if there are other empty rooms.
         if (CreateCinema.getCinema().getFilmScreened(CreateCinema.getCinema().getRoomList().get(roomNumber)) != null) {
             check = CreateCinema.getCinema().getRoomList().stream()
@@ -129,6 +144,7 @@ public final class FilmController {
             }
         }
         CreateCinema.getCinema().setFilm(film, addRoomList().get(roomNumber));
+        saveRoom();
     }
 
     /**
@@ -145,6 +161,7 @@ public final class FilmController {
      * It resets film from the film list.
      */
     public static void resetFilm() {
+        // It removes all the films from the film list and deleted what is saved in the file.
         CreateCinema.getCinema().getFilmList().removeAll(CreateCinema.getCinema().getFilmList());
         try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE_F))) {
             w.flush();
@@ -192,6 +209,8 @@ public final class FilmController {
      */
     private static void saveFilm(final String filmTitle, final int length, final Genre genre, final boolean over14,
             final boolean threeDim, final int pos) {
+        // It will write on the file the position of the file in the film list and a line
+        // for every field of the film (one for the title, one for the length, etc.).
         final String filmStr = new String(FILM_STR + pos);
         try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE_F, true))) {
             w.append(filmStr + ":");
@@ -223,6 +242,8 @@ public final class FilmController {
         final List<Genre> genreList = new ArrayList<>();
         final List<Boolean> over14List = new ArrayList<>();
         final List<Boolean> threeDimList = new ArrayList<>();
+        // Creation of lists with titles, length, genre and boolean fields
+        // of the films that has to be added in the film list.
         try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE_F))) {
             r.lines().forEach(l -> {
                 if (l.contains(TITLE_STR)) {
@@ -241,6 +262,7 @@ public final class FilmController {
                     threeDimList.add(Boolean.valueOf(l.substring(THREE_DIM_STR.length())));
                 }
             });
+            // Creation of the films using values saved in the lists of titles, genres, etc.
             for (int i = 0; i < titleList.size(); i++) {
                 filmList.add(CreateCinema.getCinema().createFilm(titleList.get(i), lengthList.get(i), genreList.get(i),
                         over14List.get(i), threeDimList.get(i)));
@@ -256,18 +278,21 @@ public final class FilmController {
      */
     private static void saveRoom() {
         try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE_R))) {
+            // It will write how much rooms there are in this cinema, then it will write
+            // the number of seats for each room and the film screened in it.
             w.write("N. ROOMS: " + String.valueOf(CreateCinema.getCinema().getRoomList().size()));
             w.newLine();
             CreateCinema.getCinema().getRoomList().forEach(r -> {
                 try {
-                    w.write(CreateCinema.getCinema().getRoomName(r) + ": "
-                            + String.valueOf(CreateCinema.getCinema().getSeats(r)));
+                    w.write(ROOM_STR + CreateCinema.getCinema().getRoomName(r));
                     w.newLine();
-                    w.write(FILM_STR + " " + CreateCinema.getCinema().getRoomName(r) + ": ");
+                    w.write(SEATS_STR + String.valueOf(CreateCinema.getCinema().getSeats(r)));
+                    w.newLine();
+                    w.write(FILM_STR + " :");
                     if (CreateCinema.getCinema().getFilmScreened(r) != null) {
                         w.write(CreateCinema.getCinema().getName(CreateCinema.getCinema().getFilmScreened(r)));
-                        w.newLine();
                     }
+                    w.newLine();
                 } catch (final IOException e) {
                     System.err.println(e.getMessage());
                 }
@@ -282,31 +307,34 @@ public final class FilmController {
      *
      * @return the room list.
      */
-    private static List<Room> readRoom() {
+    private static List<String> readRoom() {
         final List<Room> roomList = new ArrayList<>();
+        final List<String> nameList = new ArrayList<>();
+        final List<Integer> seatsList = new ArrayList<>();
+        final List<String> filmList = new ArrayList<>();
         try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE_R))) {
-            r.lines().filter(l -> l.contains(ROOM_STR)).forEach(l -> {
-                roomList.add(CreateCinema.getCinema().createRoom(l.substring(0, "*: ".length() - 2),
-                        Integer.parseInt(l.substring("*: ".length()))));
-            });
-            r.lines().filter(l -> l.contains(FILM_STR)).map(l -> l.substring(FILM_STR.length() + 1)).forEach(l -> {
-                final String roomName = l.substring(0, "*: ".length() - 2);
-                if (!(roomName + ": ").equals(l)) {
-                    for (int i = 0; i < roomList.size(); i++) {
-                        if (CreateCinema.getCinema().getRoomName(roomList.get(i)).equals(roomName)) {
-                            try {
-                                setFilmInRoom(i, l.substring(roomName.length() + 2, l.length()));
-                            } catch (final TitleException e) {
-                                System.err.println(e.getMessage());
-                                throw new IllegalStateException();
-                            }
-                        }
+            r.lines().forEach(l -> {
+                if (l.contains(ROOM_STR)) {
+                    nameList.add(l.substring(ROOM_STR.length()));
+                }
+                if (l.contains(SEATS_STR)) {
+                    seatsList.add(Integer.parseInt(l.substring(SEATS_STR.length())));
+                }
+                if (l.contains(FILM_STR)) {
+                    if (l.length() > (FILM_STR + " :").length()) {
+                        filmList.add(l.substring((FILM_STR + " :").length()));
+                    } else {
+                        filmList.add(" ");
                     }
                 }
             });
-            return roomList;
+            for (int i = 0; i < nameList.size(); i++) {
+                roomList.add(CreateCinema.getCinema().createRoom(nameList.get(i), seatsList.get(i)));
+            }
+            return filmList;
         } catch (final Exception e) {
-            return roomList;
+            System.err.println(e.getMessage());
+            return filmList;
         }
     }
 }
