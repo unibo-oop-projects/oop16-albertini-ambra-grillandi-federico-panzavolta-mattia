@@ -11,39 +11,109 @@ import utilities.Genre;
  */
 public interface Model {
 
-	Film createFilm(String name, int length, Genre genre, boolean over14, boolean threeDimensional);
-	
-	Room createRoom(String roomName, int seats);
-	
-	Booking createBooking(Boolean online, int nTickets, Room room);
-	
+   /**
+    * Create a new Film object.
+    * 
+    * @param name
+    *            the film name
+    * @param length
+    *            the film length
+    * @param genre
+    *            the film genre
+    * @param over14
+    *            the film is rated 14
+    * @param threeDimensional
+    *            the film is 3D
+    * @return a new Film object
+    */
+    Film createFilm(String name, int length, Genre genre, boolean over14, boolean threeDimensional);
+
+   /**
+    * Create a new Room object.
+    * 
+    * @param roomName
+    *             the name of the room
+    * @param seats
+    *             the number of seats in this room
+    * @return a new Room object
+    *
+    */
+    Room createRoom(String roomName, int seats);
+
+   /**
+    * Create a new Booking object.
+    *
+    * @param online
+    *           true if you want to buy the tickets online
+    * @param nTickets
+    *           the number of tickets to buy
+    * @param room
+    *           the room where the film is screened
+    * @throws IllegalArgumentException
+    *           if the number of tickets is more than the number of seats
+    * @return a new Booking object
+    */
+    Booking createBooking(Boolean online, int nTickets, Room room) throws IllegalArgumentException;
+
+   /**
+    * Create a new Discount object.
+    * 
+    * @param nUnder14
+    *             the number of people with an age under 14 years
+    * @param nStudents
+    *             the number of people who are students
+    * @return a new Discount object
+    */
 	Discount createDiscount(int nUnder14, int nStudents);
-	
+
 	Balance createBalance(double ticketCost);
-	
+
 	Cinema createCinema(int nRooms);
-	
+
 	Owner createOwner();
-	
-	Balance getBalance();
-	
-	Cinema getCinema();
-	
-	Owner getOwner();
+
+   /**
+    * Return this Balance object.
+    * 
+    * @return this Balance object
+    */
+    Balance getBalance();
+
+   /**
+    * Return this Cinema object.
+    * 
+    * @return this Cinema object
+    */
+    Cinema getCinema();
+
+   /**
+    * Return this Owner object.
+    * 
+    * @return this Owner object
+    */
+    Owner getOwner();
 
     /**
-     * Return the film.
+     * Return the film screened in this room.
      * 
-     * @return this film details
+     * @param room
+     *         the room whom you want to know the film screened
+     * @return the film screened in this room
      */
-    Film getFilmScreened(Room roomM);
+    Film getFilmScreened(Room room);
 
     /**
      * Return the price of the tickets.
      * 
+     * @param booking
+     *          the Booking object interested
+     * @param discount
+     *          the number of students and people under 14 years to apply the discount
+     * @param balance
+     *          used to calculate the money earned
      * @return the total price of the tickets bought with discount applied
      */
-    double computePrice(Booking bookingM, Discount dis, Balance b);
+    double computePrice(Booking booking, Discount discount, Balance balance);
 
     /**
      * Return the cost to buy a film.
@@ -52,8 +122,14 @@ public interface Model {
      */
     double getExpense();
 
+    /**
+     * Set the expense to buy a new film.
+     * 
+     * @param expense
+     *        the price to buy the new film
+     */
     void setExpense(double expense);
-    
+
     /**
      * Return the budget of the multiplex.
      * 
@@ -61,15 +137,27 @@ public interface Model {
      */
     double getBudget();
 
+    /**
+     * Set the budget of the multiplex.
+     * 
+     * @param budget
+     *        the money owned by the multiplex
+     */
     void setBudget(double budget);
-    
+
     /**
      * Return the total box office.
      * 
      * @return the money earned with the sell of the tickets
      */
     double getBoxOffice();
-    
+
+    /**
+     * Set the box office of the tickets sold.
+     * 
+     * @param boxOffice
+     *        the money gained after the selling of the tickets
+     */
     void setBoxOffice(double boxOffice);
 
     /**
@@ -90,38 +178,73 @@ public interface Model {
      * @param film
      *          the film to buy.
      *
-     *  add a film in the list.
+     * add a film in the list.
      */
     void buyFilm(Film film);
 
    /**
-     *  Set the film in the room.
+     * Set the film in the room.
      *
-     *  @param film
+     * @param film
      *         the film that you can watch in this room
+     * @param room
+     *         the room where to set the film
      */
-   void setFilm(Film filmM, Room roomM);
+   void setFilm(Film film, Room room);
 
     /**
      * Return the film's name.
      * 
+     * @param film
+     *         the film whom you want to know the name
      * @return the name of this film
      */
-    String getName(Film filmM);
+    String getName(Film film);
 
-    int getLength(Film filmM);
-    
-    Genre getGenre(Film filmM);
-    
-    Boolean isOver14(Film filmM);
-    
-    Boolean is3D(Film filmM);
+    /**
+     * Return the film's length.
+     * 
+     * @param film
+     *         the film whom you want to know the length
+     * @return the length of this film
+     */
+    int getLength(Film film);
+
+    /**
+     * Return the film's genre.
+     * 
+     * @param film
+     *         the film whom you want to know the genre
+     * @return the genre of this film
+     */
+    Genre getGenre(Film film);
+
+    /**
+     * Return true if the film is 14 rated.
+     * 
+     * @param film
+     *         the film whom you want to know if is over 14
+     * @return true if the film is for people with an age over 14
+     */
+    Boolean isOver14(Film film);
+
+    /**
+     * Return true if the film is in 3D.
+     * 
+     * @param film
+     *         the film whom you want to know if is 3D
+     * @return true if the film can be seen in 3D
+     */
+    Boolean is3D(Film film);
+
     /**
      * Return the number of film screened.
      * 
+     * @param room
+     *         the room you want to know the number of time a film is screened
      * @return the number of film screened inside this room
      */
-    int getScreening(Room roomM);
+    int getScreening(Room room);
 
    /**
      * Return the owner's password.
@@ -152,22 +275,65 @@ public interface Model {
      * @return the password used by the staff
      */
     String getStaffPassword();
-    
+
+    /**
+     * Return the room layout.
+     * 
+     * @param room
+     *         the room whom you want to know the layout
+     * @return the disposition of the seats in this room
+     */
     Map<Character, List<Boolean>> getLayoutRoom(Room room);
-    
+
+    /**
+     * Update the layout of the room with the seats that are booked.
+     *
+     * @param newMapLayout
+     *         the layout of the room
+     * @param room
+     *         the room to update the layout
+     */
     void setLayoutRoom(Map<Character, List<Boolean>> newMapLayout, Room room);
-    
+
+    /**
+     * Return the name of the room.
+     * 
+     * @param room
+     *         the room whom you want to know the name
+     * @return the name of this room
+     */
     String getRoomName(Room room);
-    
+
+    /**
+     * Return the number of seats.
+     * 
+     * @param room
+     *         the room whom you want to know the number of seats
+     * @return the number of seats in this room
+     */
     int getSeats(Room room);
-    
+
+    /**
+     * add a room in the multiplex.
+     *
+     * @param room
+     *          the room to add to the list
+     */
     void addRoom(Room room);
-    
+
+    /**
+     * 
+     * remove a film from the list.
+     *
+     * @param film
+     *         the film to remove.
+     */
     void removeFilm(Film film);
-    
+
+    /**
+     * Return the cost of the ticket.
+     * 
+     * @return the cost of the ticket
+     */
     double getTicketCost();
-    
-   
-    
-    
 }

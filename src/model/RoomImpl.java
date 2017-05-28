@@ -143,23 +143,28 @@ public class RoomImpl implements Room {
     public String getRoomName() {
         return this.roomName;
     }
-    
+
+    //Methods used during the booking of the tickets
+    @Override
     public void setSeatsLeftToBook(final int nTickets) {
-    	if (this.seatsLeft == 0) {
-    		this.seatsLeft = getSeats();
-    	}
-    	this.seatsLeft -= nTickets;
+        if (this.seatsLeft == 0) {
+            this.seatsLeft = getSeats();
+        }
+        this.seatsLeft -= nTickets;
     }
-    
+
+    @Override
     public int getSeatsLeftToBook() {
-    	return this.seatsLeft;
+        return this.seatsLeft;
     }
-    
+
+    @Override
     public void setSeatsStatus(final boolean status) {
-    	this.seatsStatus = status;
+        this.seatsStatus = status;
     }
-    
+
+    @Override
     public boolean isFull() {
-    	return this.seatsStatus;
+        return this.seatsStatus;
     }
 }

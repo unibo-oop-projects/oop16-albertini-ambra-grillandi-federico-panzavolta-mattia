@@ -14,8 +14,6 @@ public class BookingImpl implements Booking {
 
     private Boolean online;
     private final int nTickets;
-    private Room room;
-    private Film film;
 
     /**
      * Builds a new {@link BookingImpl}.
@@ -26,7 +24,8 @@ public class BookingImpl implements Booking {
      *           the number of tickets to buy
      * @param room
      *           the room where the film is screened
-     * 
+     * @throws IllegalArgumentException
+     *           if the number of tickets is more than the number of seats
      */
     public BookingImpl(final Boolean online, final int nTickets, final Room room) throws IllegalArgumentException {
         if (room.isFull()) {
@@ -50,18 +49,8 @@ public class BookingImpl implements Booking {
     }
 
     @Override
-    public void setRoom(final Room room) {
-        this.room = room;
-    }
-
-    @Override
     public Boolean setOnline() {
         return true;
-    }
-
-    @Override
-    public void setFilm(final Film film) {
-        this.film = film;
     }
 
     @Override
