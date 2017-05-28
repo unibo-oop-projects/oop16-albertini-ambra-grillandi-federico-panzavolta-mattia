@@ -44,6 +44,7 @@ public class SelectSeatsInRoom extends JFrame {
 
     private int nTickets;
     private int selectedProjection;
+    private List<Map<Character, List<Boolean>>> projectionMaps;
 
     /**
      * The constructor of class to select the seats for watching the film.
@@ -88,8 +89,7 @@ public class SelectSeatsInRoom extends JFrame {
         //Create the central panel
         final JPanel centralPanel = new JPanel();
 
-        final List<Map<Character, List<Boolean>>> selectedProjection =
-                ViewImpl.getController().getScreeningListForRoom(this.selectedRoom);
+        this.projectionMaps = ViewImpl.getController().getScreeningListForRoom(this.selectedRoom);
         /*final List<Map<Character, List<Boolean>>> selectedProjection = new ArrayList<>();
         final Map<Character, List<Boolean>> selectedProjection1 =  new HashMap<>();
         final List<Boolean> bool = new ArrayList<>();
@@ -111,8 +111,8 @@ public class SelectSeatsInRoom extends JFrame {
         selectedProjection.add(selectedProjection1);*/
 
         //Set the dimension of GridLayout
-        final int x = selectedProjection.get(this.selectedProjection).size();
-        final int y = selectedProjection.get(this.selectedProjection).values().iterator().next().size();
+        final int x = this.projectionMaps.get(this.selectedProjection).size();
+        final int y = this.projectionMaps.get(this.selectedProjection).values().iterator().next().size();
 
         //Set layout and background color for the panel
         centralPanel.setLayout(new GridLayout(x, y));
@@ -124,7 +124,7 @@ public class SelectSeatsInRoom extends JFrame {
         centralPanel.setBorder(b2);
 
         //Insert one button for each seats in the room
-        for (final Map.Entry<Character, List<Boolean>> entry : selectedProjection.get(this.selectedProjection)
+        for (final Map.Entry<Character, List<Boolean>> entry : this.projectionMaps.get(this.selectedProjection)
                 .entrySet()) {
             final String fila = new String("F" + entry.getKey());
             for (int i = 0; i < y; i++) {
@@ -226,8 +226,10 @@ public class SelectSeatsInRoom extends JFrame {
             //Build a showMessageDialog to show the price of tickets at the user 
             final int answer = JOptionPane.showConfirmDialog(this, TEXT, TITLE, JOptionPane.YES_NO_OPTION);
 
-            //Set the GUI not visible and return to startingView
+            //Set the GUI not visible, return the new seats' map and return to startingView
             if (answer == JOptionPane.YES_OPTION) {
+                ViewImpl.getController().setSeatsPosition(projectionMaps.get(selectedProjection),
+                        selectedProjection, selectedRoom);
                 SelectSeatsInRoom.this.setVisible(false);
                 view.startingView();
             }
