@@ -160,4 +160,6 @@ public interface Model {
     
     void removeFilm(Film film);
     
+    double getTicketCost();
+    
 }

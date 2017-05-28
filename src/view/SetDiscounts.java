@@ -171,7 +171,9 @@ public class SetDiscounts extends JFrame {
             this.nTickets = Integer.parseInt(this.ticketsText.getText());
             final int nUnder14 = Integer.parseInt(this.yearsText.getText());
             final int nStudents = Integer.parseInt(this.studentsText.getText());
-            ViewImpl.getController().checkDiscount(this.nTickets, nUnder14, nStudents);
+            if (!ViewImpl.getController().checkDiscount(this.nTickets, nUnder14, nStudents)) {
+                return false;
+            }
             this.price = ViewImpl.getController().booking(this.online);
             return true;
         } catch (Exception e) {

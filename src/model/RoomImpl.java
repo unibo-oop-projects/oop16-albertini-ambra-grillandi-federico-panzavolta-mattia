@@ -50,31 +50,32 @@ public class RoomImpl implements Room {
             throw new IllegalArgumentException(msg);
         }
         this.seats = seats;
+        this.seatsLeft = seats;
         this.seatsStatus = false;
         this.roomName = roomName;
         this.seatsDispositionMap = new HashMap<>();
         if (this.seats <= FIRST_LIMIT_OF_SEATS) {
-            rows = this.seats / FIRST_DIVISOR;
-            seatsForRow = FIRST_DIVISOR;
+            this.rows = this.seats / FIRST_DIVISOR;
+            this.seatsForRow = FIRST_DIVISOR;
         } else {
             if (this.seats > FIRST_LIMIT_OF_SEATS && this.seats <= SECOND_LIMIT_OF_SEATS) {
-                rows = this.seats / SECOND_DIVISOR;
-                seatsForRow = SECOND_DIVISOR;
+                this.rows = this.seats / SECOND_DIVISOR;
+                this.seatsForRow = SECOND_DIVISOR;
             } else {
                 if (this.seats > SECOND_LIMIT_OF_SEATS && this.seats < THIRD_LIMIT_OF_SEATS) {
-                    rows = this.seats / THIRD_DIVISOR;
-                    seatsForRow = THIRD_DIVISOR;
+                    this.rows = this.seats / THIRD_DIVISOR;
+                    this.seatsForRow = THIRD_DIVISOR;
                 } else {
-                    rows = this.seats / FOURTH_DIVISOR;
-                    seatsForRow = FOURTH_DIVISOR;
+                    this.rows = this.seats / FOURTH_DIVISOR;
+                    this.seatsForRow = FOURTH_DIVISOR;
                 }
             }
         }
         final List<Boolean> listOfSeatsForRow = new ArrayList<>();
-        for (int i = 0; i < seatsForRow; i++) {
+        for (int i = 0; i < this.seatsForRow; i++) {
             listOfSeatsForRow.add(true);
         }
-        for (int i = 0; i < rows; i++) {
+        for (int i = 0; i < this.rows; i++) {
             this.seatsDispositionMap.put((char) (i + CONVERSION_TO_CHAR), listOfSeatsForRow);
         }
     }
@@ -94,9 +95,6 @@ public class RoomImpl implements Room {
         if (this.filmScreenedInThisRoom == null) {
              this.filmScreenedInThisRoom = film;
              this.nScreenings = setScreening(film.getLength());
-        } else {
-             final String msg = "You can't add any more films in this romm";
-             throw new IllegalArgumentException(msg);
         }
     }
 
@@ -133,17 +131,17 @@ public class RoomImpl implements Room {
     @Override
     public void reset() {
         final List<Boolean> listOfSeatsForRow = new ArrayList<>();
-        for (int i = 0; i < seatsForRow; i++) {
+        for (int i = 0; i < this.seatsForRow; i++) {
             listOfSeatsForRow.add(true);
         }
-        for (final Map.Entry<Character, List<Boolean>> entry : seatsDispositionMap.entrySet()) {
+        for (final Map.Entry<Character, List<Boolean>> entry : this.seatsDispositionMap.entrySet()) {
             entry.setValue(listOfSeatsForRow);
         }
     }
 
     @Override
     public String getRoomName() {
-        return roomName;
+        return this.roomName;
     }
     
     public void setSeatsLeftToBook(final int nTickets) {

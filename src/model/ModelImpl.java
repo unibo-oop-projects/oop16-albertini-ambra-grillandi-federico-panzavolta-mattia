@@ -188,4 +188,8 @@ public class ModelImpl implements Model {
     public void removeFilm(Film film) {
     	this.cinema.removeFilm(film);
     }
+    
+    public double getTicketCost() {
+        return this.balance.getTicketCost();
+    }
 }

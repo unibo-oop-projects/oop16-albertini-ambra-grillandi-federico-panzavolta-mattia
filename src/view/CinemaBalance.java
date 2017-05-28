@@ -43,6 +43,7 @@ public class CinemaBalance extends JDialog {
 
         //Fix Setting of this JDialog
         this.setTitle(TITLE);
+        this.setModalityType(JDialog.DEFAULT_MODALITY_TYPE);
         this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         this.setLocationRelativeTo(null);
         this.setVisible(true);

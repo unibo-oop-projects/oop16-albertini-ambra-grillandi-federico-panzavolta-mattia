@@ -12,7 +12,6 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 
-import controller.ControllerImpl;
 import controller.PasswordException;
 
 /**
@@ -21,22 +20,20 @@ import controller.PasswordException;
 public class SetPasswordImpl extends JDialog implements SetPassword {
 
     private static final long serialVersionUID = -7992526992229229393L;
-    private static final String ERROR_MESSAGE = "Invalid Imput";
-    private static final int ROWS = 2;
+
     private static final int COLS = 3;
+    private static final int ROWS = 2;
+    private static final String ERROR_MESSAGE = "Invalid Imput";
     private static final String OWNER_TITLE = "Set password for the owner";
     private static final String STAFF_TITLE = "Set password for the staff";
 
-    private final ControllerImpl controller = new ControllerImpl();
+    private final JButton submit = new JButton("submit");
     private final JLabel textOne = new JLabel("Enter password:");
     private final JLabel textTwo = new JLabel("Re-enter password:");
-
-    private final JPasswordField password = new JPasswordField(15);
-    private final JPasswordField verifyPassword = new JPasswordField(15);
     private final JLabel passwordError = new JLabel(ERROR_MESSAGE);
     private final JLabel verifyPasswordError = new JLabel(ERROR_MESSAGE);
-
-    private final JButton submit = new JButton("submit");
+    private final JPasswordField password = new JPasswordField(15);
+    private final JPasswordField verifyPassword = new JPasswordField(15);
 
     /**
      * Build the standard GUI to setting passwords.
@@ -99,7 +96,7 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
                 if (!pass.isEmpty() && pass.equals(new String(verifyPassword.getPassword()))) {
                     try {
                         //Set the owner password and this GUI not visible
-                        controller.insertPasswordForOwner(new String(password.getPassword()));
+                        ViewImpl.getController().insertPasswordForOwner(new String(password.getPassword()));
                         setVisible(false);
                     } catch (PasswordException e) {
                         passwordWrong();
@@ -125,7 +122,7 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
                 if (!pass.isEmpty() && pass.equals(new String(verifyPassword.getPassword()))) {
                     try {
                         //Set the staff password and this GUI not visible
-                        controller.insertPasswordForStaff(new String(password.getPassword()));
+                        ViewImpl.getController().insertPasswordForStaff(new String(password.getPassword()));
                         setVisible(false);
                     } catch (PasswordException e) {
                         passwordWrong();
