@@ -4,31 +4,22 @@ import model.Discount;
 
 /**
  * It is the interface used to set the discount.
- * 
+ *
  */
 public interface DiscountController {
 
     /**
-     * It returns the computed discount.
-     * @return the discount
-     */
-    Discount getDiscount();
-
-    /**
-     * It sets the discount for the tickets.
-     * @param nUnder14 the number of the people who want to go to the cinema that are under 14.
-     * @param nStudents the number of students who want to go to the cinema.
-     */
-    void setDiscount(int nUnder14, int nStudents);
-
-    /**
      * It is used to check the discount for the booking.
-     * @param nTickets the number of the tickets that he/she wants to book.
-     * @param nUnder14 the number of the people who want to go to the cinema that are under 14.
-     * @param nStudents the number of students who want to go to the cinema.
-     * @return false if the number of tickets are more than the max of tickets that can be booked,
-     *               if the number of people under 14 are more than the number of tickets,
-     *               if the students are more than the ticket that they are booking.
+     *
+     * @param nTickets
+     *            the number of the tickets that he/she wants to book.
+     * @param nUnder14
+     *            the number of the people who want to go to the cinema that are under 14.
+     * @param nStudents
+     *            the number of students who want to go to the cinema.
+     * @throws IllegalArgumentException
+     *             if the discount can't be set.
+     * @return the discount.
      */
-    boolean checkDiscount(int nTickets, int nUnder14, int nStudents);
+    Discount checkDiscount(int nTickets, int nUnder14, int nStudents) throws IllegalArgumentException;
 }

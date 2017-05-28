@@ -3,6 +3,7 @@ package controller;
 import java.util.List;
 import java.util.Map;
 
+import model.Discount;
 import model.Film;
 import model.Room;
 import utilities.CreateCinema;
@@ -20,6 +21,7 @@ public class ControllerImpl implements Controller {
     private final SetUser staffC;
 
     private int nTickets;
+    private Discount discount;
 
     /**
      * This is the constructor of ControllerImpl.
@@ -31,16 +33,12 @@ public class ControllerImpl implements Controller {
         ownerC = new SetOwner();
         staffC = new SetStaff();
         nTickets = 0;
+        discount = null;
     }
 
     @Override
     public BookingController getBookingC() {
         return bookingC;
-    }
-
-    @Override
-    public DiscountController getDiscountC() {
-        return discountC;
     }
 
     @Override
@@ -78,7 +76,7 @@ public class ControllerImpl implements Controller {
 
     @Override
     public double booking(final boolean isOnline) {
-        final double price = bookingC.setBooking(isOnline, nTickets, discountC.getDiscount());
+        final double price = bookingC.setBooking(isOnline, nTickets, discount);
         CinemaBalance.saveBalance();
         return price;
     }
@@ -105,7 +103,12 @@ public class ControllerImpl implements Controller {
     @Override
     public boolean checkDiscount(final int nTickets, final int nUnder14, final int nStudents) {
         this.nTickets = nTickets;
-        return discountC.checkDiscount(nTickets, nUnder14, nStudents);
+        try {
+            discount = discountC.checkDiscount(nTickets, nUnder14, nStudents);
+            return true;
+        } catch (final IllegalArgumentException e) {
+            return false;
+        }
     }
 
     // They call methods of FilmController.

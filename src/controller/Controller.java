@@ -21,13 +21,6 @@ public interface Controller {
     BookingController getBookingC();
 
     /**
-     * It is the getter for the field discountC.
-     *
-     * @return the value of the field discountC.
-     */
-    DiscountController getDiscountC();
-
-    /**
      * It is the getter for the field screeningC.
      *
      * @return the value of screeningC.
