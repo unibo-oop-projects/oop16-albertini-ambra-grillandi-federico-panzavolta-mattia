@@ -1,10 +1,18 @@
-<<<<<<< HEAD
-
-=======
 FILM1:
-TITLE: wow
-LENGTH: 600
-GENRE: ADVENTURE
+TITLE: Title
+LENGTH: 120
+GENRE: ACTION
+OVER 14: false
+3D: false
+FILM2:
+TITLE: Name
+LENGTH: 110
+GENRE: FANTASY
 OVER 14: false
 3D: true
->>>>>>> 7e52d199f0e3b3690fe04f90f93967e071a0eff7
+FILM3:
+TITLE: Film
+LENGTH: 120
+GENRE: HORROR
+OVER 14: true
+3D: false

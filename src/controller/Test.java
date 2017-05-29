@@ -32,7 +32,7 @@ public class Test {
     private final Controller cont = new ControllerImpl();
 
     /**
-     * Test of FilmController.
+     * Test of FilmController and RoomController.
      */
     @org.junit.Test
     public void testFilmController() {
@@ -54,7 +54,7 @@ public class Test {
         assertEquals(roomList, testCinema.getRoomList());
         assertTrue(roomList.size() == testCinema.getRoomList().size());
         // -- TEST 1 --
-        // Testing buyNewFilm() and setFilmInRoom() of FilmController.
+        // Testing buyNewFilm() and setFilmInRoom().
         try {
             cont.buyNewFilm(room, title, length, genre, false, false);
             assertEquals(testCinema.getFilmList().size(), 1);
