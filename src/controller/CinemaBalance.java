@@ -17,6 +17,7 @@ import utilities.CreateCinema;
  */
 public final class CinemaBalance {
 
+    private static final double MAX_BUDGET = 10000.00;
     private static final String BALANCE_STR = "BALANCE: ";
     private static final String BOX_OFFICE_STR = "BOX OFFICE: ";
     private static final String EXPENSE_STR = "EXPENSE: ";
@@ -29,7 +30,7 @@ public final class CinemaBalance {
      */
     public static double getTotBalance() {
         Double budget = CreateCinema.getCinema().getBudget();
-        if (budget.equals(0.0)) {
+        if (budget.equals(MAX_BUDGET)) {
             budget = readBalance(BALANCE_STR);
         }
         return budget;
@@ -102,6 +103,7 @@ public final class CinemaBalance {
             default:
                 CreateCinema.getCinema().setExpense(d);
             }
+            System.out.println(d);
             return d;
         } catch (final IOException e) {
             return 0;
