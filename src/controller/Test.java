@@ -365,6 +365,6 @@ public class Test {
         } catch (final PasswordException e) {
             fail("It throws a PasswordException but staff's password is correct");
         }
-        cont.reset();
+        // cont.reset();
     }
 }

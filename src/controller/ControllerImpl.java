@@ -118,12 +118,12 @@ public class ControllerImpl implements Controller {
 
     @Override
     public List<Room> addRoomList() {
-        return FilmController.addRoomList();
+        return RoomController.addRoomList();
     }
 
     @Override
     public void setFilmInRoom(final int roomNumber, final String title) throws TitleException {
-        FilmController.setFilmInRoom(roomNumber, title);
+        RoomController.setFilmInRoom(roomNumber, title);
     }
 
     @Override
