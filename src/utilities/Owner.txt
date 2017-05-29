@@ -1,2 +1,0 @@
-OWNER: 123
-STAFF: 123
