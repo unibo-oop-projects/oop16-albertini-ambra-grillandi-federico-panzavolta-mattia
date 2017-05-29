@@ -40,19 +40,22 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
     public VerifyPasswordImpl() {
         super();
 
-        //Set layout and background color for panel
+        //Create a panel and add the submit button to it
+        final JPanel panel = new JPanel();
+        panel.add(this.submit);
+
+        //Set layout and background color for dialog
         this.setLayout(new BorderLayout());
         this.setBackground(Color.WHITE);
 
         //Add component to dialog
         this.getContentPane().add(this.centralPanel(), BorderLayout.CENTER);
-        this.getContentPane().add(this.submit, BorderLayout.SOUTH);
+        this.getContentPane().add(panel, BorderLayout.SOUTH);
 
         //Fix last setting
         this.setTitle(TITLE);
         this.setModalityType(JDialog.DEFAULT_MODALITY_TYPE);
         this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        this.setLocationRelativeTo(null);
         this.pack();
     }
 
@@ -94,7 +97,8 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
                 }
             }
         });
-        //Set the GUI visible
+        //Set dialog's position and the GUI's visibility
+        this.setLocationRelativeTo(null);
         this.setVisible(true);
     }
 
@@ -115,7 +119,8 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
                 }
             }
         });
-        //Set the GUI visible
+        //Set dialog's position and the GUI's visibility
+        this.setLocationRelativeTo(null);
         this.setVisible(true);
     }
 

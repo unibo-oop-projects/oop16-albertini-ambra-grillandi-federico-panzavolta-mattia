@@ -108,7 +108,8 @@ public class SelectSeatsInRoom extends JFrame {
         selectedProjection1.put('C', bool);
         selectedProjection1.put('D', bool);
         selectedProjection.add(selectedProjection1);
-        selectedProjection.add(selectedProjection1);*/
+        selectedProjection.add(selectedProjection1);
+        this.projectionMaps = selectedProjection*/
 
         //Set the dimension of GridLayout
         final int x = this.projectionMaps.get(this.selectedProjection).size();

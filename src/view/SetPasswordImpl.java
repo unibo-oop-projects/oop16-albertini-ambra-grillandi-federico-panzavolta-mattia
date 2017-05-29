@@ -44,18 +44,21 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
     public SetPasswordImpl() {
         super();
 
+        //Create a panel and add the submit button to it
+        final JPanel panel = new JPanel();
+        panel.add(this.submit);
+
         //Set layout and background color for the dialog
         this.setLayout(new BorderLayout());
         this.setBackground(Color.WHITE);
 
         //Add component to dialog
         this.getContentPane().add(this.centralPanel(), BorderLayout.CENTER);
-        this.getContentPane().add(this.submit, BorderLayout.SOUTH);
+        this.getContentPane().add(panel, BorderLayout.SOUTH);
 
         //Fix last setting
         this.setModalityType(JDialog.DEFAULT_MODALITY_TYPE);
         this.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
-        this.setLocationRelativeTo(null);
         this.pack();
     }
 
@@ -106,8 +109,9 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
                 }
             }
         });
-        //Set dialog's title and make the GUI visible
+        //Set dialog's title and position and the GUI's visibility
         this.setTitle(OWNER_TITLE);
+        this.setLocationRelativeTo(null);
         this.setVisible(true);
     }
 
@@ -132,8 +136,9 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
                 }
             }
         });
-        //Set dialog's title and make the GUI visible
+        //Set dialog's title and position and the GUI's visibility
         this.setTitle(STAFF_TITLE);
+        this.setLocationRelativeTo(null);
         this.setVisible(true);
     }
 

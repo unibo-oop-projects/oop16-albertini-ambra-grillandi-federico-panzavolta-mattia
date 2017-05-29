@@ -37,6 +37,7 @@ public class SetDiscounts extends JFrame {
     private static final String TITLE = "Discounts";
 
     private final boolean online;
+    private final JButton mainMenu = new JButton("Main Menu'");
     private final JButton submit = new JButton("Submit");
 
     private final JLabel tickets = new JLabel("Number of tickets:");
@@ -151,8 +152,20 @@ public class SetDiscounts extends JFrame {
         gbc.insets = new Insets(DISTANCE * DISTANCE, 0, 0, DISTANCE * 2);
         this.panel.add(this.submit, gbc);
 
+        //Set position of component mainMenu
+        gbc.gridx = 2;
+        gbc.gridy = 3;
+        gbc.anchor = GridBagConstraints.LINE_END;
+        this.panel.add(this.mainMenu, gbc);
+
         //Add actionListener to submit button
         this.submit.addActionListener(this.listenerForSubmit());
+
+        //Add actionListener to mainMenu button
+        this.mainMenu.addActionListener(e -> {
+            this.setVisible(false);
+            this.view.startingView();
+        });
 
         //Fix last setting
         this.setTitle(TITLE);
