@@ -28,7 +28,7 @@ public class SetStaff extends SetUserImpl {
     @Override
     protected String getPassword() {
         if (CreateCinema.getCinema().getStaffPassword() == null) {
-            CreateCinema.getCinema().setStaffPassword(readPassword());
+            CreateCinema.getCinema().setStaffPassword(read(CreateCinema.FILE_O));
         }
         return CreateCinema.getCinema().getStaffPassword();
     }
@@ -39,9 +39,9 @@ public class SetStaff extends SetUserImpl {
     }
 
     @Override
-    protected void savePassword() {
+    public void save(final String fileName) {
         final String text = STAFF_STR + getPassword();
-        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE_O, true))) {
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(fileName, true))) {
             w.write(text);
         } catch (final IOException e) {
             System.err.println("ERRORE " + e.getMessage());
@@ -49,8 +49,8 @@ public class SetStaff extends SetUserImpl {
     }
 
     @Override
-    protected String readPassword() {
-        try (BufferedReader r = new BufferedReader(new FileReader(CreateCinema.FILE_O))) {
+    public String read(final String fileName) {
+        try (BufferedReader r = new BufferedReader(new FileReader(fileName))) {
             final List<String> list = new ArrayList<>(
                     Arrays.asList(r.lines().filter(l -> l.contains(STAFF_STR)).toArray(String[]::new)));
             if (list.size() != 0) {

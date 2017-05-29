@@ -10,7 +10,7 @@ import utilities.CreateCinema;
  * Implementation of SetUser.
  *
  */
-public abstract class SetUserImpl implements SetUser {
+public abstract class SetUserImpl implements SetUser, SaveAndRead<String> {
 
     // It checks the password: if is null, the check is false.
     private boolean check;
@@ -31,7 +31,7 @@ public abstract class SetUserImpl implements SetUser {
         if (getPassword() == null) {
             // The password is null, so it is to set.
             setPassword(password);
-            savePassword();
+            save(CreateCinema.FILE_O);
             // After setting the password the check is to turn in true.
             check = true;
         } else {
@@ -73,16 +73,10 @@ public abstract class SetUserImpl implements SetUser {
      */
     protected abstract void setPassword(String password);
 
-    /**
-     * It saves the password in a file.
-     */
-    protected abstract void savePassword();
+    @Override
+    public abstract void save(String fileName);
 
-    /**
-     * It reads the password from file.
-     *
-     * @return the password.
-     */
-    protected abstract String readPassword();
+    @Override
+    public abstract String read(String fileName);
 
 }
