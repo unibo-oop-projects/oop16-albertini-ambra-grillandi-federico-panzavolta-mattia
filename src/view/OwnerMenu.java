@@ -19,12 +19,13 @@ public class OwnerMenu extends JFrame {
     private static final long serialVersionUID = 2266624406058379531L;
 
     private static final double HEIGHT_PERC = 0.15;
-    private static final double WIDTH_PERC = 0.3;
+    private static final double WIDTH_PERC = 0.4;
     private static final String TEXT = "What would you like to do?"; 
     private static final String TITLE = "Owner Menu";
 
     private final JButton balance = new JButton("Balance");
     private final JButton booking = new JButton("Booking");
+    private final JButton mainMenu = new JButton("Main Menu'");
     private final JButton roomManagment = new JButton("Room Managment");
     private final JPanel panel = new JPanel();
     private final ViewImpl view = new ViewImpl();
@@ -51,6 +52,7 @@ public class OwnerMenu extends JFrame {
         this.panel.add(this.roomManagment);
         this.panel.add(this.balance);
         this.panel.add(this.booking);
+        this.panel.add(this.mainMenu);
 
         //Add actionListner to the buttons
         this.roomManagment.addActionListener(e -> {
@@ -68,6 +70,11 @@ public class OwnerMenu extends JFrame {
             //Set the GUI not visible and call the view's method setDiscount
             this.setVisible(false);
             this.view.setDiscount(false);
+        });
+
+        this.mainMenu.addActionListener(e -> {
+            this.setVisible(false);
+            this.view.startingView();
         });
 
         //Fix last setting

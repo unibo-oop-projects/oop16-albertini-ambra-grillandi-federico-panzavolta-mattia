@@ -47,6 +47,7 @@ public class RoomManagment extends JFrame {
     private static final String TITLE = "Manage Cinema";
 
     private final ButtonGroup bg = new ButtonGroup();
+    private final JButton back = new JButton("Back");
     private final JButton submit = new JButton("Submit");
     private final JPanel panel = new JPanel();
 
@@ -262,6 +263,10 @@ public class RoomManagment extends JFrame {
                         //if the user has select an existent film
                         try {
                             ViewImpl.getController().setFilmInRoom(selectedRoom, selectedFilm);
+
+                            //Set the GUI not visible and return to the ownerMenu
+                            setVisible(false);
+                            view.ownerMenu();
                         } catch (TitleException e1) {
                             bg.clearSelection();
                             selectedFilm = null;
@@ -339,8 +344,15 @@ public class RoomManagment extends JFrame {
             this.bg.add(button);
             panel.add(button);
         }
-        //Add submit to panel
+        //Add submit and back to panel
         panel.add(this.submit);
+        panel.add(this.back);
+
+        //Add actionListener to back button
+        this.back.addActionListener(e -> {
+            this.setVisible(false);
+            this.view.ownerMenu();
+        });
 
         //Add actionListener to submit and set it disable
         this.submit.addActionListener(this.listenerForSubmit());
