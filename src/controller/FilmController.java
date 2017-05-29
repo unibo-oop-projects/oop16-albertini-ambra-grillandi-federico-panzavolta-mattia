@@ -93,7 +93,7 @@ public final class FilmController {
      * @return the list of titles of all the movies bought by the cinema.
      */
     public static List<String> returnTitles() {
-        final List<Film> filmList = CreateCinema.getCinema().getFilmList();
+        final List<Film> filmList = addFilmList();
         // It creates a list of string transforming the list of film in a list of titles.
         return new ArrayList<String>(
                 Arrays.asList(filmList.stream().map(f -> CreateCinema.getCinema().getName(f)).toArray(String[]::new)));
