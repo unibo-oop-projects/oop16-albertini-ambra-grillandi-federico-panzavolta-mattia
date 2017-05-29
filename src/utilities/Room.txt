@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-=======
 N. ROOMS: 4
 ROOM: SALA0
 N .SEATS: 200
@@ -13,4 +11,3 @@ FILM :
 ROOM: SALA3
 N .SEATS: 200
 FILM :
->>>>>>> 7e52d199f0e3b3690fe04f90f93967e071a0eff7

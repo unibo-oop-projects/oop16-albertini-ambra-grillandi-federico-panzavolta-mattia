@@ -1,10 +1,6 @@
-<<<<<<< HEAD
-
-=======
 FILM1:
 TITLE: wow
 LENGTH: 600
 GENRE: ADVENTURE
 OVER 14: false
 3D: true
->>>>>>> 7e52d199f0e3b3690fe04f90f93967e071a0eff7
