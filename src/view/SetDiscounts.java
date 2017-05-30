@@ -29,7 +29,7 @@ public class SetDiscounts extends JFrame {
     private static final double HEIGHT_PERC = 0.3;
     private static final double WIDTH_PERC = 0.5;
     private static final int DISTANCE = 5;
-    private static final String ERROR_MESSAGE = "Invalid Imput";
+    private static final String ERROR_MESSAGE = "Invalid Input";
     private static final String TEXT = "Enter information to purchase the ticket in numerical form";
     private static final String TEXT_DIALOG_ONE = "The price amounts to ";
     private static final String TEXT_DIALOG_TWO = "$. You will pay this amount to the box office"

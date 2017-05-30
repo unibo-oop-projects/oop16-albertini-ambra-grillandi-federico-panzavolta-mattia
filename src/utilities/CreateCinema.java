@@ -48,9 +48,9 @@ public final class CreateCinema {
      * It sets rooms in the cinema.
      */
     public static void setCinema() {
-        final String roomName = new String("SALA");
+        final String roomName = "SALA";
         for (int i = 0; i < N_ROOMS; i++) {
-            modelCinema.getRoomList().add(modelCinema.createRoom(roomName + String.valueOf(i), SEATS));
+            modelCinema.getRoomList().add(modelCinema.createRoom(roomName + i, SEATS));
         }
     }
 }

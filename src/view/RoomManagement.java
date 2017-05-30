@@ -24,13 +24,12 @@ import javax.swing.JTextField;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
-import controller.TitleException;
 import utilities.Genre;
 
 /**
  * This is the GUI for change a movie into a room.
  */
-public class RoomManagment extends JFrame {
+public class RoomManagement extends JFrame {
 
     private static final long serialVersionUID = -3605077778726372444L;
 
@@ -40,13 +39,14 @@ public class RoomManagment extends JFrame {
     private static final int ROWS = 5;
     private static final String CENTRAL_TEXT = "Insert here the parameters to create a new film"
             + " to associate with the selected room";
-    private static final String ERROR_MESSAGE = "Invalid Imput";
+    private static final String ERROR_MESSAGE = "Invalid Input";
     private static final String NORTHERN_TEXT = "Choose the room where you want to change the movie";
     private static final String SOUTHERN_TEXT = "Choose one of the following titles ONLY"
             + " if you want to project a movie you already have";
     private static final String TITLE = "Manage Cinema";
 
-    private final ButtonGroup bg = new ButtonGroup();
+    private final ButtonGroup bgSouth = new ButtonGroup();
+    private final ButtonGroup bgNorth = new ButtonGroup();
     private final JButton back = new JButton("Back");
     private final JButton submit = new JButton("Submit");
     private final JPanel panel = new JPanel();
@@ -76,7 +76,7 @@ public class RoomManagment extends JFrame {
     /**
      * Build a new GUI for change the movie into a selected room.
      */
-    public RoomManagment() {
+    public RoomManagement() {
         super();
 
         //Set dimension of the window
@@ -230,7 +230,7 @@ public class RoomManagment extends JFrame {
             public void keyReleased(final KeyEvent e) { }
             @Override
             public void keyTyped(final KeyEvent e) {
-                bg.clearSelection();
+                bgSouth.clearSelection();
             }
         };
     }
@@ -267,8 +267,9 @@ public class RoomManagment extends JFrame {
                             //Set the GUI not visible and return to the ownerMenu
                             setVisible(false);
                             view.ownerMenu();
-                        } catch (TitleException e1) {
-                            bg.clearSelection();
+                        } catch (Exception e1) {
+                            bgSouth.clearSelection();
+                            bgNorth.clearSelection();
                             selectedFilm = null;
                         }
                     }
@@ -294,7 +295,6 @@ public class RoomManagment extends JFrame {
 
         //Insert one button for each room in panel
         final int rooms = ViewImpl.getController().addRoomList().size();
-        final ButtonGroup bg = new ButtonGroup();
 
         for (int room = 0; room < rooms; room++) {
             final JRadioButton button = new JRadioButton("Sala n° " + (room + 1), false);
@@ -304,7 +304,7 @@ public class RoomManagment extends JFrame {
                 this.selectedRoom = Integer.parseInt(button.getName());
                 this.submit.setEnabled(true);
             });
-            bg.add(button);
+            this.bgNorth.add(button);
             panel.add(button);
         }
         return panel;
@@ -341,7 +341,7 @@ public class RoomManagment extends JFrame {
                 this.selectedFilm = film;
                 this.clearCentralPanel();
             });
-            this.bg.add(button);
+            this.bgSouth.add(button);
             panel.add(button);
         }
         //Add submit and back to panel

@@ -27,7 +27,7 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
 
     private final JButton submit = new JButton("Submit");
     private final JLabel text = new JLabel("Insert the correct password:");
-    private final JLabel passwordError = new JLabel("Invalid Imput");
+    private final JLabel passwordError = new JLabel("Invalid Input");
     private final JPasswordField password = new JPasswordField(15);
     private final ViewImpl view = new ViewImpl();
 
