@@ -58,7 +58,6 @@ public final class FilmController {
     public static void buyNewFilm(final int roomNumber, final String name, final int length, final Genre genre,
             final boolean over14, final boolean threeDim) throws NewFilmException {
         final Film newFilm = CreateCinema.getCinema().createFilm(name, length, genre, over14, threeDim);
-        final SaveAndReadFilm saveFilm = new SaveAndReadFilm();
         // If the new film title is equal to a film already in the film list, it will throw a NewFilmException.
         if (CreateCinema.getCinema().getFilmList().stream().anyMatch(
                 film -> CreateCinema.getCinema().getName(film).equals(CreateCinema.getCinema().getName(newFilm)))) {
@@ -68,9 +67,10 @@ public final class FilmController {
         try {
             CreateCinema.getCinema().buyFilm(newFilm);
         } catch (final IllegalArgumentException e) {
-            throw e;
+            throw new IllegalArgumentException();
         }
         // Loading of the new film in the file.
+        final SaveAndReadFilm saveFilm = new SaveAndReadFilm();
         saveFilm.setFilm(newFilm);
         saveFilm.save(CreateCinema.FILE_F);
         // It will set the new film in the room number 'roomNumber'.

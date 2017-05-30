@@ -10,7 +10,7 @@ import utilities.CreateCinema;
 public class DiscountControllerImpl implements DiscountController {
 
     // The discount on the booking.
-    private Discount discount = null;
+    private Discount discount;
 
     @Override
     public Discount checkDiscount(final int nTickets, final int nUnder14, final int nStudents)

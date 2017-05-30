@@ -20,8 +20,8 @@ public class ControllerImpl implements Controller {
     private final SetUser ownerC;
     private final SetUser staffC;
 
-    private int nTickets = 0;
-    private Discount discount = null;
+    private int nTickets;
+    private Discount discount;
 
     /**
      * This is the constructor of ControllerImpl.
@@ -68,7 +68,7 @@ public class ControllerImpl implements Controller {
             }
             return -1;
         } catch (final IllegalArgumentException e) {
-            throw e;
+            throw new IllegalArgumentException();
         }
     }
 

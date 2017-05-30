@@ -31,13 +31,15 @@ public final class RoomController {
             final List<String> list = new SaveAndReadRoom().read(CreateCinema.FILE_R);
             if (!list.isEmpty()) {
                 list.forEach(f -> {
+                    Film film;
                     if (!f.equals(" ")) {
                         try {
-                            CreateCinema.getCinema().setFilm(findFilm(f),
-                                    CreateCinema.getCinema().getRoomList().get(list.indexOf(f)));
+                            film = findFilm(f);
                         } catch (final TitleException e) {
-
+                            film = null;
                         }
+                        CreateCinema.getCinema().setFilm(film,
+                                CreateCinema.getCinema().getRoomList().get(list.indexOf(f)));
                     }
                 });
             }
@@ -56,7 +58,6 @@ public final class RoomController {
      *             if the title is not the one of a film in the film list.
      */
     public static void setFilmInRoom(final int roomNumber, final String title) throws TitleException {
-        final Film film = findFilm(title);
         final boolean check;
         // It checks if there is a film screened in that room. If there is it,
         // it checks if the other rooms in the cinema have a film screened.
@@ -64,11 +65,12 @@ public final class RoomController {
         // already full is impossible if there are other empty rooms.
         if (CreateCinema.getCinema().getFilmScreened(CreateCinema.getCinema().getRoomList().get(roomNumber)) != null) {
             check = CreateCinema.getCinema().getRoomList().stream()
-                    .anyMatch(r -> CreateCinema.getCinema().getFilmScreened(r).equals(null));
+                    .anyMatch(r -> CreateCinema.getCinema().getFilmScreened(r) == null);
             if (check) {
                 throw new IllegalStateException(ERROR);
             }
         }
+        final Film film = findFilm(title);
         CreateCinema.getCinema().setFilm(film, addRoomList().get(roomNumber));
         new SaveAndReadRoom().save(CreateCinema.FILE_R);
     }
