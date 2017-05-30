@@ -26,7 +26,7 @@ public class OwnerMenu extends JFrame {
     private final JButton balance = new JButton("Balance");
     private final JButton booking = new JButton("Booking");
     private final JButton mainMenu = new JButton("Main Menu'");
-    private final JButton roomManagment = new JButton("Room Managment");
+    private final JButton roomManagment = new JButton("Room Management");
     private final JPanel panel = new JPanel();
     private final ViewImpl view = new ViewImpl();
 
