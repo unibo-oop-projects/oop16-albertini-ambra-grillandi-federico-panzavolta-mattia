@@ -63,12 +63,12 @@ public class ViewImpl implements View {
     }
 
     @Override
-    public void verifyOwnerPassword() {
-        new VerifyPasswordImpl().listenerForOwner();
+    public void verifyOwnerPassword(final StartingView startingView) {
+        new VerifyPasswordImpl().listenerForOwner(startingView);
     }
 
     @Override
-    public void verifyStaffPassword() {
-        new VerifyPasswordImpl().listenerForStaff();
+    public void verifyStaffPassword(final StartingView startingView) {
+        new VerifyPasswordImpl().listenerForStaff(startingView);
     }
 }
