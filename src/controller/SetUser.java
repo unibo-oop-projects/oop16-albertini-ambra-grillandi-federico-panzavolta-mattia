@@ -66,7 +66,7 @@ public abstract class SetUser implements SaveAndRead<String> {
     public void reset() {
         check = false;
         setPassword(null);
-        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE_O))) {
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(FILE))) {
             w.flush();
         } catch (final IOException e) {
             System.out.println("ERRORE " + e.getMessage());
