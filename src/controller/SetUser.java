@@ -4,6 +4,7 @@ import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 
+import exceptions.PasswordException;
 import utilities.CreateCinema;
 
 /**

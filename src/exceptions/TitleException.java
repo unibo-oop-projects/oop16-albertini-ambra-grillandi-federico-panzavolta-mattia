@@ -1,4 +1,4 @@
-package controller;
+package exceptions;
 
 /**
  * It is the exception that is thrown when the the film researched 

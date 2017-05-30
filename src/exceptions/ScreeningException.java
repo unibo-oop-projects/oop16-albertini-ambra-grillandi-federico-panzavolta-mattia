@@ -1,4 +1,4 @@
-package controller;
+package exceptions;
 
 /**
  * this is the exception that is thrown when the empty seats in a screening are not enough for the booking.

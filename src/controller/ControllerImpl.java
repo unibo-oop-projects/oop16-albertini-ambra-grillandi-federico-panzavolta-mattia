@@ -3,6 +3,9 @@ package controller;
 import java.util.List;
 import java.util.Map;
 
+import exceptions.NewFilmException;
+import exceptions.PasswordException;
+import exceptions.TitleException;
 import model.Discount;
 import model.Film;
 import model.Room;

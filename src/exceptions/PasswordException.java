@@ -1,4 +1,4 @@
-package controller;
+package exceptions;
 
 /**
  * It is the exception that is thrown when the owner's password isn't correct.

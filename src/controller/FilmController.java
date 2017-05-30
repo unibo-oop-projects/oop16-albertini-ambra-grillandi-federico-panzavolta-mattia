@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import exceptions.NewFilmException;
+import exceptions.TitleException;
 import model.Film;
 import utilities.CreateCinema;
 import utilities.Genre;

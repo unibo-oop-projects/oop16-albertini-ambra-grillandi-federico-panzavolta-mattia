@@ -10,6 +10,8 @@ import java.util.Map;
 
 import org.junit.Test;
 
+import exceptions.NewFilmException;
+import exceptions.PasswordException;
 import model.Film;
 import model.Model;
 import model.Room;
