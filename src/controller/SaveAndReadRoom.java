@@ -18,7 +18,7 @@ import utilities.CreateCinema;
 public class SaveAndReadRoom implements SaveAndRead<List<String>> {
     private static final String ROOM_STR = "ROOM: ";
     private static final String SEATS_STR = "N .SEATS: ";
-    private static final String FILM_STR = "FILM";
+    private static final String FILM_STR = "FILM :";
 
     @Override
     public void save(final String fileName) {
@@ -33,7 +33,7 @@ public class SaveAndReadRoom implements SaveAndRead<List<String>> {
                     w.newLine();
                     w.write(SEATS_STR + CreateCinema.getCinema().getSeats(r));
                     w.newLine();
-                    w.write(FILM_STR + " :");
+                    w.write(FILM_STR);
                     if (CreateCinema.getCinema().getFilmScreened(r) != null) {
                         w.write(CreateCinema.getCinema().getName(CreateCinema.getCinema().getFilmScreened(r)));
                     }
@@ -62,8 +62,8 @@ public class SaveAndReadRoom implements SaveAndRead<List<String>> {
                     seatsList.add(Integer.parseInt(l.substring(SEATS_STR.length())));
                 }
                 if (l.contains(FILM_STR)) {
-                    if (l.length() > (FILM_STR + " :").length()) {
-                        filmList.add(l.substring((FILM_STR + " :").length()));
+                    if (l.length() > FILM_STR.length()) {
+                        filmList.add(l.substring(FILM_STR.length()));
                     } else {
                         filmList.add(" ");
                     }

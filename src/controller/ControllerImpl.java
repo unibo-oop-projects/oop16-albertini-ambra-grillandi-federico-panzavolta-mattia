@@ -16,7 +16,7 @@ public class ControllerImpl implements Controller {
 
     private final BookingController bookingC;
     private final DiscountController discountC;
-    private final ScreeningController screeningC;
+    private ScreeningController screeningC;
     private final SetUser ownerC;
     private final SetUser staffC;
 
@@ -29,7 +29,7 @@ public class ControllerImpl implements Controller {
     public ControllerImpl() {
         bookingC = new BookingControllerImpl();
         discountC = new DiscountControllerImpl();
-        screeningC = new ScreeningControllerImpl();
+        // screeningC = new ScreeningControllerImpl();
         ownerC = new SetOwner();
         staffC = new SetStaff();
     }
@@ -60,9 +60,11 @@ public class ControllerImpl implements Controller {
     public int searchRoom(final String filmTitle, final int nTickets) throws IllegalArgumentException {
         try {
             bookingC.searchRoom(filmTitle);
+            if (screeningC == null) {
+                addRoomList();
+            }
             if (nTickets < screeningC.emptySeats(CreateCinema.getCinema().getLayoutRoom(bookingC.getBookedRoom()))) {
-                final int[] array = CreateCinema.getCinema().getRoomList().stream()
-                        .filter(r -> r.equals(bookingC.getBookedRoom()))
+                final int[] array = addRoomList().stream().filter(r -> r.equals(bookingC.getBookedRoom()))
                         .mapToInt(r -> CreateCinema.getCinema().getRoomList().indexOf(r)).toArray();
                 return array[0];
             }
@@ -118,7 +120,9 @@ public class ControllerImpl implements Controller {
 
     @Override
     public List<Room> addRoomList() {
-        return RoomController.addRoomList();
+        final List<Room> roomList = RoomController.addRoomList();
+        screeningC = new ScreeningControllerImpl();
+        return roomList;
     }
 
     @Override
@@ -142,6 +146,9 @@ public class ControllerImpl implements Controller {
 
     @Override
     public List<Integer> getScreeningList() {
+        if (screeningC == null) {
+            addRoomList();
+        }
         return screeningC.getScreeningList();
     }
 

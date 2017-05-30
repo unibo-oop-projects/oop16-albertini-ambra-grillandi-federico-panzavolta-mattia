@@ -5,9 +5,6 @@ import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 
 import utilities.CreateCinema;
 
@@ -44,10 +41,9 @@ public class SetStaff extends SetUserImpl {
     @Override
     public String read(final String fileName) {
         try (BufferedReader r = new BufferedReader(new FileReader(fileName))) {
-            final List<String> list = new ArrayList<>(
-                    Arrays.asList(r.lines().filter(l -> l.contains(STAFF_STR)).toArray(String[]::new)));
-            if (list.isEmpty()) {
-                return list.get(0).substring(STAFF_STR.length());
+            final String[] list = r.lines().filter(l -> l.contains(STAFF_STR)).toArray(String[]::new);
+            if (list.length > 0) {
+                return list[0].substring(STAFF_STR.length());
             }
 
         } catch (final IOException e) {

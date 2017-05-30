@@ -38,8 +38,10 @@ public final class RoomController {
                         } catch (final TitleException e) {
                             film = null;
                         }
-                        CreateCinema.getCinema().setFilm(film,
-                                CreateCinema.getCinema().getRoomList().get(list.indexOf(f)));
+                        if (film != null) {
+                            CreateCinema.getCinema().setFilm(film,
+                                    CreateCinema.getCinema().getRoomList().get(list.indexOf(f)));
+                        }
                     }
                 });
             }

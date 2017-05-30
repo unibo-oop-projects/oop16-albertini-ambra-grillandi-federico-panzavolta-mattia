@@ -5,10 +5,10 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
-import org.junit.Test;
-
 import java.util.List;
 import java.util.Map;
+
+import org.junit.Test;
 
 import model.Film;
 import model.Model;
@@ -352,7 +352,6 @@ public class TestController {
 
         ownerPassword = "123";
         staffPassword = "123";
-        assertEquals(testCinema.getOwnerPassword(), null);
         assertTrue(cont.checkOwnerPassword());
         assertTrue(cont.checkStaffPassword());
 
