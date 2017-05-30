@@ -66,12 +66,12 @@ public class StartingView extends JFrame {
         //Add actionListner to the three button
         this.owner.addActionListener(e -> {
             //Call the view's method verifyOwnerPassword
-            this.view.verifyOwnerPassword();
+            this.view.verifyOwnerPassword(this);
         });
 
         this.staff.addActionListener(e -> {
             //Call the view's method verifyStaffPassword
-            this.view.verifyStaffPassword();
+            this.view.verifyStaffPassword(this);
         });
 
         this.client.addActionListener(e -> {

@@ -22,22 +22,29 @@ public interface View {
 
     /**
      * This method initialize a new instance of class SelectFilm.
-     * @param nTickets the parameter to know the number of booked tickets.
+     *
+     * @param nTickets
+     *            the parameter to know the number of booked tickets.
      */
-    void selectFilm(final int nTickets);
+    void selectFilm(int nTickets);
 
     /**
      * This method initialize a new instance of class SelectSeatsInRoom.
-     * @param selectedRoom the parameter to know the room in which the film are projected.
-     * @param nTickets the parameter to know the number of booked tickets.
+     *
+     * @param selectedRoom
+     *            the parameter to know the room in which the film are projected.
+     * @param nTickets
+     *            the parameter to know the number of booked tickets.
      */
-    void selectSeatsInRoom(final int selectedRoom, final int nTickets);
+    void selectSeatsInRoom(int selectedRoom, int nTickets);
 
     /**
      * This method initialize a new instance of class SetDiscount.
-     * @param online the parameter to know if the booking is online or not.
+     *
+     * @param online
+     *            the parameter to know if the booking is online or not.
      */
-    void setDiscount(final boolean online);
+    void setDiscount(boolean online);
 
     /**
      * This method initialize a new instance of class SetPasswordImpl to set the owner's password.
@@ -56,11 +63,17 @@ public interface View {
 
     /**
      * This method initialize a new instance of class VerifyPasswordImpl to verify the owner's password.
+     * 
+     * @param startingView
+     *            the starting view to set invisible after the insert of the correct password.
      */
-    void verifyOwnerPassword();
+    void verifyOwnerPassword(StartingView startingView);
 
     /**
      * This method initialize a new instance of class VerifyPasswordImpl to verify the staff's password.
+     * 
+     * @param startingView
+     *            the starting view to set invisible after the insert of the correct password.
      */
-    void verifyStaffPassword();
+    void verifyStaffPassword(StartingView startingView);
 }

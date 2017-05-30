@@ -81,7 +81,7 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
     }
 
     @Override
-    public void listenerForOwner() {
+    public void listenerForOwner(final StartingView startingView) {
         this.submit.addActionListener(new ActionListener() {
             /*Verify the input password with owner's password, call the view's method roomManagement
             and set this GUI not visible*/
@@ -91,6 +91,7 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
                 try {
                     ViewImpl.getController().insertPasswordForOwner(new String(password.getPassword()));
                     setVisible(false);
+                    startingView.setVisible(false);
                     view.ownerMenu();
                 } catch (PasswordException e1) {
                     passwordWrong();
@@ -103,7 +104,7 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
     }
 
     @Override
-    public void listenerForStaff() {
+    public void listenerForStaff(final StartingView startingView) {
         this.submit.addActionListener(new ActionListener() {
             /*Verify the input password with staff's password, call the view's method setDiscount
             and set this GUI not visible*/
@@ -113,6 +114,7 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
                 try {
                     ViewImpl.getController().insertPasswordForStaff(new String(password.getPassword()));
                     setVisible(false);
+                    startingView.setVisible(false);
                     view.setDiscount(false);
                 } catch (PasswordException e1) {
                     passwordWrong();
