@@ -20,27 +20,6 @@ public interface Controller {
      */
     BookingController getBookingC();
 
-    /**
-     * It is the getter for the field screeningC.
-     *
-     * @return the value of screeningC.
-     */
-    ScreeningController getScreeningC();
-
-    /**
-     * It is the getter for ownerC.
-     *
-     * @return the value of the field ownerC.
-     */
-    SetUser getOwnerC();
-
-    /**
-     * It is the getter of staffC.
-     *
-     * @return the value of staffC.
-     */
-    SetUser getStaffC();
-
     // These methods use methods of BookingController.
     /**
      * It searches the room using searchRoom() from BookingController.
@@ -111,25 +90,6 @@ public interface Controller {
     List<Film> addFilmList();
 
     /**
-     * It uses addRoomList() of FilmController.
-     *
-     * @return the list of room in the cinema.
-     */
-    List<Room> addRoomList();
-
-    /**
-     * It uses setFilmInRoom() of FilmController.
-     *
-     * @param roomNumber
-     *            the position of the room in the roomList.
-     * @param title
-     *            of the film.
-     * @throws TitleException
-     *             if the film with this title does not exist.
-     */
-    void setFilmInRoom(int roomNumber, String title) throws TitleException;
-
-    /**
      * It uses buyNewFilm() of FilmController.
      *
      * @param roomNumber
@@ -156,6 +116,33 @@ public interface Controller {
      * @return the list of titles of all the movies bought by the cinema.
      */
     List<String> getTitlesList();
+
+    // These methods use methods of RoomController.
+    /**
+     * It uses addRoomList() of RoomController.
+     *
+     * @return the list of room in the cinema.
+     */
+    List<Room> addRoomList();
+
+    /**
+     * It uses setFilmInRoom() of RoomController.
+     *
+     * @param roomNumber
+     *            the position of the room in the roomList.
+     * @param title
+     *            of the film.
+     * @throws TitleException
+     *             if the film with this title does not exist.
+     */
+    void setFilmInRoom(int roomNumber, String title) throws TitleException;
+
+    /**
+     * It uses returnFilmsScreened() of RoomController.
+     *
+     * @return the list of titles of the movies screened in rooms.
+     */
+    List<String> getScreenedTitlesList();
 
     // These methods use methods of ScreeningController.
     /**

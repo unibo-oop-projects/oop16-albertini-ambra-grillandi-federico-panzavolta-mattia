@@ -29,7 +29,6 @@ public class ControllerImpl implements Controller {
     public ControllerImpl() {
         bookingC = new BookingControllerImpl();
         discountC = new DiscountControllerImpl();
-        // screeningC = new ScreeningControllerImpl();
         ownerC = new SetOwner();
         staffC = new SetStaff();
     }
@@ -37,21 +36,6 @@ public class ControllerImpl implements Controller {
     @Override
     public BookingController getBookingC() {
         return bookingC;
-    }
-
-    @Override
-    public ScreeningController getScreeningC() {
-        return screeningC;
-    }
-
-    @Override
-    public SetUser getOwnerC() {
-        return ownerC;
-    }
-
-    @Override
-    public SetUser getStaffC() {
-        return staffC;
     }
 
     // They call methods of BookingController.
@@ -119,6 +103,20 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
+    public void buyNewFilm(final int roomNumber, final String name, final int length, final Genre genre,
+            final boolean over14, final boolean threeDim) throws NewFilmException {
+        FilmController.buyNewFilm(roomNumber, name, length, genre, over14, threeDim);
+        new SaveAndReadBalance().save(CreateCinema.FILE_B);
+    }
+
+    @Override
+    public List<String> getTitlesList() {
+        return FilmController.returnTitles();
+    }
+
+    // They use methods of RoomController
+
+    @Override
     public List<Room> addRoomList() {
         final List<Room> roomList = RoomController.addRoomList();
         screeningC = new ScreeningControllerImpl();
@@ -131,15 +129,8 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
-    public void buyNewFilm(final int roomNumber, final String name, final int length, final Genre genre,
-            final boolean over14, final boolean threeDim) throws NewFilmException {
-        FilmController.buyNewFilm(roomNumber, name, length, genre, over14, threeDim);
-        new SaveAndReadBalance().save(CreateCinema.FILE_B);
-    }
-
-    @Override
-    public List<String> getTitlesList() {
-        return FilmController.returnTitles();
+    public List<String> getScreenedTitlesList() {
+        return RoomController.returnFilmScreened();
     }
 
     // They use methods of ScreeningController.

@@ -77,6 +77,18 @@ public final class RoomController {
     }
 
     /**
+     * @return the list of titles of all the movies screened in rooms.
+     */
+    public static List<String> returnFilmsScreened() {
+        final List<Room> roomList = addRoomList();
+        // It creates a list of string transforming the list of film in a list of titles.
+        return new ArrayList<String>(
+                Arrays.asList(roomList.stream().filter(r -> CreateCinema.getCinema().getFilmScreened(r) != null)
+                        .map(f -> CreateCinema.getCinema().getName(CreateCinema.getCinema().getFilmScreened(f)))
+                        .toArray(String[]::new)));
+    }
+
+    /**
      * It finds the film that has the title passed as argument.
      *
      * @param title
