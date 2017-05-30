@@ -12,10 +12,10 @@ import java.util.Map;
  */
 public class RoomImpl implements Room {
 
-    private static final int FIRST_DIVISOR = 10;
-    private static final int SECOND_DIVISOR = 15;
-    private static final int THIRD_DIVISOR = 20;
-    private static final int FOURTH_DIVISOR = 25;
+    private static final int DIVIDE_FOR_10 = 10;
+    private static final int DIVIDE_FOR_15 = 15;
+    private static final int DIVIDE_FOR_20 = 20;
+    private static final int DIVIDE_FOR_25 = 25;
     private static final int FIRST_LIMIT_OF_SEATS = 150;
     private static final int SECOND_LIMIT_OF_SEATS = 250;
     private static final int THIRD_LIMIT_OF_SEATS = 350;
@@ -53,19 +53,19 @@ public class RoomImpl implements Room {
         this.roomName = roomName;
         this.seatsDispositionMap = new HashMap<>();
         if (this.seats <= FIRST_LIMIT_OF_SEATS) {
-            this.rows = this.seats / FIRST_DIVISOR;
-            this.seatsForRow = FIRST_DIVISOR;
+            this.rows = this.seats / DIVIDE_FOR_10;
+            this.seatsForRow = DIVIDE_FOR_10;
         } else {
             if (this.seats > FIRST_LIMIT_OF_SEATS && this.seats <= SECOND_LIMIT_OF_SEATS) {
-                this.rows = this.seats / SECOND_DIVISOR;
-                this.seatsForRow = SECOND_DIVISOR;
+                this.rows = this.seats / DIVIDE_FOR_15;
+                this.seatsForRow = DIVIDE_FOR_15;
             } else {
                 if (this.seats > SECOND_LIMIT_OF_SEATS && this.seats < THIRD_LIMIT_OF_SEATS) {
-                    this.rows = this.seats / THIRD_DIVISOR;
-                    this.seatsForRow = THIRD_DIVISOR;
+                    this.rows = this.seats / DIVIDE_FOR_20;
+                    this.seatsForRow = DIVIDE_FOR_20;
                 } else {
-                    this.rows = this.seats / FOURTH_DIVISOR;
-                    this.seatsForRow = FOURTH_DIVISOR;
+                    this.rows = this.seats / DIVIDE_FOR_25;
+                    this.seatsForRow = DIVIDE_FOR_25;
                 }
             }
         }

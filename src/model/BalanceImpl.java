@@ -65,7 +65,7 @@ public class BalanceImpl implements Balance {
 
     @Override
     public void incBoxOffice(final double money) {
-        this.boxOffice += money;
+        this.boxOffice = money;
         computeBudget(getBoxOffice());
     }
 

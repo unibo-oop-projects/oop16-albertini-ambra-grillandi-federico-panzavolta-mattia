@@ -17,7 +17,7 @@ public interface Room {
      *         the layout of the room
      * @return 
      */
-    void setLayoutRoom(final Map<Character, List<Boolean>> newMapLayout);
+    void setLayoutRoom(Map<Character, List<Boolean>> newMapLayout);
 
     /**
      * Return the film screened in this room.
