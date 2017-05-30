@@ -32,7 +32,6 @@ public class SelectFilm extends JFrame {
     private final JButton mainMenu = new JButton("Main Menu'");
     private final JButton submit = new JButton("submit");
     private final JPanel panel = new JPanel();
-    private final ViewImpl view = new ViewImpl();
 
     private JComboBox<String> cbox;
     private String selectedFilm;
@@ -68,7 +67,7 @@ public class SelectFilm extends JFrame {
             final int selectedRoom = ViewImpl.getController().searchRoom(this.selectedFilm, nTickets);
             if (selectedRoom >= 0) {
                 this.setVisible(false);
-                this.view.selectSeatsInRoom(selectedRoom, nTickets);
+                ViewImpl.getView().selectSeatsInRoom(selectedRoom, nTickets);
             } else {
                 //If selectedRoom is less then 0, show a message dialog
                 JOptionPane.showMessageDialog(this, TEXT_DIALOG, TITLE, JOptionPane.DEFAULT_OPTION);
@@ -78,7 +77,7 @@ public class SelectFilm extends JFrame {
         //Add actionListener to mainMenu button
         this.mainMenu.addActionListener(e -> {
             this.setVisible(false);
-            this.view.startingView();
+            ViewImpl.getView().startingView();
         });
 
         //Fix last setting
@@ -95,7 +94,7 @@ public class SelectFilm extends JFrame {
      */
     private void insertFilmList() {
         //Insert the films' title in JComboBox
-        final List<String> film = ViewImpl.getController().getTitlesList();
+        final List<String> film = ViewImpl.getController().getScreenedTitlesList();
         /*final List<String> film = new ArrayList<>();
         film.add(0, "Avatar");
         film.add(1, "BoxOffice");

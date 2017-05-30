@@ -29,7 +29,6 @@ public class StartingView extends JFrame {
     private final JButton owner = new JButton("Owner");
     private final JButton staff = new JButton("Staff");
     private final JPanel panel = new JPanel();
-    private final ViewImpl view = new ViewImpl();
 
     /**
      * Builds a new GUI.
@@ -66,18 +65,18 @@ public class StartingView extends JFrame {
         //Add actionListner to the three button
         this.owner.addActionListener(e -> {
             //Call the view's method verifyOwnerPassword
-            this.view.verifyOwnerPassword(this);
+            ViewImpl.getView().verifyOwnerPassword(this);
         });
 
         this.staff.addActionListener(e -> {
             //Call the view's method verifyStaffPassword
-            this.view.verifyStaffPassword(this);
+            ViewImpl.getView().verifyStaffPassword(this);
         });
 
         this.client.addActionListener(e -> {
             ///Call the view's method setDiscount and set this GUI not visible
             this.setVisible(false);
-            this.view.setDiscount(true);
+            ViewImpl.getView().setDiscount(true);
         });
 
         //Fix last setting
@@ -89,11 +88,11 @@ public class StartingView extends JFrame {
 
         //Set owner's password only if he doesn't have it
         if (!ViewImpl.getController().checkOwnerPassword()) {
-            this.view.setOwnerPassword();
+            ViewImpl.getView().setOwnerPassword();
         }
         //Set staff's password only if he doesn't have it
         if (!ViewImpl.getController().checkStaffPassword()) {
-            this.view.setStaffPassword();
+            ViewImpl.getView().setStaffPassword();
         }
     }
 }

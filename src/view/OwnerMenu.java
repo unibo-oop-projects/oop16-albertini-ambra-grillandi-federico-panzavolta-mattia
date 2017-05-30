@@ -28,7 +28,6 @@ public class OwnerMenu extends JFrame {
     private final JButton mainMenu = new JButton("Main Menu'");
     private final JButton roomManagment = new JButton("Room Management");
     private final JPanel panel = new JPanel();
-    private final ViewImpl view = new ViewImpl();
 
     /**
      * Build a new GUI for manage the cinema.
@@ -58,23 +57,23 @@ public class OwnerMenu extends JFrame {
         this.roomManagment.addActionListener(e -> {
             //Set the GUI not visible and call the view's method roomManagement
             this.setVisible(false);
-            this.view.roomManagement();
+            ViewImpl.getView().roomManagement();
         });
 
         this.balance.addActionListener(e -> {
             //Call the view's method cinemaBalance
-            this.view.cinemaBalance();
+            ViewImpl.getView().cinemaBalance();
         });
 
         this.booking.addActionListener(e -> {
             //Set the GUI not visible and call the view's method setDiscount
             this.setVisible(false);
-            this.view.setDiscount(false);
+            ViewImpl.getView().setDiscount(false);
         });
 
         this.mainMenu.addActionListener(e -> {
             this.setVisible(false);
-            this.view.startingView();
+            ViewImpl.getView().startingView();
         });
 
         //Fix last setting

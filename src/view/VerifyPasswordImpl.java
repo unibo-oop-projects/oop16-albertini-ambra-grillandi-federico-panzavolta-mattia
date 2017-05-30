@@ -29,7 +29,6 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
     private final JLabel text = new JLabel("Insert the correct password:");
     private final JLabel passwordError = new JLabel("Invalid Input");
     private final JPasswordField password = new JPasswordField(15);
-    private final ViewImpl view = new ViewImpl();
 
     /**
      * Build the standard GUI to verify passwords.
@@ -92,7 +91,7 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
                     ViewImpl.getController().insertPasswordForOwner(new String(password.getPassword()));
                     setVisible(false);
                     startingView.setVisible(false);
-                    view.ownerMenu();
+                    ViewImpl.getView().ownerMenu();
                 } catch (PasswordException e1) {
                     passwordWrong();
                 }
@@ -115,7 +114,7 @@ public class VerifyPasswordImpl extends JDialog implements VerifyPassword {
                     ViewImpl.getController().insertPasswordForStaff(new String(password.getPassword()));
                     setVisible(false);
                     startingView.setVisible(false);
-                    view.setDiscount(false);
+                    ViewImpl.getView().setDiscount(false);
                 } catch (PasswordException e1) {
                     passwordWrong();
                 }
