@@ -130,7 +130,7 @@ public class ControllerImpl implements Controller {
 
     @Override
     public List<String> getScreenedTitlesList() {
-        return RoomController.returnFilmScreened();
+        return RoomController.returnFilmsScreened();
     }
 
     // They use methods of ScreeningController.
