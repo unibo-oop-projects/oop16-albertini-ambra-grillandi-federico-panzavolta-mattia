@@ -22,6 +22,7 @@ public class ControllerImpl implements Controller {
 
     private int nTickets;
     private Discount discount;
+    private double price;
 
     /**
      * This is the constructor of ControllerImpl.
@@ -50,6 +51,7 @@ public class ControllerImpl implements Controller {
             if (nTickets < screeningC.emptySeats(CreateCinema.getCinema().getLayoutRoom(bookingC.getBookedRoom()))) {
                 final int[] array = addRoomList().stream().filter(r -> r.equals(bookingC.getBookedRoom()))
                         .mapToInt(r -> CreateCinema.getCinema().getRoomList().indexOf(r)).toArray();
+                new SaveAndReadBalance().save();
                 return array[0];
             }
             return -1;
@@ -60,8 +62,7 @@ public class ControllerImpl implements Controller {
 
     @Override
     public double booking(final boolean isOnline) {
-        final double price = bookingC.setBooking(isOnline, nTickets, discount);
-        // new SaveAndReadBalance().save(CreateCinema.FILE_B);
+        price = bookingC.setBooking(isOnline, nTickets, discount);
         return price;
     }
 
