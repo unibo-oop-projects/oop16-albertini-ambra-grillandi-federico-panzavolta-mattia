@@ -18,9 +18,9 @@ public class ModelImpl implements Model {
     */
     public static final int MAX_TICKETS = 20;
 
-    private Balance balance;
-    private Cinema cinema;
-    private Owner owner;
+    private final Balance balance;
+    private final Cinema cinema;
+    private final Owner owner;
 
     /**
      * Builds a new {@link ModelImpl}.
@@ -215,12 +215,14 @@ public class ModelImpl implements Model {
     public double getTicketCost() {
         return this.balance.getTicketCost();
     }
-    
-    public void setRoomForBooking(Booking booking, Room room) {
-    	booking.setRoomForBooking(room);
+
+    @Override
+    public void setRoomForBooking(final Booking booking, final Room room) {
+        booking.setRoomForBooking(room);
     }
-    
-    public Room getRoomForBooking(Booking booking) {
-    	return booking.getRoomForBooking();
+
+    @Override
+    public Room getRoomForBooking(final Booking booking) {
+        return booking.getRoomForBooking();
     }
 }

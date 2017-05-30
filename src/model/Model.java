@@ -47,13 +47,9 @@ public interface Model {
     *           true if you want to buy the tickets online
     * @param nTickets
     *           the number of tickets to buy
-    * @param room
-    *           the room where the film is screened
-    * @throws IllegalArgumentException
-    *           if the number of tickets is more than the number of seats
     * @return a new Booking object
     */
-    Booking createBooking(Boolean online, int nTickets) throws IllegalArgumentException;
+    Booking createBooking(Boolean online, int nTickets);
 
    /**
     * Create a new Discount object.
@@ -330,8 +326,24 @@ public interface Model {
      * @return the cost of the ticket
      */
     double getTicketCost();
-    
+
+
+   /**
+    * Set the room where to watch the movie.
+    * 
+    * @param booking
+    *         the interested booking
+    * @param room
+    *         the room where to watch the movie
+    */
     void setRoomForBooking(Booking booking, Room room);
-    
+
+   /**
+    * Return the room where you watch the movie.
+    * 
+    * @param booking
+    *         the interested booking
+    * @return the room where you watch the movie
+    */
     Room getRoomForBooking(Booking booking);
 }

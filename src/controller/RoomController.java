@@ -63,9 +63,14 @@ public final class RoomController {
         // it checks if the other rooms in the cinema have a film screened.
         // If they haven't it throws an exception because setting a new film in a room
         // already full is impossible if there are other empty rooms.
+<<<<<<< HEAD
         if (CreateCinema.getCinema().getFilmScreened(CreateCinema.getCinema().getRoomList().get(roomNumber)) != null) {
             check = CreateCinema.getCinema().getRoomList().stream()
                     .anyMatch(r -> CreateCinema.getCinema().getFilmScreened(r) == null);
+=======
+        if (CreateCinema.getCinema().getFilmScreened(addRoomList().get(roomNumber)) != null) {
+            check = addRoomList().stream().anyMatch(r -> CreateCinema.getCinema().getFilmScreened(r) == null);
+>>>>>>> 5ab25792591e2ac5af055c9a22341cd6f13d5f3d
             if (check) {
                 throw new IllegalStateException(ERROR);
             }
