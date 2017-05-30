@@ -13,6 +13,7 @@ public class BookingImpl implements Booking {
     private static final int MAX_TICKETS = 20;
 
     private Boolean online;
+    private Room room;
     private final int nTickets;
 
     /**
@@ -27,30 +28,30 @@ public class BookingImpl implements Booking {
      * @throws IllegalArgumentException
      *           if the number of tickets is more than the number of seats
      */
-    public BookingImpl(final Boolean online, final int nTickets, final Room room) throws IllegalArgumentException {
-        if (room.isFull()) {
-            final String msg = "You can't book any more tickets";
-            throw new IllegalArgumentException(msg);
-        }
+    public BookingImpl(final Boolean online, final int nTickets) {
         this.nTickets = nTickets;
         if (this.nTickets > MAX_TICKETS) {
             final String msg = "The number of ticket is more than the number of seats";
             throw new IllegalArgumentException(msg);
         }
-        if (room.getSeatsLeftToBook() - this.nTickets < 0) {
-            final String msg = "The number of tickets is more than the number of seats";
-            throw new IllegalArgumentException(msg);
-        }
-        if (room.getSeatsLeftToBook() - nTickets == 0) {
-            room.setSeatsStatus(true);
-        }
-        room.setSeatsLeftToBook(nTickets);
         this.online = online;
     }
 
     @Override
-    public Boolean setOnline() {
-        return true;
+    public void setOnline() {
+        if (this.online) {
+            this.online = false;
+        } else {
+            this.online = true;
+        }
+    }
+    
+    public void setRoomForBooking(final Room room) {
+    	this.room = room;
+    }
+    
+    public Room getRoomForBooking() {
+    	return this.room;
     }
 
     @Override

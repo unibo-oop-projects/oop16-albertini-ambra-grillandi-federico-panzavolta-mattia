@@ -53,7 +53,7 @@ public interface Model {
     *           if the number of tickets is more than the number of seats
     * @return a new Booking object
     */
-    Booking createBooking(Boolean online, int nTickets, Room room) throws IllegalArgumentException;
+    Booking createBooking(Boolean online, int nTickets) throws IllegalArgumentException;
 
    /**
     * Create a new Discount object.
@@ -64,13 +64,7 @@ public interface Model {
     *             the number of people who are students
     * @return a new Discount object
     */
-	Discount createDiscount(int nUnder14, int nStudents);
-
-	Balance createBalance(double ticketCost);
-
-	Cinema createCinema(int nRooms);
-
-	Owner createOwner();
+    Discount createDiscount(int nUnder14, int nStudents);
 
    /**
     * Return this Balance object.
@@ -336,4 +330,8 @@ public interface Model {
      * @return the cost of the ticket
      */
     double getTicketCost();
+    
+    void setRoomForBooking(Booking booking, Room room);
+    
+    Room getRoomForBooking(Booking booking);
 }

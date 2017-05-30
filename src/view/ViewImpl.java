@@ -29,7 +29,7 @@ public class ViewImpl implements View {
 
     @Override
     public void roomManagement() {
-        new RoomManagment();
+        new RoomManagement();
     }
 
     @Override

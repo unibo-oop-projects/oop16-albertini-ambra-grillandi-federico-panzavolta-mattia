@@ -21,9 +21,11 @@ public class RoomImpl implements Room {
     private static final int THIRD_LIMIT_OF_SEATS = 350;
     private static final int MIN_SEATS = 100;
     private static final int MAX_SEATS = 400;
-    private static final int FILM_LENGHT_FOR_ONE_MORE_SCREENING = 150;
+    private static final int FILM_LENGTH_150 = 150;
+    private static final int FILM_LENGTH_300 = 300;
     private static final int THREE_PROJECTIONS = 3;
     private static final int TWO_PROJECTIONS = 2;
+    private static final int ONE_PROJECTION = 1;
     private static final int CONVERSION_TO_CHAR = 65;
 
     private final String roomName;
@@ -104,13 +106,16 @@ public class RoomImpl implements Room {
             final String msg = "You have just setted the number of times this film is screened";
             throw new IllegalArgumentException(msg);
         }
-        if (filmLength > FILM_LENGHT_FOR_ONE_MORE_SCREENING) {
-            this.nScreenings = TWO_PROJECTIONS;
-            return this.nScreenings;
-        } else {
+        if (filmLength < FILM_LENGTH_150) {
             this.nScreenings = THREE_PROJECTIONS;
-            return this.nScreenings;
+        } else {
+            if (filmLength > FILM_LENGTH_150 && filmLength < FILM_LENGTH_300) {
+                this.nScreenings = TWO_PROJECTIONS;
+            } else {
+                  this.nScreenings = ONE_PROJECTION;
+              }
         }
+        return this.nScreenings;
     }
 
     @Override

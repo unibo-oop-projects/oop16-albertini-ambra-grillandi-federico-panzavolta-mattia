@@ -6,11 +6,9 @@ package model;
 public interface Booking {
 
      /**
-     * Choose if you buy tickets online.
-     * 
-     * @return true if you choose to buy tickets online
+     * Choose if you buy tickets online (true).
      */
-    Boolean setOnline();
+    void setOnline();
 
      /**
      * Return the price of the tickets.
@@ -22,4 +20,8 @@ public interface Booking {
      * @return the total price of the tickets bought with discount applied
      */
     double computePrice(Discount discount, Balance balance);
+    
+    void setRoomForBooking(Room room);
+    
+    Room getRoomForBooking();
 }

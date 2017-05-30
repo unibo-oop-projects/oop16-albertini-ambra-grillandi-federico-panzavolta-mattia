@@ -23,7 +23,7 @@ public class SetPasswordImpl extends JDialog implements SetPassword {
 
     private static final int COLS = 3;
     private static final int ROWS = 2;
-    private static final String ERROR_MESSAGE = "Invalid Imput";
+    private static final String ERROR_MESSAGE = "Invalid Input";
     private static final String OWNER_TITLE = "Set password for the owner";
     private static final String STAFF_TITLE = "Set password for the staff";
 
