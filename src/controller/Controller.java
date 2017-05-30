@@ -178,7 +178,7 @@ public interface Controller {
     void setSeatsPosition(Map<Character, List<Boolean>> map, int screening, int room);
 
     /**
-     * It use getScreeningListForRoom() of ScreeningController.
+     * It uses getScreeningListForRoom() of ScreeningController.
      *
      * @param pos
      *            the room in which they want to book seats.

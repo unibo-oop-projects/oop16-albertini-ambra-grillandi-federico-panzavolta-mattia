@@ -6,6 +6,7 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 import java.util.List;
+import java.util.Map;
 
 import model.Film;
 import model.Model;
@@ -300,6 +301,10 @@ public class Test {
         for (int i = 0; i < testCinema.getRoomList().size(); i++) {
             assertTrue(testCinema.getScreening(testCinema.getRoomList().get(i)) == cont.getScreeningList().get(i));
         }
+        final List<Map<Character, List<Boolean>>> room = cont.getScreeningListForRoom(0);
+        assertFalse(room.isEmpty());
+        cont.setSeatsPosition(room.get(1), 1, 0);
+        assertFalse(room.get(1).isEmpty());
     }
 
     /**
