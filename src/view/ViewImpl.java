@@ -9,6 +9,7 @@ import controller.ControllerImpl;
 public class ViewImpl implements View {
 
     private static final Controller CONTROLLER = new ControllerImpl();
+    private static final View VIEW = new ViewImpl();
 
     @Override
     public void cinemaBalance() {
@@ -20,6 +21,13 @@ public class ViewImpl implements View {
      */
     public static Controller getController() {
         return CONTROLLER;
+    }
+
+    /**
+     * @return the view to use in every view class.
+     */
+    public static View getView() {
+        return VIEW;
     }
 
     @Override

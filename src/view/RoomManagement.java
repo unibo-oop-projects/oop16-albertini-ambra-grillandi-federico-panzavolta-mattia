@@ -64,7 +64,6 @@ public class RoomManagement extends JFrame {
 
     private final JLabel over14 = new JLabel("Film is over14?:");
     private final JLabel threeDim = new JLabel("Film is 3D?:");
-    private final ViewImpl view = new ViewImpl();
 
     private boolean is3D;
     private boolean isOver14;
@@ -252,7 +251,7 @@ public class RoomManagement extends JFrame {
 
                     //Set the GUI not visible and return to the ownerMenu
                     setVisible(false);
-                    view.ownerMenu();
+                    ViewImpl.getView().ownerMenu();
                 } catch (Exception e) {
                     if (selectedFilm == null) {
                         clearCentralPanel();
@@ -266,7 +265,7 @@ public class RoomManagement extends JFrame {
 
                             //Set the GUI not visible and return to the ownerMenu
                             setVisible(false);
-                            view.ownerMenu();
+                            ViewImpl.getView().ownerMenu();
                         } catch (Exception e1) {
                             bgSouth.clearSelection();
                             bgNorth.clearSelection();
@@ -351,7 +350,7 @@ public class RoomManagement extends JFrame {
         //Add actionListener to back button
         this.back.addActionListener(e -> {
             this.setVisible(false);
-            this.view.ownerMenu();
+            ViewImpl.getView().ownerMenu();
         });
 
         //Add actionListener to submit and set it disable

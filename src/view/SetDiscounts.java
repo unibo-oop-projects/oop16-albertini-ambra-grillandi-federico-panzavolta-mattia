@@ -52,7 +52,6 @@ public class SetDiscounts extends JFrame {
     private final JTextField studentsText = new JTextField(3);
     private final JLabel studentsError = new JLabel(ERROR_MESSAGE);
     private final JPanel panel = new JPanel();
-    private final ViewImpl view = new ViewImpl();
 
     private double price;
     private int nTickets;
@@ -164,7 +163,7 @@ public class SetDiscounts extends JFrame {
         //Add actionListener to mainMenu button
         this.mainMenu.addActionListener(e -> {
             this.setVisible(false);
-            this.view.startingView();
+            ViewImpl.getView().startingView();
         });
 
         //Fix last setting
@@ -216,7 +215,7 @@ public class SetDiscounts extends JFrame {
                     JOptionPane.showMessageDialog(SetDiscounts.this, TEXT_DIALOG_ONE + price + TEXT_DIALOG_TWO,
                             TITLE, JOptionPane.DEFAULT_OPTION);
                     setVisible(false);
-                    view.selectFilm(nTickets);
+                    ViewImpl.getView().selectFilm(nTickets);
                 }
             }
         };

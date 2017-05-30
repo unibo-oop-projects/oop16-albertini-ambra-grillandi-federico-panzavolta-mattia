@@ -40,7 +40,6 @@ public class SelectSeatsInRoom extends JFrame {
     private final int selectedRoom;
     private final JPanel panel = new JPanel();
     private final List<JRadioButton> list = new ArrayList<>();
-    private final ViewImpl view = new ViewImpl();
 
     private int nTickets;
     private int selectedProjection;
@@ -232,7 +231,7 @@ public class SelectSeatsInRoom extends JFrame {
                 ViewImpl.getController().setSeatsPosition(projectionMaps.get(selectedProjection),
                         selectedProjection, selectedRoom);
                 SelectSeatsInRoom.this.setVisible(false);
-                view.startingView();
+                ViewImpl.getView().startingView();
             }
         }
     }
