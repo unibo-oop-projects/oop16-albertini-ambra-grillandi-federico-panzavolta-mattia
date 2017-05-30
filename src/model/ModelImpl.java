@@ -12,6 +12,10 @@ import utilities.Genre;
  */
 public class ModelImpl implements Model {
 
+   /**
+    * @value MAX_TICKETS
+    *          max number of tickets that you can book at time
+    */
     public static final int MAX_TICKETS = 20;
 
     private Balance balance;
@@ -43,28 +47,13 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public Booking createBooking(final Boolean online, final int nTickets, final Room room) {
-        return new BookingImpl(online, nTickets, room);
+    public Booking createBooking(final Boolean online, final int nTickets) {
+        return new BookingImpl(online, nTickets);
     }
 
     @Override
     public Discount createDiscount(final int nUnder14, final int nStudents) {
         return new DiscountImpl(nUnder14, nStudents);
-    }
-
-    public Cinema createCinema(final int nRooms) {
-    	this.cinema = new CinemaImpl(nRooms);
-    	return this.cinema;
-    }
-
-    public Balance createBalance(final double ticketCost) {
-    	this.balance = new BalanceImpl (ticketCost);
-    	return this.balance;
-    }
-
-    public Owner createOwner() {
-    	this.owner = new OwnerImpl();
-    	return this.owner;
     }
 
     @Override
@@ -225,5 +214,13 @@ public class ModelImpl implements Model {
     @Override
     public double getTicketCost() {
         return this.balance.getTicketCost();
+    }
+    
+    public void setRoomForBooking(Booking booking, Room room) {
+    	booking.setRoomForBooking(room);
+    }
+    
+    public Room getRoomForBooking(Booking booking) {
+    	return booking.getRoomForBooking();
     }
 }
