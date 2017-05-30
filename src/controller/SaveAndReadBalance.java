@@ -37,11 +37,11 @@ public class SaveAndReadBalance implements SaveAndRead<Double> {
         try (BufferedWriter w = new BufferedWriter(new FileWriter(fileName))) {
             // It will save budget, box office and expense in different lines,
             // after a string used to recognize them.
-            w.write(BALANCE_STR + String.valueOf(CreateCinema.getCinema().getBudget()));
+            w.write(BALANCE_STR + CreateCinema.getCinema().getBudget());
             w.newLine();
-            w.write(BOX_OFFICE_STR + String.valueOf(CreateCinema.getCinema().getBoxOffice()));
+            w.write(BOX_OFFICE_STR + CreateCinema.getCinema().getBoxOffice());
             w.newLine();
-            w.write(EXPENSE_STR + String.valueOf(CreateCinema.getCinema().getExpense()));
+            w.write(EXPENSE_STR + CreateCinema.getCinema().getExpense());
             w.newLine();
         } catch (final IOException e) {
             System.err.println("ERRORE " + e.getMessage());

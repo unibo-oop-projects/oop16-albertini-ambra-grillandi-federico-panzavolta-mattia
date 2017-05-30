@@ -25,13 +25,13 @@ public class SaveAndReadRoom implements SaveAndRead<List<String>> {
         try (BufferedWriter w = new BufferedWriter(new FileWriter(fileName))) {
             // It will write how much rooms there are in this cinema, then it will write
             // the number of seats for each room and the film screened in it.
-            w.write("N. ROOMS: " + String.valueOf(CreateCinema.getCinema().getRoomList().size()));
+            w.write("N. ROOMS: " + CreateCinema.getCinema().getRoomList().size());
             w.newLine();
             CreateCinema.getCinema().getRoomList().forEach(r -> {
                 try {
                     w.write(ROOM_STR + CreateCinema.getCinema().getRoomName(r));
                     w.newLine();
-                    w.write(SEATS_STR + String.valueOf(CreateCinema.getCinema().getSeats(r)));
+                    w.write(SEATS_STR + CreateCinema.getCinema().getSeats(r));
                     w.newLine();
                     w.write(FILM_STR + " :");
                     if (CreateCinema.getCinema().getFilmScreened(r) != null) {

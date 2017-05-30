@@ -15,13 +15,6 @@ public class SetOwner extends SetUserImpl {
 
     private static final String OWNER_STR = "OWNER: ";
 
-    /**
-     * It is the constructor of the class SetOwner.
-     */
-    public SetOwner() {
-        super();
-    }
-
     @Override
     protected String getPassword() {
         if (CreateCinema.getCinema().getOwnerPassword() == null) {

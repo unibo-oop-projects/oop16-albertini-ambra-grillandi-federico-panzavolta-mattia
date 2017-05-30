@@ -5,6 +5,8 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
+import org.junit.Test;
+
 import java.util.List;
 import java.util.Map;
 
@@ -18,16 +20,19 @@ import utilities.Genre;
  * It is the class used to test the controller.
  *
  */
-public class Test {
+
+public class TestController {
 
     private static final int LENGTH = 120;
     private static final int MAX_TICKETS = 20;
-    private static final double EXPECTED_PRICE = 6.0;
-    private static final double EXPECTED_PRICE_ONLINE = 7.2;
-    private static final double E_P_1_STUDENT = 5.4;
-    private static final double E_P_1_STUDENT_ONLINE = 6.48;
-    private static final double E_P_U14 = 4.8;
-    private static final double E_P_U14_ONLINE = 5.76;
+    private static final Double EXPECTED_PRICE = 6.0;
+    private static final Double EXPECTED_PRICE_ONLINE = 7.2;
+    private static final Double E_P_1_STUDENT = 5.4;
+    private static final Double E_P_1_STUDENT_ONLINE = 6.48;
+    private static final Double E_P_U14 = 4.8;
+    private static final Double E_P_U14_ONLINE = 5.76;
+    private static final String TITLE_TEST_1 = "Name";
+    private static final String TITLE_TEST_2 = "Film";
     private static Model testCinema = CreateCinema.getCinema();
 
     private final Controller cont = new ControllerImpl();
@@ -35,13 +40,13 @@ public class Test {
     /**
      * Test of FilmController and RoomController.
      */
-    @org.junit.Test
+    @Test
     public void testFilmController() {
         List<Film> filmList;
         List<Room> roomList;
         List<String> titleList;
-        final String errorStr = new String("Error: it does not have to throw an exception");
-        String title = new String("Title");
+        final String errorStr = "Error: it does not have to throw an exception";
+        String title = "Title";
         int length = LENGTH;
         Genre genre = Genre.ACTION;
         int room = 0;
@@ -53,7 +58,7 @@ public class Test {
         assertTrue(filmList.isEmpty());
         roomList = cont.addRoomList();
         assertEquals(roomList, testCinema.getRoomList());
-        assertTrue(roomList.size() == testCinema.getRoomList().size());
+        assertEquals(roomList.size(), testCinema.getRoomList().size());
         // -- TEST 1 --
         // Testing buyNewFilm() and setFilmInRoom().
         try {
@@ -88,7 +93,7 @@ public class Test {
         assertEquals(titleList.get(filmListSize - 1), title);
 
         // -- TEST 2 --
-        title = "Name";
+        title = TITLE_TEST_1;
         length -= 10;
         genre = Genre.FANTASY;
         room = 2;
@@ -122,7 +127,7 @@ public class Test {
         assertEquals(titleList.get(filmListSize - 1), title);
 
         // -- TEST 3 --
-        title = "Film";
+        title = TITLE_TEST_2;
         length = LENGTH;
         genre = Genre.HORROR;
         room = 1;
@@ -158,18 +163,19 @@ public class Test {
     /**
      * Test of BookingController and DiscountController.
      */
-    @org.junit.Test
+    @Test
     public void testBookingDiscountController() {
         int pos;
         Double price = 0.0;
-        final String errorStr = new String("It can't find the room with that film");
+        Double expectedP;
+        final String errorStr = "It can't find the room with that film";
         // Testing checkDiscount().
-        assertEquals(cont.checkDiscount(MAX_TICKETS + 1, 2, 1), false);
-        assertEquals(cont.checkDiscount(3, 4, 0), false);
-        assertEquals(cont.checkDiscount(3, 0, 4), false);
-        assertEquals(cont.checkDiscount(3, 2, 3), false);
-        assertEquals(cont.checkDiscount(1, 1, 1), false);
-        assertEquals(cont.checkDiscount(1, 0, 0), true);
+        assertFalse(cont.checkDiscount(MAX_TICKETS + 1, 2, 1));
+        assertFalse(cont.checkDiscount(3, 4, 0));
+        assertFalse(cont.checkDiscount(3, 0, 4));
+        assertFalse(cont.checkDiscount(3, 2, 3));
+        assertFalse(cont.checkDiscount(1, 1, 1));
+        assertTrue(cont.checkDiscount(1, 0, 0));
 
         try {
             pos = cont.searchRoom("Title", 1);
@@ -179,24 +185,24 @@ public class Test {
         }
         // Testing the exception.
         try {
-            pos = cont.searchRoom("123", 1);
+            pos = cont.searchRoom("AAA", 1);
             fail("It had to throw an IllegalArgumentException because this film does not exist");
         } catch (final IllegalArgumentException e) {
             testCinema.getFilmList().forEach(film -> {
-                assertFalse(film.getName().equals("123"));
+                assertFalse(film.getName().equals("AAA"));
             });
         }
         // Testing getBookedRoom() of BookingController.
         assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(0));
         // Testing booking().
         price = cont.booking(true);
-        assertTrue(price.equals(EXPECTED_PRICE_ONLINE));
+        assertEquals(price, EXPECTED_PRICE_ONLINE);
         price = cont.booking(false);
-        assertTrue(price.equals(EXPECTED_PRICE));
+        assertEquals(price, EXPECTED_PRICE);
         // Testing checkDiscount().
-        assertEquals(cont.checkDiscount(1, 0, 1), true);
+        assertTrue(cont.checkDiscount(1, 0, 1));
         try {
-            pos = cont.searchRoom("Name", 2);
+            pos = cont.searchRoom(TITLE_TEST_1, 2);
             assertEquals(pos, 2);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
@@ -204,13 +210,13 @@ public class Test {
         assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(2));
         // Testing booking().
         price = cont.booking(true);
-        assertTrue(price.equals(E_P_1_STUDENT_ONLINE));
+        assertEquals(price, E_P_1_STUDENT_ONLINE);
         price = cont.booking(false);
-        assertTrue(price.equals(E_P_1_STUDENT));
+        assertEquals(price, E_P_1_STUDENT);
         // Testing checkDiscount().
-        assertEquals(cont.checkDiscount(1, 1, 0), true);
+        assertTrue(cont.checkDiscount(1, 1, 0));
         try {
-            pos = cont.searchRoom("Name", 2);
+            pos = cont.searchRoom(TITLE_TEST_1, 2);
             assertEquals(pos, 2);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
@@ -218,13 +224,13 @@ public class Test {
         assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(2));
         // Testing booking().
         price = cont.booking(true);
-        assertTrue(price.equals(E_P_U14_ONLINE));
+        assertEquals(price, E_P_U14_ONLINE);
         price = cont.booking(false);
-        assertTrue(price.equals(E_P_U14));
+        assertEquals(price, E_P_U14);
         // Testing checkDiscount().
-        assertEquals(cont.checkDiscount(2, 1, 1), true);
+        assertTrue(cont.checkDiscount(2, 1, 1));
         try {
-            pos = cont.searchRoom("Name", 2);
+            pos = cont.searchRoom(TITLE_TEST_1, 2);
             assertEquals(pos, 2);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
@@ -232,13 +238,15 @@ public class Test {
         assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(2));
         // Testing booking().
         price = cont.booking(true);
-        assertTrue(price.equals(E_P_1_STUDENT_ONLINE + E_P_U14_ONLINE));
+        expectedP = E_P_1_STUDENT_ONLINE + E_P_U14_ONLINE;
+        assertEquals(price, expectedP);
         price = cont.booking(false);
-        assertTrue(price.equals(E_P_1_STUDENT + E_P_U14));
+        expectedP = E_P_1_STUDENT + E_P_U14;
+        assertEquals(price, expectedP);
         // Testing checkDiscount().
-        assertEquals(cont.checkDiscount(3, 0, 2), true);
+        assertTrue(cont.checkDiscount(3, 0, 2));
         try {
-            pos = cont.searchRoom("Film", 3);
+            pos = cont.searchRoom(TITLE_TEST_2, 3);
             assertEquals(pos, 1);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
@@ -246,13 +254,15 @@ public class Test {
         assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(1));
         // Testing booking().
         price = cont.booking(true);
-        assertTrue(price.equals(EXPECTED_PRICE_ONLINE + 2 * E_P_1_STUDENT_ONLINE));
+        expectedP = EXPECTED_PRICE_ONLINE + 2 * E_P_1_STUDENT_ONLINE;
+        assertEquals(price, expectedP);
         price = cont.booking(false);
-        assertTrue(price.equals(EXPECTED_PRICE + 2 * E_P_1_STUDENT));
+        expectedP = EXPECTED_PRICE + 2 * E_P_1_STUDENT;
+        assertEquals(price, expectedP);
         // Testing checkDiscount().
-        assertEquals(cont.checkDiscount(3, 2, 0), true);
+        assertTrue(cont.checkDiscount(3, 2, 0));
         try {
-            pos = cont.searchRoom("Film", 3);
+            pos = cont.searchRoom(TITLE_TEST_2, 3);
             assertEquals(pos, 1);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
@@ -260,13 +270,15 @@ public class Test {
         assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(1));
         // Testing booking().
         price = cont.booking(true);
-        assertTrue(price.equals(EXPECTED_PRICE_ONLINE + 2 * E_P_U14_ONLINE));
+        expectedP = EXPECTED_PRICE_ONLINE + 2 * E_P_U14_ONLINE;
+        assertEquals(price, expectedP);
         price = cont.booking(false);
-        assertTrue(price.equals(EXPECTED_PRICE + 2 * E_P_U14));
+        expectedP = EXPECTED_PRICE + 2 * E_P_U14;
+        assertEquals(price, expectedP);
         // Testing checkDiscount().
-        assertEquals(cont.checkDiscount(4, 2, 2), true);
+        assertTrue(cont.checkDiscount(4, 2, 2));
         try {
-            pos = cont.searchRoom("Film", 3);
+            pos = cont.searchRoom(TITLE_TEST_2, 3);
             assertEquals(pos, 1);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
@@ -274,32 +286,39 @@ public class Test {
         assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(1));
         // Testing booking().
         price = cont.booking(true);
-        assertTrue(price.equals(2 * E_P_1_STUDENT_ONLINE + 2 * E_P_U14_ONLINE));
+        expectedP = 2 * E_P_1_STUDENT_ONLINE + 2 * E_P_U14_ONLINE;
+        assertEquals(price, expectedP);
         price = cont.booking(false);
-        assertTrue(price.equals(2 * E_P_1_STUDENT + 2 * E_P_U14));
+        expectedP = 2 * E_P_1_STUDENT + 2 * E_P_U14;
+        assertEquals(price, expectedP);
     }
 
     /**
      * Test of CinemaBalance.
      */
-    @org.junit.Test
+    @Test
     public void testCinemaBalance() {
         final Double balance = cont.totBalance();
-        assertTrue(balance.equals(testCinema.getBudget()));
+        Double bal = testCinema.getBudget();
+        assertEquals(balance, bal);
         final Double boxOffice = cont.cinemaBoxOffice();
-        assertTrue(boxOffice.equals(testCinema.getBoxOffice()));
+        bal = testCinema.getBoxOffice();
+        assertEquals(boxOffice, bal);
         final Double expense = cont.cinemaExpense();
-        assertTrue(expense.equals(testCinema.getExpense()));
+        bal = testCinema.getExpense();
+        assertEquals(expense, bal);
     }
 
     /**
      * Test of ScreeningController.
      */
-    @org.junit.Test
+    @Test
     public void testScreeningController() {
         assertEquals(cont.getScreeningList().size(), testCinema.getRoomList().size());
         for (int i = 0; i < testCinema.getRoomList().size(); i++) {
-            assertTrue(testCinema.getScreening(testCinema.getRoomList().get(i)) == cont.getScreeningList().get(i));
+            final Integer screening = testCinema.getScreening(testCinema.getRoomList().get(i));
+            final Integer sc = cont.getScreeningList().get(i);
+            assertEquals(screening, sc);
         }
         final List<Map<Character, List<Boolean>>> room = cont.getScreeningListForRoom(0);
         assertFalse(room.isEmpty());
@@ -310,10 +329,10 @@ public class Test {
     /**
      * Test of SetUser.
      */
-    @org.junit.Test
+    @Test
     public void testSetUser() {
-        String ownerPassword = new String("Password");
-        String staffPassword = new String("Staff");
+        String ownerPassword = "Password";
+        String staffPassword = "Staff";
         // Correct passwords
         assertFalse(cont.checkOwnerPassword());
         assertFalse(cont.checkStaffPassword());
@@ -333,7 +352,7 @@ public class Test {
 
         ownerPassword = "123";
         staffPassword = "123";
-        assertFalse(testCinema.getOwnerPassword() == null);
+        assertEquals(testCinema.getOwnerPassword(), null);
         assertTrue(cont.checkOwnerPassword());
         assertTrue(cont.checkStaffPassword());
 

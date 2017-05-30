@@ -18,13 +18,6 @@ public class SetStaff extends SetUserImpl {
 
     private static final String STAFF_STR = "STAFF: ";
 
-    /**
-     * It is the constructor of the class SetStaff.
-     */
-    public SetStaff() {
-        super();
-    }
-
     @Override
     protected String getPassword() {
         if (CreateCinema.getCinema().getStaffPassword() == null) {
@@ -53,7 +46,7 @@ public class SetStaff extends SetUserImpl {
         try (BufferedReader r = new BufferedReader(new FileReader(fileName))) {
             final List<String> list = new ArrayList<>(
                     Arrays.asList(r.lines().filter(l -> l.contains(STAFF_STR)).toArray(String[]::new)));
-            if (list.size() != 0) {
+            if (list.isEmpty()) {
                 return list.get(0).substring(STAFF_STR.length());
             }
 
