@@ -20,8 +20,19 @@ public interface Booking {
      * @return the total price of the tickets bought with discount applied
      */
     double computePrice(Discount discount, Balance balance);
-    
+
+    /**
+    * Set the room where to watch the movie.
+    * 
+    * @param room
+    *         the room where to watch the movie
+    */
     void setRoomForBooking(Room room);
-    
+
+    /**
+     * Return the room where you watch the movie.
+     * 
+     * @return the room where you watch the movie
+     */
     Room getRoomForBooking();
 }

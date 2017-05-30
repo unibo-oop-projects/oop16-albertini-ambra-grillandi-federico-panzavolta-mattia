@@ -35,8 +35,6 @@ public class RoomImpl implements Room {
     private int seatsForRow;
     private Film filmScreenedInThisRoom;
     private Map<Character, List<Boolean>> seatsDispositionMap;
-    private int seatsLeft;
-    private boolean seatsStatus;
 
     /**
      * Builds a new {@link RoomImpl}.
@@ -52,8 +50,6 @@ public class RoomImpl implements Room {
             throw new IllegalArgumentException(msg);
         }
         this.seats = seats;
-        this.seatsLeft = seats;
-        this.seatsStatus = false;
         this.roomName = roomName;
         this.seatsDispositionMap = new HashMap<>();
         if (this.seats <= FIRST_LIMIT_OF_SEATS) {
@@ -147,29 +143,5 @@ public class RoomImpl implements Room {
     @Override
     public String getRoomName() {
         return this.roomName;
-    }
-
-    //Methods used during the booking of the tickets
-    @Override
-    public void setSeatsLeftToBook(final int nTickets) {
-        if (this.seatsLeft == 0) {
-            this.seatsLeft = getSeats();
-        }
-        this.seatsLeft -= nTickets;
-    }
-
-    @Override
-    public int getSeatsLeftToBook() {
-        return this.seatsLeft;
-    }
-
-    @Override
-    public void setSeatsStatus(final boolean status) {
-        this.seatsStatus = status;
-    }
-
-    @Override
-    public boolean isFull() {
-        return this.seatsStatus;
     }
 }

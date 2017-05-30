@@ -75,34 +75,4 @@ public interface Room {
      * @return the name of this room
      */
     String getRoomName();
-
-    /**
-     *  Set the number of seats left to book.
-     *
-     *  @param seatsLeft
-     *          the number of seats left to book in this room
-     */
-    void setSeatsLeftToBook(int seatsLeft);
-
-    /**
-     * Return the number of seats left to book.
-     * 
-     * @return the the number of seats left to book in this room
-     */
-    int getSeatsLeftToBook();
-
-    /**
-     *  Set the status of this room's booked seats.
-     *
-     *  @param status
-     *         true if all the seats in this room are all booked
-     */
-    void setSeatsStatus(boolean status);
-
-    /**
-     * Return true if all the seats in this room are all booked.
-     * 
-     * @return true if all the seats in this room are all booked
-     */
-    boolean isFull();
 }

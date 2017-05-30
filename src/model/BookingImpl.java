@@ -23,10 +23,6 @@ public class BookingImpl implements Booking {
      *           true if you want to buy the tickets online
      * @param nTickets
      *           the number of tickets to buy
-     * @param room
-     *           the room where the film is screened
-     * @throws IllegalArgumentException
-     *           if the number of tickets is more than the number of seats
      */
     public BookingImpl(final Boolean online, final int nTickets) {
         this.nTickets = nTickets;
@@ -45,13 +41,15 @@ public class BookingImpl implements Booking {
             this.online = true;
         }
     }
-    
+
+    @Override
     public void setRoomForBooking(final Room room) {
-    	this.room = room;
+        this.room = room;
     }
-    
+
+    @Override
     public Room getRoomForBooking() {
-    	return this.room;
+        return this.room;
     }
 
     @Override
