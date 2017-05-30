@@ -16,13 +16,15 @@ import utilities.CreateCinema;
  *
  */
 public class SaveAndReadRoom implements SaveAndRead<List<String>> {
+
+    private static final String FILE = CreateCinema.FILE_R;
     private static final String ROOM_STR = "ROOM: ";
     private static final String SEATS_STR = "N .SEATS: ";
     private static final String FILM_STR = "FILM :";
 
     @Override
-    public void save(final String fileName) {
-        try (BufferedWriter w = new BufferedWriter(new FileWriter(fileName))) {
+    public void save() {
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(FILE))) {
             // It will write how much rooms there are in this cinema, then it will write
             // the number of seats for each room and the film screened in it.
             w.write("N. ROOMS: " + CreateCinema.getCinema().getRoomList().size());
@@ -48,12 +50,12 @@ public class SaveAndReadRoom implements SaveAndRead<List<String>> {
     }
 
     @Override
-    public List<String> read(final String fileName) {
+    public List<String> read() {
         final List<Room> roomList = new ArrayList<>();
         final List<String> nameList = new ArrayList<>();
         final List<Integer> seatsList = new ArrayList<>();
         final List<String> filmList = new ArrayList<>();
-        try (BufferedReader r = new BufferedReader(new FileReader(fileName))) {
+        try (BufferedReader r = new BufferedReader(new FileReader(FILE))) {
             r.lines().forEach(l -> {
                 if (l.contains(ROOM_STR)) {
                     nameList.add(l.substring(ROOM_STR.length()));
@@ -77,6 +79,18 @@ public class SaveAndReadRoom implements SaveAndRead<List<String>> {
             System.err.println(e.getMessage());
             return filmList;
         }
+    }
+
+    @Override
+    public void reset() {
+        // It removes all the informations of the rooms from the room list and deleted what is saved in the file.
+        CreateCinema.getCinema().getRoomList().removeAll(CreateCinema.getCinema().getRoomList());
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(FILE))) {
+            w.flush();
+        } catch (final IOException e) {
+            System.err.println(e.getMessage());
+        }
+
     }
 
 }

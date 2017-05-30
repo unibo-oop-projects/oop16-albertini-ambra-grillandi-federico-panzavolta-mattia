@@ -8,7 +8,10 @@ import utilities.CreateCinema;
  */
 public final class CinemaBalance {
 
-    private static final double MAX_BUDGET = 10000.00;
+    /**
+     * It is the initial balance of the cinema.
+     */
+    protected static final double MAX_BUDGET = 10000.00;
 
     private CinemaBalance() {
     }
@@ -21,7 +24,7 @@ public final class CinemaBalance {
         final SaveAndReadBalance readBalance = new SaveAndReadBalance();
         if (budget.equals(MAX_BUDGET)) {
             readBalance.setCheck(SaveAndReadBalance.BALANCE_STR);
-            budget = readBalance.read(CreateCinema.FILE_B);
+            budget = readBalance.read();
             if (budget.equals(0.0)) {
                 budget = MAX_BUDGET;
             }
@@ -37,7 +40,7 @@ public final class CinemaBalance {
         final SaveAndReadBalance readBalance = new SaveAndReadBalance();
         if (boxOffice.equals(0.0)) {
             readBalance.setCheck(SaveAndReadBalance.BOX_OFFICE_STR);
-            boxOffice = readBalance.read(CreateCinema.FILE_B);
+            boxOffice = readBalance.read();
         }
         return boxOffice;
     }
@@ -50,7 +53,7 @@ public final class CinemaBalance {
         final SaveAndReadBalance readBalance = new SaveAndReadBalance();
         if (expense.equals(0.0)) {
             readBalance.setCheck(SaveAndReadBalance.EXPENSE_STR);
-            expense = readBalance.read(CreateCinema.FILE_B);
+            expense = readBalance.read();
         }
         return expense;
     }

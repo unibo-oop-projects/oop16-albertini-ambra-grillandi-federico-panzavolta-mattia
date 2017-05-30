@@ -9,19 +9,19 @@ package controller;
 public interface SaveAndRead<X> {
     /**
      * It saves informations in the file "fileName".
-     *
-     * @param fileName
-     *            the name of the file in which it has to save informations.
      */
-    void save(String fileName);
+    void save();
 
     /**
      * It read informations from the file.
      *
-     * @param fileName
-     *            the name of the file.
      * @return a list of X, used to return the informations read to the program.
      */
-    X read(String fileName);
+    X read();
+
+    /**
+     * It resets informations saved in the file.
+     */
+    void reset();
 
 }

@@ -28,7 +28,7 @@ public final class RoomController {
     public static List<Room> addRoomList() {
         if (CreateCinema.getCinema().getRoomList().stream()
                 .allMatch(r -> CreateCinema.getCinema().getFilmScreened(r) == null)) {
-            final List<String> list = new SaveAndReadRoom().read(CreateCinema.FILE_R);
+            final List<String> list = new SaveAndReadRoom().read();
             if (!list.isEmpty()) {
                 list.forEach(f -> {
                     Film film;
@@ -73,7 +73,7 @@ public final class RoomController {
         }
         final Film film = findFilm(title);
         CreateCinema.getCinema().setFilm(film, addRoomList().get(roomNumber));
-        new SaveAndReadRoom().save(CreateCinema.FILE_R);
+        new SaveAndReadRoom().save();
     }
 
     /**

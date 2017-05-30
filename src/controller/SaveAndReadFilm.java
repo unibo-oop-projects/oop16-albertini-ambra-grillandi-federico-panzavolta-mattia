@@ -18,6 +18,7 @@ import utilities.Genre;
  */
 public class SaveAndReadFilm implements SaveAndRead<List<Film>> {
 
+    private static final String FILE = CreateCinema.FILE_F;
     private static final String FILM_STR = "FILM";
     private static final String TITLE_STR = "TITLE: ";
     private static final String LENGTH_STR = "LENGTH: ";
@@ -28,11 +29,11 @@ public class SaveAndReadFilm implements SaveAndRead<List<Film>> {
     private Film filmToSave;
 
     @Override
-    public void save(final String fileName) {
+    public void save() {
         // It will write on the file the position of the file in the film list and a line
         // for every field of the film (one for the title, one for the length, etc.).
         final String filmStr = new String(FILM_STR + CreateCinema.getCinema().getFilmList().indexOf(filmToSave));
-        try (BufferedWriter w = new BufferedWriter(new FileWriter(fileName, true))) {
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(FILE, true))) {
             w.append(filmStr + ":");
             w.newLine();
             w.write(TITLE_STR + CreateCinema.getCinema().getName(filmToSave));
@@ -51,7 +52,7 @@ public class SaveAndReadFilm implements SaveAndRead<List<Film>> {
     }
 
     @Override
-    public List<Film> read(final String fileName) {
+    public List<Film> read() {
         final List<Film> filmList = new ArrayList<>();
         final List<String> titleList = new ArrayList<>();
         final List<Integer> lengthList = new ArrayList<>();
@@ -60,7 +61,7 @@ public class SaveAndReadFilm implements SaveAndRead<List<Film>> {
         final List<Boolean> threeDimList = new ArrayList<>();
         // Creation of lists with titles, length, genre and boolean fields
         // of the films that has to be added in the film list.
-        try (BufferedReader r = new BufferedReader(new FileReader(fileName))) {
+        try (BufferedReader r = new BufferedReader(new FileReader(FILE))) {
             r.lines().forEach(l -> {
                 if (l.contains(TITLE_STR)) {
                     titleList.add(l.substring(TITLE_STR.length()));
@@ -86,6 +87,17 @@ public class SaveAndReadFilm implements SaveAndRead<List<Film>> {
             return filmList;
         } catch (final IOException e) {
             return filmList;
+        }
+    }
+
+    @Override
+    public void reset() {
+        // It removes all the films from the film list and deleted what is saved in the file.
+        CreateCinema.getCinema().getFilmList().removeAll(CreateCinema.getCinema().getFilmList());
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(FILE))) {
+            w.flush();
+        } catch (final IOException e) {
+            System.err.println(e.getMessage());
         }
     }
 

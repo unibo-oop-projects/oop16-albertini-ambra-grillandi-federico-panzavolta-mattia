@@ -11,14 +11,14 @@ import utilities.CreateCinema;
 /**
  * It extends SetUserImpl setting and getting the password for the owner.
  */
-public class SetOwner extends SetUserImpl {
+public class SetOwner extends SetUser {
 
     private static final String OWNER_STR = "OWNER: ";
 
     @Override
     protected String getPassword() {
         if (CreateCinema.getCinema().getOwnerPassword() == null) {
-            CreateCinema.getCinema().setOwnerPassword(read(CreateCinema.FILE_O));
+            CreateCinema.getCinema().setOwnerPassword(read());
         }
         return CreateCinema.getCinema().getOwnerPassword();
     }
@@ -30,8 +30,8 @@ public class SetOwner extends SetUserImpl {
     }
 
     @Override
-    public void save(final String fileName) {
-        try (BufferedWriter w = new BufferedWriter(new FileWriter(fileName, true))) {
+    public void save() {
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(FILE, true))) {
             w.append(OWNER_STR + getPassword());
             w.newLine();
         } catch (final IOException e) {
@@ -40,8 +40,8 @@ public class SetOwner extends SetUserImpl {
     }
 
     @Override
-    public String read(final String fileName) {
-        try (BufferedReader r = new BufferedReader(new FileReader(fileName))) {
+    public String read() {
+        try (BufferedReader r = new BufferedReader(new FileReader(FILE))) {
             final String[] list = r.lines().filter(l -> l.contains(OWNER_STR)).toArray(String[]::new);
             if (list.length != 0) {
                 return list[0].substring(OWNER_STR.length());

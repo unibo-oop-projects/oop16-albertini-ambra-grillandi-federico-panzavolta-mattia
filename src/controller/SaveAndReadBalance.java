@@ -30,11 +30,13 @@ public class SaveAndReadBalance implements SaveAndRead<Double> {
      */
     protected static final String EXPENSE_STR = "EXPENSE: ";
 
+    private static final String FILE = CreateCinema.FILE_B;
+
     private String check;
 
     @Override
-    public void save(final String fileName) {
-        try (BufferedWriter w = new BufferedWriter(new FileWriter(fileName))) {
+    public void save() {
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(FILE))) {
             // It will save budget, box office and expense in different lines,
             // after a string used to recognize them.
             w.write(BALANCE_STR + CreateCinema.getCinema().getBudget());
@@ -49,8 +51,8 @@ public class SaveAndReadBalance implements SaveAndRead<Double> {
     }
 
     @Override
-    public Double read(final String fileName) {
-        try (BufferedReader r = new BufferedReader(new FileReader(fileName))) {
+    public Double read() {
+        try (BufferedReader r = new BufferedReader(new FileReader(FILE))) {
             // Creation of a list with the lines of the file that contain the string contained also in check.
             final List<String> str = new ArrayList<>(
                     Arrays.asList(r.lines().filter(l -> l.contains(check)).toArray(String[]::new)));
@@ -71,6 +73,19 @@ public class SaveAndReadBalance implements SaveAndRead<Double> {
             return d;
         } catch (final Exception e) {
             return 0.0;
+        }
+    }
+
+    @Override
+    public void reset() {
+        // It resets the balance and deleted informations from the file.
+        CreateCinema.getCinema().setBudget(CinemaBalance.MAX_BUDGET);
+        CreateCinema.getCinema().setBoxOffice(0.0);
+        CreateCinema.getCinema().setExpense(0.0);
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(FILE))) {
+            w.flush();
+        } catch (final IOException e) {
+            System.err.println(e.getMessage());
         }
     }
 

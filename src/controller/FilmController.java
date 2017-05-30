@@ -1,8 +1,5 @@
 package controller;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -25,7 +22,7 @@ public final class FilmController {
      * @return the list of the possible movies.
      */
     public static List<Film> addFilmList() {
-        final List<Film> filmList = new SaveAndReadFilm().read(CreateCinema.FILE_F);
+        final List<Film> filmList = new SaveAndReadFilm().read();
         // If the film list of the cinema is empty but the film list read by the file is not,
         // all the films of the list read will be added in the film list of the cinema.
         if (CreateCinema.getCinema().getFilmList().isEmpty() && !filmList.isEmpty()) {
@@ -72,7 +69,7 @@ public final class FilmController {
         // Loading of the new film in the file.
         final SaveAndReadFilm saveFilm = new SaveAndReadFilm();
         saveFilm.setFilm(newFilm);
-        saveFilm.save(CreateCinema.FILE_F);
+        saveFilm.save();
         // It will set the new film in the room number 'roomNumber'.
         try {
             RoomController.setFilmInRoom(roomNumber, CreateCinema.getCinema().getName(newFilm));
@@ -89,19 +86,6 @@ public final class FilmController {
         // It creates a list of string transforming the list of film in a list of titles.
         return new ArrayList<String>(
                 Arrays.asList(filmList.stream().map(f -> CreateCinema.getCinema().getName(f)).toArray(String[]::new)));
-    }
-
-    /**
-     * It resets film from the film list.
-     */
-    public static void resetFilm() {
-        // It removes all the films from the film list and deleted what is saved in the file.
-        CreateCinema.getCinema().getFilmList().removeAll(CreateCinema.getCinema().getFilmList());
-        try (BufferedWriter w = new BufferedWriter(new FileWriter(CreateCinema.FILE_F))) {
-            w.flush();
-        } catch (final IOException e) {
-            System.err.println(e.getMessage());
-        }
     }
 
 }
