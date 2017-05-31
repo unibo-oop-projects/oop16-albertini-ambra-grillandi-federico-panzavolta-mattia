@@ -361,4 +361,6 @@ public interface Model {
     void changeListMapScreening(Room room, List<Map<Character, List<Boolean>>> maps);
 
     List<Map<Character, List<Boolean>>> getListMapScreening(Room room);
+    
+    void setListMapScreening(Room room);
 }

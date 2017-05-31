@@ -90,4 +90,6 @@ public interface Room {
      * @return the list of maps
      */
     List<Map<Character, List<Boolean>>> getListMapScreening();
+    
+    void setListMapScreening();
 }
