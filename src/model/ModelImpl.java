@@ -234,7 +234,15 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public void setFilm(final Film filmM, final Room roomM) {
-        roomM.setFilm(filmM);
+    public void setFilm(final Film film, final Room room) {
+        room.setFilm(film);
+    }
+    
+    public void setListMapScreening(final Room room) {
+    	room.setListMapScreening();
+    }
+    
+    public List<Map<Character, List<Boolean>>> getListMapScreening(final Room room) {
+    	return room.getListMapScreening();
     }
 }

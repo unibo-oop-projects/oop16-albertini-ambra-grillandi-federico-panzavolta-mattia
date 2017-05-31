@@ -357,4 +357,8 @@ public interface Model {
      * @return the number of film screened inside this room
      */
     int getScreening(Room room);
+    
+    void setListMapScreening(Room room);
+    
+    List<Map<Character, List<Boolean>>> getListMapScreening(Room room);
 }

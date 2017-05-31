@@ -75,4 +75,8 @@ public interface Room {
      * @return the name of this room
      */
     String getRoomName();
+    
+    void setListMapScreening();
+    
+    List<Map<Character, List<Boolean>>> getListMapScreening();
 }
