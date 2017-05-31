@@ -173,8 +173,7 @@ public class SelectSeatsInRoom extends JFrame {
             button.addActionListener(e -> {
                 //Set the selected projection, add the central panel to the GUI and refresh it
                 this.selectedProjection = Integer.parseInt(button.getName());
-                panel.add(this.centerPanel(), BorderLayout.CENTER);
-                panel.repaint();
+                this.panel.add(this.centerPanel(), BorderLayout.CENTER);
                 this.validate();
             });
             //Add the button at list of button for disable in the future
