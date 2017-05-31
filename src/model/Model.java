@@ -358,7 +358,7 @@ public interface Model {
      */
     int getScreening(Room room);
 
-    void changeListMapScreening(Room room, Map<Character, List<Boolean>> map, int screening);
+    void changeListMapScreening(Room room, List<Map<Character, List<Boolean>>> maps);
 
     List<Map<Character, List<Boolean>>> getListMapScreening(Room room);
 }

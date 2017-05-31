@@ -34,9 +34,9 @@ public class ScreeningControllerImpl implements ScreeningController {
 
     @Override
     public void setSeatsPosition(final Map<Character, List<Boolean>> map, final int screening, final int room) {
-        // seatsPosition.get(room).set(screening, map);
-        CreateCinema.getCinema().changeListMapScreening(CreateCinema.getCinema().getRoomList().get(room), map,
-                screening);
+        seatsPosition.get(room).set(screening, map);
+        CreateCinema.getCinema().changeListMapScreening(CreateCinema.getCinema().getRoomList().get(room),
+                seatsPosition.get(room));
     }
 
     @Override
