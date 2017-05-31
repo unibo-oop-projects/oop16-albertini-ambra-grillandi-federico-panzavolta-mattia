@@ -67,8 +67,7 @@ public class SelectFilm extends JFrame {
         //Add actionListener to submit button
         this.submit.addActionListener(e -> {
             //Set the selectedRoom, call the view's method selectSeatsInRoom and set this GUI not visible
-            final int selectedRoom = ViewImpl.getController().searchRoom(this.selectedFilm, this.cbox.getSelectedIndex(),
-                    nTickets, nUnder14);
+            final int selectedRoom = ViewImpl.getController().searchRoom(this.selectedFilm, nTickets, nUnder14);
             if (selectedRoom >= 0) {
                 this.setVisible(false);
                 ViewImpl.getView().selectSeatsInRoom(selectedRoom, nTickets);

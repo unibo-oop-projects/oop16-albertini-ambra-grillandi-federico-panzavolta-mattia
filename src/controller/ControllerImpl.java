@@ -48,10 +48,10 @@ public class ControllerImpl implements Controller {
     // They call methods of BookingController.
 
     @Override
-    public int searchRoom(final String filmTitle, final int selectedRoom, final int nTickets, final int nUnder14)
+    public int searchRoom(final String filmTitle, final int nTickets, final int nUnder14)
             throws IllegalArgumentException {
         try {
-            bookingC.searchRoom(filmTitle, selectedRoom);
+            bookingC.searchRoom(filmTitle);
             if (screeningC == null) {
                 addRoomList();
                 screeningC = new ScreeningControllerImpl();
