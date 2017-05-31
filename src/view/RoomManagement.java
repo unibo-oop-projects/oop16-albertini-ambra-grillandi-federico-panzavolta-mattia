@@ -326,12 +326,6 @@ public class RoomManagement extends JFrame {
 
         //Insert one button for each film in panel
         final List<String> films = ViewImpl.getController().getTitlesList();
-        /*final List<String> films = new ArrayList<>();
-        films.add(0, "Avatar");
-        films.add(1, "BoxOffice");
-        films.add(2, "Rocky");
-        films.add(3, "Rambo");
-        films.add(4, "Ava Addams: The Story");*/
 
         for (final String film : films) {
             final JRadioButton button = new JRadioButton(film, false);

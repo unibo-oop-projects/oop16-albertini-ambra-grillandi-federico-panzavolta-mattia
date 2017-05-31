@@ -67,7 +67,8 @@ public class SelectFilm extends JFrame {
         //Add actionListener to submit button
         this.submit.addActionListener(e -> {
             //Set the selectedRoom, call the view's method selectSeatsInRoom and set this GUI not visible
-            final int selectedRoom = ViewImpl.getController().searchRoom(this.selectedFilm, nTickets, nUnder14);
+            final int selectedRoom = ViewImpl.getController().searchRoom(this.selectedFilm, this.cbox.getSelectedIndex(),
+                    nTickets, nUnder14);
             if (selectedRoom >= 0) {
                 this.setVisible(false);
                 ViewImpl.getView().selectSeatsInRoom(selectedRoom, nTickets);
@@ -101,12 +102,6 @@ public class SelectFilm extends JFrame {
     private void insertFilmList() {
         //Insert the films' title in JComboBox
         final List<String> film = ViewImpl.getController().getScreenedTitlesList();
-        /*final List<String> film = new ArrayList<>();
-        film.add(0, "Avatar");
-        film.add(1, "BoxOffice");
-        film.add(2, "Rocky");
-        film.add(3, "Rambo");
-        film.add(4, "Ava Addams: The Story");*/
         final String[] jb = new String[film.size()];
 
         for (int i = 0; i < film.size(); i++) {
