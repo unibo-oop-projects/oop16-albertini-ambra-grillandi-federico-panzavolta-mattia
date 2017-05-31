@@ -1,6 +1,24 @@
 FILM0:
-TITLE: Ciao
-LENGTH: 123
+TITLE: Rocky
+LENGTH: 108
 GENRE: ADVENTURE
 OVER 14: false
-3D: true
+3D: false
+FILM1:
+TITLE: Titanic
+LENGTH: 200
+GENRE: DRAMA
+OVER 14: false
+3D: false
+FILM2:
+TITLE: La storia infinita
+LENGTH: 200
+GENRE: ADVENTURE
+OVER 14: false
+3D: false
+FILM3:
+TITLE: Rambo
+LENGTH: 98
+GENRE: ACTION
+OVER 14: false
+3D: false
