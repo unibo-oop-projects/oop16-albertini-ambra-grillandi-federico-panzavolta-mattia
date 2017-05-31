@@ -1,9 +1,9 @@
 package controller;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 
 import model.Room;
 import utilities.CreateCinema;
@@ -36,19 +36,7 @@ public class ScreeningControllerImpl implements ScreeningController {
     @Override
     public void setSeatsPosition(final Map<Character, List<Boolean>> map, final int screening, final int room) {
         seatsPosition.get(room).set(screening, map);
-        seatsPosition.forEach(s -> {
-            if (s.equals(seatsPosition.get(screening))) {
-                s.forEach(r -> {
-                    if (r.equals(s.get(room))) {
-                        for (final Entry<Character, List<Boolean>> entry : map.entrySet()) {
-                            r.replace(entry.getKey(), entry.getValue());
-                        }
-                    }
-                });
-            }
-        });
-        CreateCinema.getCinema().setLayoutRoom(map, CreateCinema.getCinema().getRoomList().get(room));
-
+        // CreateCinema.getCinema().setLayoutRoom(map, CreateCinema.getCinema().getRoomList().get(room));
     }
 
     @Override
@@ -70,6 +58,8 @@ public class ScreeningControllerImpl implements ScreeningController {
         final List<Map<Character, List<Boolean>>> screenings = new ArrayList<>();
         roomList.forEach(room -> {
             for (int i = 0; i < CreateCinema.getCinema().getScreening(room); i++) {
+                final Map<Character, List<Boolean>> map = new HashMap<>();
+                map.putAll(CreateCinema.getCinema().getLayoutRoom(room));
                 screenings.add(CreateCinema.getCinema().getLayoutRoom(room));
             }
             seatsPosition.add(screenings);
