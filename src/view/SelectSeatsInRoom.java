@@ -30,8 +30,6 @@ public class SelectSeatsInRoom extends JFrame {
 
     private static final long serialVersionUID = 7378179324290462602L;
 
-    private static final double WIDTH_PERC = 0.5;
-    private static final double HEIGHT_PERC = 0.5;
     private static final String CENTRAL_TEXT = "Select the seats you want, "
             + "ONCE YOU SELECT ONE, YOU CAN'T CHANGE THE PROJECTION ANYMORE";
     private static final String NORTHERN_TEXT = "Select the projection you like";
@@ -59,7 +57,7 @@ public class SelectSeatsInRoom extends JFrame {
 
         //Set dimension of the window
         final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-        this.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
+        this.setSize((int) (screenSize.getWidth()), (int) (screenSize.getHeight()));
 
         //Set layout and background color for the panel
         this.panel.setLayout(new BorderLayout());

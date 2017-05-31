@@ -55,6 +55,7 @@ public class SetDiscounts extends JFrame {
 
     private double price;
     private int nTickets;
+    private int nUnder14;
 
     /**
      * Build a new GUI for setting the ticket's discounts.
@@ -181,9 +182,9 @@ public class SetDiscounts extends JFrame {
         try {
             //Set the discount's parameters
             this.nTickets = Integer.parseInt(this.ticketsText.getText());
-            final int nUnder14 = Integer.parseInt(this.yearsText.getText());
+            this.nUnder14 = Integer.parseInt(this.yearsText.getText());
             final int nStudents = Integer.parseInt(this.studentsText.getText());
-            if (!ViewImpl.getController().checkDiscount(this.nTickets, nUnder14, nStudents)) {
+            if (!ViewImpl.getController().checkDiscount(this.nTickets, this.nUnder14, nStudents)) {
                 return false;
             }
             this.price = ViewImpl.getController().booking(this.online);
@@ -215,7 +216,7 @@ public class SetDiscounts extends JFrame {
                     JOptionPane.showMessageDialog(SetDiscounts.this, TEXT_DIALOG_ONE + price + TEXT_DIALOG_TWO,
                             TITLE, JOptionPane.DEFAULT_OPTION);
                     setVisible(false);
-                    ViewImpl.getView().selectFilm(nTickets);
+                    ViewImpl.getView().selectFilm(nTickets, nUnder14);
                 }
             }
         };

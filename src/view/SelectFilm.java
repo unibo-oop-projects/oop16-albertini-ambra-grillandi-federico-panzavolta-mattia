@@ -25,8 +25,9 @@ public class SelectFilm extends JFrame {
     private static final double HEIGHT_PERC = 0.15;
     private static final double WIDTH_PERC = 0.3;
     private static final String TEXT = "Select the movie you want to see";
-    private static final String TEXT_DIALOG = "There aren't enough free seats for the selected movie,"
-            + " please choose another one";
+    private static final String TEXT_DIALOG = "There aren't enough free seats for the selected movie"
+            + "or you have selected an Under14 forbidden movie!"
+            + " Please choose another one";
     private static final String TITLE = "Select Movie";
 
     private final JButton mainMenu = new JButton("Main Menu'");
@@ -39,8 +40,9 @@ public class SelectFilm extends JFrame {
     /**
      * Build a new GUI for choose the movie to watch.
      * @param nTickets the parameter to know the number of booked tickets.
+     * @param nUnder14 the parameter to know the number of Under14 booked tickets.
      */
-    public SelectFilm(final int nTickets) {
+    public SelectFilm(final int nTickets, final int nUnder14) {
         super();
 
         //Set dimension of the window
@@ -64,7 +66,7 @@ public class SelectFilm extends JFrame {
         //Add actionListener to submit button
         this.submit.addActionListener(e -> {
             //Set the selectedRoom, call the view's method selectSeatsInRoom and set this GUI not visible
-            final int selectedRoom = ViewImpl.getController().searchRoom(this.selectedFilm, nTickets);
+            final int selectedRoom = ViewImpl.getController().searchRoom(this.selectedFilm, nTickets, nUnder14);
             if (selectedRoom >= 0) {
                 this.setVisible(false);
                 ViewImpl.getView().selectSeatsInRoom(selectedRoom, nTickets);

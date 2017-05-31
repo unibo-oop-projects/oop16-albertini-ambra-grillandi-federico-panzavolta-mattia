@@ -41,8 +41,8 @@ public class ViewImpl implements View {
     }
 
     @Override
-    public void selectFilm(final int nTickets) {
-        new SelectFilm(nTickets);
+    public void selectFilm(final int nTickets, final int nUnder14) {
+        new SelectFilm(nTickets, nUnder14);
     }
 
     @Override

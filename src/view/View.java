@@ -25,8 +25,10 @@ public interface View {
      *
      * @param nTickets
      *            the parameter to know the number of booked tickets.
+     * @param nUnder14
+     *            the parameter to know the number of Under14 booked tickets.
      */
-    void selectFilm(int nTickets);
+    void selectFilm(int nTickets, int nUnder14);
 
     /**
      * This method initialize a new instance of class SelectSeatsInRoom.
