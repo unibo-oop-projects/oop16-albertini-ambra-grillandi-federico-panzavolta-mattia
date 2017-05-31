@@ -38,7 +38,7 @@ public class ModelImpl implements Model {
 
     @Override
     public Film createFilm(final String name, final int length, final Genre genre, final boolean over14, final boolean threeDimensional) {
-        return new FilmImpl(name, length, genre, threeDimensional, threeDimensional);
+        return new FilmImpl(name, length, genre, over14, threeDimensional);
     }
 
     @Override
