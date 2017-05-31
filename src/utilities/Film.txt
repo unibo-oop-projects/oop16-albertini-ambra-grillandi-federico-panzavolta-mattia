@@ -1,30 +1,6 @@
 FILM0:
-TITLE: asd
+TITLE: Ciao
 LENGTH: 123
-GENRE: ACTION
-OVER 14: true
-3D: false
-FILM1:
-TITLE: gdgbdb
-LENGTH: 111
-GENRE: COMEDY
+GENRE: ADVENTURE
 OVER 14: false
-3D: false
-FILM2:
-TITLE: dgdgh
-LENGTH: 111
-GENRE: COMEDY
-OVER 14: false
-3D: false
-FILM3:
-TITLE: dgd
-LENGTH: 111
-GENRE: COMEDY
-OVER 14: false
-3D: false
-FILM4:
-TITLE: fsvsvs
-LENGTH: 99
-GENRE: CRIME
-OVER 14: false
-3D: false
+3D: true
