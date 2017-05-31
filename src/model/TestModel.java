@@ -41,12 +41,13 @@ public class TestModel {
         final Room r2 = new RoomImpl("A", 160);
 //        final Room r3 = new RoomImpl("B", 2200);  //tested; seats>400
         final Room r4 = new RoomImpl("C", 364);
-
+        final double filmCost = -1200;
+        final double budgetExpexted = 7800;
         m.setFilm(f1, r1);
         m.setFilm(f2, r1);
-        assertEquals(m.getFilmScreened(r1), f1);
+        assertEquals(m.getFilmScreened(r1), f2);
         assertEquals(m.getRoomName(r1), "A");
-        assertEquals(m.getScreening(r1), 3);
+        assertEquals(m.getScreening(r1), 1);
         assertEquals(m.getScreening(r2), 0);  //tested
 
         //Test for Owner
@@ -59,9 +60,9 @@ public class TestModel {
         //Test for Balance and Cinema
 
         m.buyFilm(f1);
-        assertEquals(m.getExpense(), -1200, 0.0); //tested
+        assertEquals(m.getExpense(), filmCost, 0.0); //tested
         m.buyFilm(f3);
-        assertEquals(m.getBudget(), 7800, 0.0);  //tested
+        assertEquals(m.getBudget(), budgetExpexted, 0.0);  //tested
         final List<Film> filmList = new ArrayList<>();
         filmList.add(f1);
         filmList.add(f3);
@@ -83,22 +84,25 @@ public class TestModel {
 
         final Discount d1 = new DiscountImpl(4, 5);
         final Booking bo1 = new BookingImpl(true, 15);
-
+        final int row = 15;
+        final double priceExpected = 328.8;
+        final int  characterConv = 65;
+        final int nSeats = 10;
         bo1.setRoomForBooking(r1);
-        assertEquals(m.computePrice(bo1, d1, m.getBalance()), 328.8, 0.0);
-        assertEquals(m.getBoxOffice(), 328.8, 0.0);       //tested
+        assertEquals(m.computePrice(bo1, d1, m.getBalance()), priceExpected, 0.0);
+        assertEquals(m.getBoxOffice(), priceExpected, 0.0);       //tested
 
         final Map<Character, List<Boolean>> mapTest = new HashMap<>();
         final List<Boolean> listOfSeatsForRow = new ArrayList<>();
 
-        for (int i = 0; i <  15; i++) {
+        for (int i = 0; i <  row; i++) {
             listOfSeatsForRow.add(true);
         }
-        for (int i = 0; i < 10; i++) {
-            mapTest.put((char) (i + 65), listOfSeatsForRow);
+        for (int i = 0; i < nSeats; i++) {
+            mapTest.put((char) (i + characterConv), listOfSeatsForRow);
         }
         r1.reset();
-        assertEquals (r1.getLayoutRoom(), mapTest); //tested
+        assertEquals(r1.getLayoutRoom(), mapTest); //tested
     }
 
 }
