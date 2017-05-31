@@ -101,33 +101,37 @@ public class TestController {
         room = 2;
         // Testing exception for the room with buyNewFilm().
         try {
-            cont.buyNewFilm(0, title, length, genre, false, true);
+            cont.buyNewFilm(0, "XXX", length, genre, false, true);
             fail("This film can't be setted in this room.");
         } catch (final Exception e) {
             assertEquals(testCinema.getFilmList().size(), 2);
             assertEquals(testCinema.getFilmList(), filmList);
             assertFalse(testCinema.getName(testCinema.getFilmScreened(testCinema.getRoomList().get(0))).equals(title));
         }
-        // Testing buyNewFilm() and setFilmInRoom() of FilmController.
-        try {
-            cont.setFilmInRoom(room, title);
-            assertEquals(testCinema.getName(testCinema.getFilmScreened(testCinema.getRoomList().get(room))), title);
-        } catch (final Exception e) {
-            fail(errorStr);
-        }
-        // Testing exception for the room with setFilmInRoom().
-        try {
-            cont.setFilmInRoom(0, title);
-            fail("This film can't be setted in this room.");
-        } catch (final Exception e) {
-            assertFalse(testCinema.getName(testCinema.getFilmScreened(testCinema.getRoomList().get(0))).equals(title));
-        }
+
         // Testing getTitlesList().
         filmListSize = testCinema.getFilmList().size();
         titleList = cont.getTitlesList();
         assertEquals(titleList.size(), filmListSize);
-        assertEquals(titleList.get(filmListSize - 1), title);
+        assertEquals(titleList.get(filmListSize - 1), "XXX");
 
+        // Testing exception for the room with setFilmInRoom().
+        try {
+            cont.buyNewFilm(0, "XX", length, genre, true, true);
+            fail("This film can't be setted in this room.");
+        } catch (final Exception e) {
+            assertFalse(testCinema.getName(testCinema.getFilmScreened(testCinema.getRoomList().get(0))).equals(title));
+        }
+
+        // Testing buyNewFilm() and setFilmInRoom() of FilmController.
+        try {
+            cont.buyNewFilm(room, title, length, genre, false, true);
+            assertEquals(testCinema.getFilmList().size(), 4);
+            assertEquals(testCinema.getFilmList(), filmList);
+            assertEquals(testCinema.getName(testCinema.getFilmScreened(testCinema.getRoomList().get(room))), title);
+        } catch (final NewFilmException e) {
+            fail(errorStr);
+        }
         // -- TEST 3 --
         title = TITLE_TEST_2;
         length = LENGTH;
@@ -136,7 +140,7 @@ public class TestController {
         // Testing buyNewFilm() and setFilmInRoom() of FilmController.
         try {
             cont.buyNewFilm(room, title, length, genre, true, false);
-            assertEquals(testCinema.getFilmList().size(), 3);
+            assertEquals(testCinema.getFilmList().size(), 4 + 1);
             assertEquals(testCinema.getFilmList(), filmList);
             assertEquals(testCinema.getName(testCinema.getFilmScreened(testCinema.getRoomList().get(room))), title);
         } catch (final NewFilmException e) {
@@ -158,7 +162,7 @@ public class TestController {
                     testCinema.getFilmList().get(1).is3D());
             fail("This film already exists in the film list");
         } catch (final NewFilmException e) {
-            assertEquals(testCinema.getFilmList().size(), 3);
+            assertEquals(testCinema.getFilmList().size(), 4 + 1);
         }
     }
 
@@ -219,7 +223,7 @@ public class TestController {
         assertTrue(cont.checkDiscount(1, 1, 0));
         try {
             pos = cont.searchRoom(TITLE_TEST_1, 2, 1);
-            assertEquals(pos, -1);
+            assertEquals(pos, 2);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
         }
@@ -233,7 +237,7 @@ public class TestController {
         assertTrue(cont.checkDiscount(2, 1, 1));
         try {
             pos = cont.searchRoom(TITLE_TEST_1, 2, 1);
-            assertEquals(pos, -1);
+            assertEquals(pos, 2);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
         }
@@ -262,9 +266,9 @@ public class TestController {
         expectedP = EXPECTED_PRICE + 2 * E_P_1_STUDENT;
         assertEquals(price, expectedP);
         // Testing checkDiscount().
-        assertTrue(cont.checkDiscount(3, 2, 0));
+        assertTrue(cont.checkDiscount(3, 0, 2));
         try {
-            pos = cont.searchRoom(TITLE_TEST_2, 3, 2);
+            pos = cont.searchRoom(TITLE_TEST_2, 3, 0);
             assertEquals(pos, 1);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
@@ -272,16 +276,16 @@ public class TestController {
         assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(1));
         // Testing booking().
         price = cont.booking(true);
-        expectedP = EXPECTED_PRICE_ONLINE + 2 * E_P_U14_ONLINE;
+        expectedP = EXPECTED_PRICE_ONLINE + 2 * E_P_1_STUDENT_ONLINE;
         assertEquals(price, expectedP);
         price = cont.booking(false);
-        expectedP = EXPECTED_PRICE + 2 * E_P_U14;
+        expectedP = EXPECTED_PRICE + 2 * E_P_1_STUDENT;
         assertEquals(price, expectedP);
         // Testing checkDiscount().
         assertTrue(cont.checkDiscount(4, 2, 2));
         try {
             pos = cont.searchRoom(TITLE_TEST_2, 3, 2);
-            assertEquals(pos, 1);
+            assertEquals(pos, -1 - 1);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
         }

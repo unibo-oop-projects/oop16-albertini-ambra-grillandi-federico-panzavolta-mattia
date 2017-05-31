@@ -1,13 +1,13 @@
 N. ROOMS: 4
 ROOM: SALA0
 N .SEATS: 200
-FILM :Ciao
+FILM :asd
 ROOM: SALA1
 N .SEATS: 200
-FILM :ehi
+FILM :gdgbdb
 ROOM: SALA2
 N .SEATS: 200
-FILM :eee
+FILM :dgd
 ROOM: SALA3
 N .SEATS: 200
-FILM :mamma
+FILM :fsvsvs
