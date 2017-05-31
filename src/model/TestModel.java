@@ -63,6 +63,7 @@ public class TestModel {
         assertEquals(m.getExpense(), filmCost, 0.0); //tested
         m.buyFilm(f3);
         assertEquals(m.getBudget(), budgetExpexted, 0.0);  //tested
+
         final List<Film> filmList = new ArrayList<>();
         filmList.add(f1);
         filmList.add(f3);
@@ -73,7 +74,7 @@ public class TestModel {
         assertEquals(m.getRoomList(), roomList); //tested
 
         m.addRoom(r1);
-//        m.addRoom(r2);  //tested; you can't add the 3 room, room limit=2
+//        m.addRoom(r2);  //tested; you can't add the 3 room, this room limit=2
         m.removeFilm(f1);
         filmList.remove(f1);
         assertEquals(m.getFilmList(), filmList); //tested
@@ -104,5 +105,4 @@ public class TestModel {
         r1.reset();
         assertEquals(r1.getLayoutRoom(), mapTest); //tested
     }
-
 }

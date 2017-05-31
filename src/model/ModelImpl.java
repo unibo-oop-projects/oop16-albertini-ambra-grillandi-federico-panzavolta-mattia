@@ -71,15 +71,7 @@ public class ModelImpl implements Model {
         return this.owner;
     }
 
-    @Override
-    public Film getFilmScreened(final Room room) {
-        return room.getFilmScreened();
-    }
-
-    @Override
-    public double computePrice(final Booking booking, final Discount discount, final Balance balance) {
-        return booking.computePrice(discount, balance);
-    }
+    // Balance
 
     @Override
     public double getExpense() {
@@ -112,6 +104,30 @@ public class ModelImpl implements Model {
     }
 
     @Override
+    public double getTicketCost() {
+        return this.balance.getTicketCost();
+    }
+
+    //Booking
+
+    @Override
+    public void setRoomForBooking(final Booking booking, final Room room) {
+        booking.setRoomForBooking(room);
+    }
+
+    @Override
+    public Room getRoomForBooking(final Booking booking) {
+        return booking.getRoomForBooking();
+    }
+
+    @Override
+    public double computePrice(final Booking booking, final Discount discount, final Balance balance) {
+        return booking.computePrice(discount, balance);
+    }
+
+    //Cinema
+
+    @Override
     public List<Film> getFilmList() {
         return this.cinema.getFilmList();
     }
@@ -127,9 +143,16 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public void setFilm(final Film filmM, final Room roomM) {
-        roomM.setFilm(filmM);
+    public void addRoom(final Room room) {
+        this.cinema.addRoom(room);
     }
+
+    @Override
+    public void removeFilm(final Film film) {
+        this.cinema.removeFilm(film);
+    }
+
+    //Film
 
     @Override
     public String getName(final Film filmM) {
@@ -156,10 +179,7 @@ public class ModelImpl implements Model {
         return filmM.is3D();
     }
 
-    @Override
-    public int getScreening(final Room roomM) {
-        return roomM.getScreening();
-    }
+    //Owner
 
     @Override
     public String getOwnerPassword() {
@@ -179,6 +199,13 @@ public class ModelImpl implements Model {
     @Override
     public String getStaffPassword() {
         return this.owner.getStaffPassword();
+    }
+
+    //Room
+
+    @Override
+    public int getScreening(final Room roomM) {
+        return roomM.getScreening();
     }
 
     @Override
@@ -202,27 +229,12 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public void addRoom(final Room room) {
-        this.cinema.addRoom(room);
+    public Film getFilmScreened(final Room room) {
+        return room.getFilmScreened();
     }
 
     @Override
-    public void removeFilm(final Film film) {
-        this.cinema.removeFilm(film);
-    }
-
-    @Override
-    public double getTicketCost() {
-        return this.balance.getTicketCost();
-    }
-
-    @Override
-    public void setRoomForBooking(final Booking booking, final Room room) {
-        booking.setRoomForBooking(room);
-    }
-
-    @Override
-    public Room getRoomForBooking(final Booking booking) {
-        return booking.getRoomForBooking();
+    public void setFilm(final Film filmM, final Room roomM) {
+        roomM.setFilm(filmM);
     }
 }
