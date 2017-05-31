@@ -34,7 +34,6 @@ public class RoomController {
                 list.forEach(f -> {
                     Film film = null;
                     if (!f.equals(" ")) {
-                        System.out.println(f);
                         try {
                             film = findFilm(f);
                         } catch (final TitleException e) {
@@ -46,8 +45,6 @@ public class RoomController {
                         }
                     }
                 });
-                System.out.println(CreateCinema.getCinema().getRoomList().stream()
-                        .allMatch(r -> CreateCinema.getCinema().getFilmScreened(r) != null));
             }
         }
         return CreateCinema.getCinema().getRoomList();

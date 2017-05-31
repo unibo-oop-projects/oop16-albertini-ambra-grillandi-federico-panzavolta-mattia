@@ -5,7 +5,6 @@ import java.util.Map;
 
 import exceptions.NewFilmException;
 import exceptions.PasswordException;
-import exceptions.TitleException;
 import model.Film;
 import model.Room;
 import utilities.Genre;
@@ -129,18 +128,6 @@ public interface Controller {
      * @return the list of room in the cinema.
      */
     List<Room> addRoomList();
-
-    /**
-     * It uses setFilmInRoom() of RoomController.
-     *
-     * @param roomNumber
-     *            the position of the room in the roomList.
-     * @param title
-     *            of the film.
-     * @throws TitleException
-     *             if the film with this title does not exist.
-     */
-    void setFilmInRoom(int roomNumber, String title) throws TitleException;
 
     /**
      * It uses returnFilmsScreened() of RoomController.

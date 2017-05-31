@@ -5,7 +5,6 @@ import java.util.Map;
 
 import exceptions.NewFilmException;
 import exceptions.PasswordException;
-import exceptions.TitleException;
 import model.Discount;
 import model.Film;
 import model.Room;
@@ -56,7 +55,8 @@ public class ControllerImpl implements Controller {
                 addRoomList();
                 screeningC = new ScreeningControllerImpl();
             }
-            if (nUnder14 > 0 && CreateCinema.getCinema().getFilmScreened(bookingC.getBookedRoom()).isOver14()) {
+            if (nUnder14 > 0 && CreateCinema.getCinema()
+                    .isOver14(CreateCinema.getCinema().getFilmScreened(bookingC.getBookedRoom()))) {
                 return IS_OVER14;
             }
             if (nTickets < screeningC.emptySeats(CreateCinema.getCinema().getLayoutRoom(bookingC.getBookedRoom()))) {
@@ -133,11 +133,6 @@ public class ControllerImpl implements Controller {
         final List<Room> roomList = roomC.addRoomList();
         screeningC = new ScreeningControllerImpl();
         return roomList;
-    }
-
-    @Override
-    public void setFilmInRoom(final int roomNumber, final String title) throws TitleException {
-        roomC.setFilmInRoom(roomNumber, title);
     }
 
     @Override
