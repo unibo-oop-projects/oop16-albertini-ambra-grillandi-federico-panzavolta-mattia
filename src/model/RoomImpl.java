@@ -154,7 +154,14 @@ public class RoomImpl implements Room {
         this.listMapScreening = new ArrayList<>();
         for (int i = 0; i < this.nScreenings; i++) {
             final Map<Character, List<Boolean>> map = new HashMap<>();
-            map.putAll(this.seatsDispositionMap);
+            for (int k = 0; k < this.rows; k++) {
+                final List<Boolean> listOfSeatsForRow = new ArrayList<>();
+                System.out.println(this.seatsForRow);
+                for (int j = 0; j < this.seatsForRow; j++) {
+                    listOfSeatsForRow.add(true);
+                }
+                map.put((char) (i + CONVERSION_TO_CHAR), listOfSeatsForRow);
+            }
             this.listMapScreening.add(map);
         }
     }
