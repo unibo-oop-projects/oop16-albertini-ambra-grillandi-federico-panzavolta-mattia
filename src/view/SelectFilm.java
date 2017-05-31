@@ -25,9 +25,10 @@ public class SelectFilm extends JFrame {
     private static final double HEIGHT_PERC = 0.15;
     private static final double WIDTH_PERC = 0.3;
     private static final String TEXT = "Select the movie you want to see";
-    private static final String TEXT_DIALOG = "There aren't enough free seats for the selected movie"
-            + "or you have selected an Under14 forbidden movie!"
-            + " Please choose another one";
+    private static final String TEXT_DIALOG_ONE = "There aren't enough free seats for the selected movie"
+            + ", please choose another one";
+    private static final String TEXT_DIALOG_TWO = "You have selected an Under14 forbidden movie"
+            + " with an Under14 booked tickets!";
     private static final String TITLE = "Select Movie";
 
     private final JButton mainMenu = new JButton("Main Menu'");
@@ -70,9 +71,12 @@ public class SelectFilm extends JFrame {
             if (selectedRoom >= 0) {
                 this.setVisible(false);
                 ViewImpl.getView().selectSeatsInRoom(selectedRoom, nTickets);
+            } else if (selectedRoom == -1) {
+                //If selectedRoom is less then 0, show a message dialog
+                JOptionPane.showMessageDialog(this, TEXT_DIALOG_ONE, TITLE, JOptionPane.DEFAULT_OPTION);
             } else {
                 //If selectedRoom is less then 0, show a message dialog
-                JOptionPane.showMessageDialog(this, TEXT_DIALOG, TITLE, JOptionPane.DEFAULT_OPTION);
+                JOptionPane.showMessageDialog(this, TEXT_DIALOG_TWO, TITLE, JOptionPane.DEFAULT_OPTION);
             }
         });
 
