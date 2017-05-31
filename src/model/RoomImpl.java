@@ -69,8 +69,8 @@ public class RoomImpl implements Room {
                 }
             }
         }
-        final List<Boolean> listOfSeatsForRow = new ArrayList<>();
         for (int i = 0; i < this.rows; i++) {
+            final List<Boolean> listOfSeatsForRow = new ArrayList<>();
             for (int j = 0; j < this.seatsForRow; j++) {
                 listOfSeatsForRow.add(true);
             }
