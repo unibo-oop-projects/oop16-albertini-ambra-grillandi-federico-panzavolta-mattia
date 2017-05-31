@@ -20,6 +20,7 @@ public class ControllerImpl implements Controller {
     private final BookingController bookingC;
     private final DiscountController discountC;
     private ScreeningController screeningC;
+    private final RoomController roomC;
     private final SetUser ownerC;
     private final SetUser staffC;
 
@@ -35,6 +36,7 @@ public class ControllerImpl implements Controller {
         discountC = new DiscountControllerImpl();
         ownerC = new SetOwner();
         staffC = new SetStaff();
+        roomC = new RoomController();
     }
 
     @Override
@@ -122,19 +124,20 @@ public class ControllerImpl implements Controller {
 
     @Override
     public List<Room> addRoomList() {
-        final List<Room> roomList = RoomController.addRoomList();
+        final List<Room> roomList = roomC.addRoomList();
         screeningC = new ScreeningControllerImpl();
         return roomList;
     }
 
     @Override
     public void setFilmInRoom(final int roomNumber, final String title) throws TitleException {
-        RoomController.setFilmInRoom(roomNumber, title);
+        roomC.setFilmInRoom(roomNumber, title);
     }
 
     @Override
     public List<String> getScreenedTitlesList() {
-        return RoomController.returnFilmsScreened();
+        addFilmList();
+        return roomC.returnFilmsScreened();
     }
 
     // They use methods of ScreeningController.

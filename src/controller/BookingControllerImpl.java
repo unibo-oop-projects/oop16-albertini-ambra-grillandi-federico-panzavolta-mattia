@@ -17,7 +17,7 @@ public class BookingControllerImpl implements BookingController {
     @Override
     public void searchRoom(final String filmTitle) throws IllegalArgumentException {
         try {
-            final Room[] room = RoomController.addRoomList().stream()
+            final Room[] room = CreateCinema.getCinema().getRoomList().stream()
                     .filter(r -> CreateCinema.getCinema().getFilmScreened(r) != null && CreateCinema.getCinema()
                             .getName(CreateCinema.getCinema().getFilmScreened(r)).equals(filmTitle))
                     .toArray(Room[]::new);

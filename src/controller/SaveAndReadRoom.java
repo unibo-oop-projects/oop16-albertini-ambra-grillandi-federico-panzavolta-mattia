@@ -74,6 +74,7 @@ public class SaveAndReadRoom implements SaveAndRead<List<String>> {
             for (int i = 0; i < nameList.size(); i++) {
                 roomList.add(CreateCinema.getCinema().createRoom(nameList.get(i), seatsList.get(i)));
             }
+            System.out.println(filmList);
             return filmList;
         } catch (final Exception e) {
             System.err.println(e.getMessage());

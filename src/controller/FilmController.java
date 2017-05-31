@@ -15,7 +15,10 @@ import utilities.Genre;
  */
 public final class FilmController {
 
+    private static final RoomController ROOM_C = new RoomController();
+
     private FilmController() {
+
     }
 
     /**
@@ -74,7 +77,7 @@ public final class FilmController {
         saveFilm.save();
         // It will set the new film in the room number 'roomNumber'.
         try {
-            RoomController.setFilmInRoom(roomNumber, CreateCinema.getCinema().getName(newFilm));
+            ROOM_C.setFilmInRoom(roomNumber, CreateCinema.getCinema().getName(newFilm));
         } catch (final TitleException t) {
             System.err.println(t.getMessage());
         }
