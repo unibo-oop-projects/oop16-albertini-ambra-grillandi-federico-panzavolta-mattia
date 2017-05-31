@@ -7,10 +7,6 @@ import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-
-import java.util.List;
 
 import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
@@ -45,8 +41,6 @@ public class RoomManagement extends JFrame {
             + " if you want to project a movie you already have";
     private static final String TITLE = "Manage Cinema";
 
-    private final ButtonGroup bgSouth = new ButtonGroup();
-    private final ButtonGroup bgNorth = new ButtonGroup();
     private final JButton back = new JButton("Back");
     private final JButton submit = new JButton("Submit");
     private final JPanel panel = new JPanel();
@@ -70,7 +64,6 @@ public class RoomManagement extends JFrame {
     private Genre selectedGenre;
     private int selectedRoom;
     private JComboBox<Genre> cbox;
-    private String selectedFilm;
 
     /**
      * Build a new GUI for change the movie into a selected room.
@@ -119,9 +112,6 @@ public class RoomManagement extends JFrame {
         panel.add(this.nameText);
         panel.add(this.nameError);
 
-        //Add KeyListener to nameText
-        this.nameText.addKeyListener(this.listenerForText());
-
         //Fix nameError's setting
         this.nameError.setForeground(Color.RED);
         this.nameError.setVisible(false);
@@ -130,9 +120,6 @@ public class RoomManagement extends JFrame {
         panel.add(this.length);
         panel.add(this.lengthText);
         panel.add(this.lengthError);
-
-        //Add KeyListener to lengthText
-        this.lengthText.addKeyListener(this.listenerForText());
 
         //Fix lengthError's setting
         this.lengthError.setForeground(Color.RED);
@@ -192,15 +179,6 @@ public class RoomManagement extends JFrame {
     }
 
     /**
-     * This method "clear" the text of central panel's components.
-     */
-    private void clearCentralPanel() {
-        this.nameText.setText(null);
-        this.lengthText.setText(null);
-        this.cbox.setSelectedItem(null);
-    }
-
-    /**
      * This method insert the value of enumeration Genre in JComboBox.
      */
     private void insertInJComboBox() {
@@ -215,23 +193,6 @@ public class RoomManagement extends JFrame {
         //Fix last setting
         this.cbox.setBackground(Color.WHITE);
         this.cbox.setSelectedItem(null);
-    }
-
-    /**
-     * @return the KeyListener for the JTextField components.
-     */
-    private KeyListener listenerForText() {
-        return new KeyListener() {
-
-            @Override
-            public void keyPressed(final KeyEvent e) { }
-            @Override
-            public void keyReleased(final KeyEvent e) { }
-            @Override
-            public void keyTyped(final KeyEvent e) {
-                bgSouth.clearSelection();
-            }
-        };
     }
 
     /**
@@ -253,25 +214,9 @@ public class RoomManagement extends JFrame {
                     setVisible(false);
                     ViewImpl.getView().ownerMenu();
                 } catch (Exception e) {
-                    if (selectedFilm == null) {
-                        clearCentralPanel();
-                        nameError.setVisible(true);
-                        lengthError.setVisible(true);
-                        genreError.setVisible(true);
-                    } else {
-                        //if the user has select an existent film
-                        try {
-                            ViewImpl.getController().setFilmInRoom(selectedRoom, selectedFilm);
-
-                            //Set the GUI not visible and return to the ownerMenu
-                            setVisible(false);
-                            ViewImpl.getView().ownerMenu();
-                        } catch (Exception e1) {
-                            bgSouth.clearSelection();
-                            bgNorth.clearSelection();
-                            selectedFilm = null;
-                        }
-                    }
+                    nameError.setVisible(true);
+                    lengthError.setVisible(true);
+                    genreError.setVisible(true);
                 }
             }
         };
@@ -292,6 +237,8 @@ public class RoomManagement extends JFrame {
         //Set background color for the panel
         panel.setBackground(Color.WHITE);
 
+        final ButtonGroup bgNorth = new ButtonGroup();
+
         //Insert one button for each room in panel
         final int rooms = ViewImpl.getController().addRoomList().size();
 
@@ -303,7 +250,7 @@ public class RoomManagement extends JFrame {
                 this.selectedRoom = Integer.parseInt(button.getName());
                 this.submit.setEnabled(true);
             });
-            this.bgNorth.add(button);
+            bgNorth.add(button);
             panel.add(button);
         }
         return panel;
@@ -324,19 +271,6 @@ public class RoomManagement extends JFrame {
         //Set background color for the panel
         panel.setBackground(Color.WHITE);
 
-        //Insert one button for each film in panel
-        final List<String> films = ViewImpl.getController().getTitlesList();
-
-        for (final String film : films) {
-            final JRadioButton button = new JRadioButton(film, false);
-            button.addActionListener(e -> {
-                //Set selectedFilm and clear central panel
-                this.selectedFilm = film;
-                this.clearCentralPanel();
-            });
-            this.bgSouth.add(button);
-            panel.add(button);
-        }
         //Add submit and back to panel
         panel.add(this.submit);
         panel.add(this.back);
