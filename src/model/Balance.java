@@ -83,5 +83,4 @@ public interface Balance {
      *          the price to buy the film
      */
     void computeBudget(double expense);
-
 }
