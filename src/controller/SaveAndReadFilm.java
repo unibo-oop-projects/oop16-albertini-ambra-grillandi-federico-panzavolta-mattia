@@ -81,17 +81,9 @@ public class SaveAndReadFilm implements SaveAndRead<List<Film>> {
             });
             // Creation of the films using values saved in the lists of titles, genres, etc.
             for (int i = 0; i < titleList.size(); i++) {
-                final Film film = CreateCinema.getCinema().createFilm(titleList.get(i), lengthList.get(i), genreList.get(i),
-                        over14List.get(i), threeDimList.get(i));
-                CreateCinema.getCinema().getRoomList().forEach(e -> {
-                    if (e.getFilmScreened().equals(film)) {
-                        filmList.add(film);
-                    }
-                });
-                //filmList.add(CreateCinema.getCinema().createFilm(titleList.get(i), lengthList.get(i), genreList.get(i),
-                        //over14List.get(i), threeDimList.get(i)));
+                filmList.add(CreateCinema.getCinema().createFilm(titleList.get(i), lengthList.get(i), genreList.get(i),
+                        over14List.get(i), threeDimList.get(i)));
             }
-            reset();
             return filmList;
         } catch (final IOException e) {
             return filmList;

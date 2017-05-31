@@ -1,16 +1,13 @@
-<<<<<<< HEAD
 N. ROOMS: 4
 ROOM: SALA0
 N .SEATS: 200
-FILM :qqq
+FILM :ppoojnb
 ROOM: SALA1
 N .SEATS: 200
-FILM :prova
+FILM :dc skchsd
 ROOM: SALA2
 N .SEATS: 200
-FILM :prova
+FILM :ciao
 ROOM: SALA3
 N .SEATS: 200
-FILM :dfsdvsv
-=======
->>>>>>> 16d6950d83a23ca83795d29d44668dddf272120e
+FILM :edsdfsdvs
