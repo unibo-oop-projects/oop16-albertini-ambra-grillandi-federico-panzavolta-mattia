@@ -15,18 +15,13 @@ public class BookingControllerImpl implements BookingController {
     private Room bookedRoom;
 
     @Override
-    public void searchRoom(final String filmTitle, final int selectedRoom) throws IllegalArgumentException {
+    public void searchRoom(final String filmTitle) throws IllegalArgumentException {
         try {
-            if (CreateCinema.getCinema().getName(CreateCinema.getCinema().getFilmScreened(CreateCinema.getCinema()
-                    .getRoomList().get(selectedRoom))).equals(filmTitle)) {
-                bookedRoom = CreateCinema.getCinema().getRoomList().get(selectedRoom);
-            } else {
-                final Room[] room = CreateCinema.getCinema().getRoomList().stream()
-                        .filter(r -> CreateCinema.getCinema().getFilmScreened(r) != null && CreateCinema.getCinema()
-                                .getName(CreateCinema.getCinema().getFilmScreened(r)).equals(filmTitle))
-                        .toArray(Room[]::new);
-                bookedRoom = room[0];
-            }
+            final Room[] room = CreateCinema.getCinema().getRoomList().stream()
+                    .filter(r -> CreateCinema.getCinema().getFilmScreened(r) != null && CreateCinema.getCinema()
+                            .getName(CreateCinema.getCinema().getFilmScreened(r)).equals(filmTitle))
+                    .toArray(Room[]::new);
+            bookedRoom = room[0];
         } catch (final Exception e) {
             throw new IllegalArgumentException();
         }
