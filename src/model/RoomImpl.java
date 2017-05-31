@@ -140,8 +140,8 @@ public class RoomImpl implements Room {
     }
 
     @Override
-    public void changeListMapScreening(final Map<Character, List<Boolean>> map, final int screening) {
-        listMapScreening.set(screening, map);
+    public void changeListMapScreening(final List<Map<Character, List<Boolean>>> maps) {
+        listMapScreening = maps;
     }
 
     @Override

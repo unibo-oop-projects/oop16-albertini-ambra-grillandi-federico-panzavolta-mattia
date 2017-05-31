@@ -239,8 +239,8 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public void changeListMapScreening(final Room room, final Map<Character, List<Boolean>> map, final int screening) {
-        room.changeListMapScreening(map, screening);
+    public void changeListMapScreening(final Room room, final List<Map<Character, List<Boolean>>> maps) {
+        room.changeListMapScreening(maps);
     }
 
     @Override
