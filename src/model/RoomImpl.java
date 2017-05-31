@@ -21,10 +21,6 @@ public class RoomImpl implements Room {
     private static final int THIRD_LIMIT_OF_SEATS = 350;
     private static final int MIN_SEATS = 100;
     private static final int MAX_SEATS = 400;
-    private static final int FILM_LENGTH_150 = 150;
-    private static final int FILM_LENGTH_300 = 300;
-    private static final int THREE_PROJECTIONS = 3;
-    private static final int TWO_PROJECTIONS = 2;
     private static final int ONE_PROJECTION = 1;
     private static final int CONVERSION_TO_CHAR = 65;
 
@@ -97,15 +93,7 @@ public class RoomImpl implements Room {
 
     @Override
     public int setScreening(final int filmLength) {
-        if (filmLength < FILM_LENGTH_150) {
-            this.nScreenings = THREE_PROJECTIONS;
-        } else {
-            if (filmLength > FILM_LENGTH_150 && filmLength < FILM_LENGTH_300) {
-                this.nScreenings = TWO_PROJECTIONS;
-            } else {
-                this.nScreenings = ONE_PROJECTION;
-            }
-        }
+        this.nScreenings = ONE_PROJECTION;
         setListMapScreening();
         return this.nScreenings;
     }
@@ -154,14 +142,7 @@ public class RoomImpl implements Room {
         this.listMapScreening = new ArrayList<>();
         for (int i = 0; i < this.nScreenings; i++) {
             final Map<Character, List<Boolean>> map = new HashMap<>();
-            for (int k = 0; k < this.rows; k++) {
-                final List<Boolean> listOfSeatsForRow = new ArrayList<>();
-                System.out.println(this.seatsForRow);
-                for (int j = 0; j < this.seatsForRow; j++) {
-                    listOfSeatsForRow.add(true);
-                }
-                map.put((char) (i + CONVERSION_TO_CHAR), listOfSeatsForRow);
-            }
+            map.putAll(seatsDispositionMap);
             this.listMapScreening.add(map);
         }
     }
