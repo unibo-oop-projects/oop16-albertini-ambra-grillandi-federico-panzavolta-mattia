@@ -29,6 +29,7 @@ public interface Controller {
      *
      * @param filmTitle
      *            the title of the movie that he wants to book.
+     * @param selectedRoom the room that contain the film.
      * @param nTickets
      *            the number of tickets booked.
      * @param nUnder14
@@ -37,7 +38,7 @@ public interface Controller {
      *             if the movie isn't screened in a room.
      * @return the index of required room.
      */
-    int searchRoom(String filmTitle, int nTickets, int nUnder14) throws IllegalArgumentException;
+    int searchRoom(String filmTitle, int selectedRoom, int nTickets, int nUnder14) throws IllegalArgumentException;
 
     /**
      * It sets the booking calling setBooking() from BookingController.
