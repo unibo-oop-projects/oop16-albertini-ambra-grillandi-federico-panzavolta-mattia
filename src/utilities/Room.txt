@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 N. ROOMS: 4
 ROOM: SALA0
 N .SEATS: 200
@@ -11,3 +12,5 @@ FILM :prova
 ROOM: SALA3
 N .SEATS: 200
 FILM :dfsdvsv
+=======
+>>>>>>> 16d6950d83a23ca83795d29d44668dddf272120e

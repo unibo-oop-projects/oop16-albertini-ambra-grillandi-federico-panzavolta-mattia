@@ -17,6 +17,7 @@ import utilities.Genre;
  */
 public class ControllerImpl implements Controller {
 
+    private static final int IS_OVER14 = -2;
     private final BookingController bookingC;
     private final DiscountController discountC;
     private ScreeningController screeningC;
@@ -55,9 +56,10 @@ public class ControllerImpl implements Controller {
                 addRoomList();
                 screeningC = new ScreeningControllerImpl();
             }
-            if (nTickets < screeningC.emptySeats(CreateCinema.getCinema().getLayoutRoom(bookingC.getBookedRoom()))
-                    && (nUnder14 == 0
-                            || !CreateCinema.getCinema().getFilmScreened(bookingC.getBookedRoom()).isOver14())) {
+            if (nUnder14 > 0 && CreateCinema.getCinema().getFilmScreened(bookingC.getBookedRoom()).isOver14()) {
+                return IS_OVER14;
+            }
+            if (nTickets < screeningC.emptySeats(CreateCinema.getCinema().getLayoutRoom(bookingC.getBookedRoom()))) {
                 final int[] array = addRoomList().stream().filter(r -> r.equals(bookingC.getBookedRoom()))
                         .mapToInt(r -> CreateCinema.getCinema().getRoomList().indexOf(r)).toArray();
                 new SaveAndReadBalance().save();
