@@ -80,7 +80,7 @@ public interface Room {
      * Change the list of maps.
      *
      * @param maps
-     *            the new list of maps
+     *         the new list of maps
      */
     void changeListMapScreening(List<Map<Character, List<Boolean>>> maps);
 
@@ -90,6 +90,9 @@ public interface Room {
      * @return the list of maps
      */
     List<Map<Character, List<Boolean>>> getListMapScreening();
-    
+
+    /**
+     * Set the list of maps for the screenings.
+     */
     void setListMapScreening();
 }

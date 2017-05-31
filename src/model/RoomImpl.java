@@ -149,12 +149,13 @@ public class RoomImpl implements Room {
         return this.listMapScreening;
     }
 
+    @Override
     public void setListMapScreening() {
         this.listMapScreening = new ArrayList<>();
-        for (int i = 0; i < nScreenings; i++) {
-        	final Map<Character, List<Boolean>> map = new HashMap<>();
-        	map.putAll(this.seatsDispositionMap);
-            listMapScreening.add(map);
+        for (int i = 0; i < this.nScreenings; i++) {
+            final Map<Character, List<Boolean>> map = new HashMap<>();
+            map.putAll(this.seatsDispositionMap);
+            this.listMapScreening.add(map);
         }
     }
 }

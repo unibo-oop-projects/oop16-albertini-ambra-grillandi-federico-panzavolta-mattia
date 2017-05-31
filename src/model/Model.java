@@ -358,9 +358,30 @@ public interface Model {
      */
     int getScreening(Room room);
 
+    /**
+     * Change the list of maps.
+     *
+     * @param room
+     *         the room with the list of maps to change
+     * @param maps
+     *         the new list of maps
+     */
     void changeListMapScreening(Room room, List<Map<Character, List<Boolean>>> maps);
 
+    /**
+     * Return the list of maps.
+     *
+     * @param room
+     *        the room that return the list of maps
+     * @return the list of maps
+     */
     List<Map<Character, List<Boolean>>> getListMapScreening(Room room);
-    
+
+    /**
+     * Set the list of maps for the screenings.
+     * 
+     * @param room
+     *       the room where to set the list of maps
+     */
     void setListMapScreening(Room room);
 }

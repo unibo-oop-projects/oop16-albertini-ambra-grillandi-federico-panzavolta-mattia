@@ -247,8 +247,9 @@ public class ModelImpl implements Model {
     public List<Map<Character, List<Boolean>>> getListMapScreening(final Room room) {
         return room.getListMapScreening();
     }
-    
+
+    @Override
     public void setListMapScreening(final Room room) {
-    	room.setListMapScreening();
+        room.setListMapScreening();
     }
 }
