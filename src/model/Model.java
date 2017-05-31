@@ -83,27 +83,7 @@ public interface Model {
     */
     Owner getOwner();
 
-    /**
-     * Return the film screened in this room.
-     * 
-     * @param room
-     *         the room whom you want to know the film screened
-     * @return the film screened in this room
-     */
-    Film getFilmScreened(Room room);
-
-    /**
-     * Return the price of the tickets.
-     * 
-     * @param booking
-     *          the Booking object interested
-     * @param discount
-     *          the number of students and people under 14 years to apply the discount
-     * @param balance
-     *          used to calculate the money earned
-     * @return the total price of the tickets bought with discount applied
-     */
-    double computePrice(Booking booking, Discount discount, Balance balance);
+    //Methods in Balance
 
     /**
      * Return the cost to buy a film.
@@ -151,6 +131,49 @@ public interface Model {
     void setBoxOffice(double boxOffice);
 
     /**
+     * Return the cost of the ticket.
+     * 
+     * @return the cost of the ticket
+     */
+    double getTicketCost();
+
+    //Methods in Booking
+
+    /**
+     * Set the room where to watch the movie.
+     * 
+     * @param booking
+     *         the interested booking
+     * @param room
+     *         the room where to watch the movie
+     */
+     void setRoomForBooking(Booking booking, Room room);
+
+    /**
+     * Return the room where you watch the movie.
+     * 
+     * @param booking
+     *         the interested booking
+     * @return the room where you watch the movie
+     */
+     Room getRoomForBooking(Booking booking);
+
+    /**
+     * Return the price of the tickets.
+     * 
+     * @param booking
+     *          the Booking object interested
+     * @param discount
+     *          the number of students and people under 14 years to apply the discount
+     * @param balance
+     *          used to calculate the money earned
+     * @return the total price of the tickets bought with discount applied
+     */
+    double computePrice(Booking booking, Discount discount, Balance balance);
+
+    //Methods in Cinema
+
+    /**
      * Return a list of film.
      * 
      * @return the list of film bought by the director.
@@ -172,15 +195,24 @@ public interface Model {
      */
     void buyFilm(Film film);
 
-   /**
-     * Set the film in the room.
+    /**
+     * add a room in the multiplex.
+     *
+     * @param room
+     *          the room to add to the list
+     */
+    void addRoom(Room room);
+
+    /**
+     * 
+     * remove a film from the list.
      *
      * @param film
-     *         the film that you can watch in this room
-     * @param room
-     *         the room where to set the film
+     *         the film to remove.
      */
-   void setFilm(Film film, Room room);
+    void removeFilm(Film film);
+
+    //Methods in Film
 
     /**
      * Return the film's name.
@@ -227,16 +259,9 @@ public interface Model {
      */
     Boolean is3D(Film film);
 
-    /**
-     * Return the number of film screened.
-     * 
-     * @param room
-     *         the room you want to know the number of time a film is screened
-     * @return the number of film screened inside this room
-     */
-    int getScreening(Room room);
+    //Methods in Owner
 
-   /**
+    /**
      * Return the owner's password.
      * 
      * @return the password used by the owner
@@ -265,6 +290,8 @@ public interface Model {
      * @return the password used by the staff
      */
     String getStaffPassword();
+
+    //Methods in Room
 
     /**
      * Return the room layout.
@@ -304,46 +331,34 @@ public interface Model {
     int getSeats(Room room);
 
     /**
-     * add a room in the multiplex.
-     *
+     * Return the film screened in this room.
+     * 
      * @param room
-     *          the room to add to the list
+     *         the room whom you want to know the film screened
+     * @return the film screened in this room
      */
-    void addRoom(Room room);
+    Film getFilmScreened(Room room);
 
     /**
-     * 
-     * remove a film from the list.
+     * Set the film in the room.
      *
      * @param film
-     *         the film to remove.
+     *         the film that you can watch in this room
+     * @param room
+     *         the room where to set the film
      */
-    void removeFilm(Film film);
+    void setFilm(Film film, Room room);
 
     /**
-     * Return the cost of the ticket.
+     * Return the number of film screened.
      * 
-     * @return the cost of the ticket
+     * @param room
+     *         the room you want to know the number of time a film is screened
+     * @return the number of film screened inside this room
      */
-    double getTicketCost();
-
-
-   /**
-    * Set the room where to watch the movie.
-    * 
-    * @param booking
-    *         the interested booking
-    * @param room
-    *         the room where to watch the movie
-    */
-    void setRoomForBooking(Booking booking, Room room);
-
-   /**
-    * Return the room where you watch the movie.
-    * 
-    * @param booking
-    *         the interested booking
-    * @return the room where you watch the movie
-    */
-    Room getRoomForBooking(Booking booking);
+    int getScreening(Room room);
+    
+    void setListMapScreening(Room room);
+    
+    List<Map<Character, List<Boolean>>> getListMapScreening(Room room);
 }

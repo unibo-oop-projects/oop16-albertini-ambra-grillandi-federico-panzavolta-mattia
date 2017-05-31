@@ -35,6 +35,7 @@ public class RoomImpl implements Room {
     private int seatsForRow;
     private Film filmScreenedInThisRoom;
     private Map<Character, List<Boolean>> seatsDispositionMap;
+    private List<Map<Character, List<Boolean>>> listMapScreening;
 
     /**
      * Builds a new {@link RoomImpl}.
@@ -135,5 +136,16 @@ public class RoomImpl implements Room {
     @Override
     public String getRoomName() {
         return this.roomName;
+    }
+
+    public void setListMapScreening() {
+        this.listMapScreening = new ArrayList<>();
+        for (int i = 0; i < this.nScreenings;  i++) {
+            this.listMapScreening.add(this.seatsDispositionMap);
+        }
+    }
+
+    public List<Map<Character, List<Boolean>>> getListMapScreening() {
+        return this.listMapScreening;
     }
 }
