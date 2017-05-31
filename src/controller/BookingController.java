@@ -14,10 +14,11 @@ public interface BookingController {
      *
      * @param filmTitle
      *            the title of the movie that he wants to book.
+     * @param selectedRoom the room that contain the film.
      * @throws IllegalArgumentException
      *             if the movie isn't screened in a room.
      */
-    void searchRoom(String filmTitle) throws IllegalArgumentException;
+    void searchRoom(String filmTitle, int selectedRoom) throws IllegalArgumentException;
 
     /**
      * It sets the booking.
