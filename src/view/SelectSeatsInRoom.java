@@ -87,26 +87,6 @@ public class SelectSeatsInRoom extends JFrame {
         final JPanel centralPanel = new JPanel();
 
         this.projectionMaps = ViewImpl.getController().getScreeningListForRoom(this.selectedRoom);
-        /*final List<Map<Character, List<Boolean>>> selectedProjection = new ArrayList<>();
-        final Map<Character, List<Boolean>> selectedProjection1 =  new HashMap<>();
-        final List<Boolean> bool = new ArrayList<>();
-        bool.add(true);
-        bool.add(false);
-        bool.add(true);
-        bool.add(false);
-        bool.add(true);
-        bool.add(false);
-        bool.add(true);
-        bool.add(false);
-        bool.add(true);
-        bool.add(false);
-        selectedProjection1.put('A', bool);
-        selectedProjection1.put('B', bool);
-        selectedProjection1.put('C', bool);
-        selectedProjection1.put('D', bool);
-        selectedProjection.add(selectedProjection1);
-        selectedProjection.add(selectedProjection1);
-        this.projectionMaps = selectedProjection*/
 
         //Set the dimension of GridLayout
         final int x = this.projectionMaps.get(this.selectedProjection).size();
