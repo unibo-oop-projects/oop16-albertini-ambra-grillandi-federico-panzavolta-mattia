@@ -56,16 +56,10 @@ public class ControllerImpl implements Controller {
                 addRoomList();
                 screeningC = new ScreeningControllerImpl();
             }
-<<<<<<< HEAD
             if (nUnder14 > 0 && CreateCinema.getCinema().getFilmScreened(bookingC.getBookedRoom()).isOver14()) {
                 return IS_OVER14;
             }
             if (nTickets < screeningC.emptySeats(CreateCinema.getCinema().getLayoutRoom(bookingC.getBookedRoom()))) {
-=======
-            if (nTickets < screeningC.emptySeats(CreateCinema.getCinema().getLayoutRoom(bookingC.getBookedRoom()))
-                    && (nUnder14 == 0
-                            || !CreateCinema.getCinema().getFilmScreened(bookingC.getBookedRoom()).isOver14())) {
->>>>>>> e8503a511f22e589d3ec67bf10e92ed7c0d7f119
                 final int[] array = addRoomList().stream().filter(r -> r.equals(bookingC.getBookedRoom()))
                         .mapToInt(r -> CreateCinema.getCinema().getRoomList().indexOf(r)).toArray();
                 new SaveAndReadBalance().save();
