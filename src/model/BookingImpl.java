@@ -58,6 +58,10 @@ public class BookingImpl implements Booking {
             final String msg = "The discounted tickets are more than the booked tickets";
             throw new IllegalArgumentException(msg);
         }
+        if (getRoomForBooking().getFilmScreened().isOver14() && discount.getNumberUnder14() > 0) {
+            final String msg = "This film is forbidden to people under 14";
+            throw new IllegalArgumentException(msg);
+        }
         final double totalPriceDiscounted;
         final double totalStandardPrice;
         final double totalPrice;

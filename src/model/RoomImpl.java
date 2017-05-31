@@ -70,10 +70,10 @@ public class RoomImpl implements Room {
             }
         }
         final List<Boolean> listOfSeatsForRow = new ArrayList<>();
-        for (int i = 0; i < this.seatsForRow; i++) {
-            listOfSeatsForRow.add(true);
-        }
         for (int i = 0; i < this.rows; i++) {
+            for (int j = 0; j < this.seatsForRow; j++) {
+                listOfSeatsForRow.add(true);
+            }
             this.seatsDispositionMap.put((char) (i + CONVERSION_TO_CHAR), listOfSeatsForRow);
         }
     }
@@ -135,9 +135,7 @@ public class RoomImpl implements Room {
         for (int i = 0; i < this.seatsForRow; i++) {
             listOfSeatsForRow.add(true);
         }
-        for (final Map.Entry<Character, List<Boolean>> entry : this.seatsDispositionMap.entrySet()) {
-            entry.setValue(listOfSeatsForRow);
-        }
+        this.seatsDispositionMap.forEach((k, v) -> this.seatsDispositionMap.replace(k, v, listOfSeatsForRow));
     }
 
     @Override
