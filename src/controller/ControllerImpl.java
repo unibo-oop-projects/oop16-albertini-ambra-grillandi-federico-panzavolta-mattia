@@ -26,7 +26,6 @@ public class ControllerImpl implements Controller {
 
     private int nTickets;
     private Discount discount;
-    private double price;
 
     /**
      * This is the constructor of ControllerImpl.
@@ -73,8 +72,7 @@ public class ControllerImpl implements Controller {
 
     @Override
     public double booking(final boolean isOnline) {
-        price = bookingC.setBooking(isOnline, nTickets, discount);
-        return price;
+        return bookingC.setBooking(isOnline, nTickets, discount);
     }
 
     // They call methods of CinemaBalance.

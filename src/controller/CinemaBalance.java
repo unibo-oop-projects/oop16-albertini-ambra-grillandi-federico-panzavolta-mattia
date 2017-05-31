@@ -11,7 +11,7 @@ public final class CinemaBalance {
     /**
      * It is the initial balance of the cinema.
      */
-    protected static final double MAX_BUDGET = 10000.00;
+    public static final double MAX_BUDGET = 10000.00;
 
     private CinemaBalance() {
     }
