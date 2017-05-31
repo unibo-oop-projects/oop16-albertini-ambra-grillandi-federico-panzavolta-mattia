@@ -52,107 +52,108 @@ public class RoomImpl implements Room {
         }
         this.seats = seats;
         this.roomName = roomName;
-        seatsDispositionMap = new HashMap<>();
+        this.seatsDispositionMap = new HashMap<>();
         if (this.seats <= FIRST_LIMIT_OF_SEATS) {
-            rows = this.seats / DIVIDE_FOR_10;
-            seatsForRow = DIVIDE_FOR_10;
+            this.rows = this.seats / DIVIDE_FOR_10;
+            this.seatsForRow = DIVIDE_FOR_10;
         } else {
             if (this.seats > FIRST_LIMIT_OF_SEATS && this.seats <= SECOND_LIMIT_OF_SEATS) {
                 rows = this.seats / DIVIDE_FOR_15;
                 seatsForRow = DIVIDE_FOR_15;
             } else {
                 if (this.seats > SECOND_LIMIT_OF_SEATS && this.seats < THIRD_LIMIT_OF_SEATS) {
-                    rows = this.seats / DIVIDE_FOR_20;
-                    seatsForRow = DIVIDE_FOR_20;
+                    this.rows = this.seats / DIVIDE_FOR_20;
+                    this.seatsForRow = DIVIDE_FOR_20;
                 } else {
-                    rows = this.seats / DIVIDE_FOR_25;
-                    seatsForRow = DIVIDE_FOR_25;
+                    this.rows = this.seats / DIVIDE_FOR_25;
+                    this.seatsForRow = DIVIDE_FOR_25;
                 }
             }
         }
-        for (int i = 0; i < rows; i++) {
+        for (int i = 0; i < this.rows; i++) {
             final List<Boolean> listOfSeatsForRow = new ArrayList<>();
-            for (int j = 0; j < seatsForRow; j++) {
+            for (int j = 0; j < this.seatsForRow; j++) {
                 listOfSeatsForRow.add(true);
             }
-            seatsDispositionMap.put((char) (i + CONVERSION_TO_CHAR), listOfSeatsForRow);
+            this.seatsDispositionMap.put((char) (i + CONVERSION_TO_CHAR), listOfSeatsForRow);
         }
     }
 
     @Override
     public void setLayoutRoom(final Map<Character, List<Boolean>> newMapLayout) {
-        seatsDispositionMap = newMapLayout;
+        this.seatsDispositionMap = newMapLayout;
     }
 
     @Override
     public Film getFilmScreened() {
-        return filmScreenedInThisRoom;
+        return this.filmScreenedInThisRoom;
     }
 
     @Override
     public void setFilm(final Film film) {
-        filmScreenedInThisRoom = film;
-        nScreenings = setScreening(film.getLength());
+        this.filmScreenedInThisRoom = film;
+        this.nScreenings = setScreening(film.getLength());
     }
 
     @Override
     public int setScreening(final int filmLength) {
         if (filmLength < FILM_LENGTH_150) {
-            nScreenings = THREE_PROJECTIONS;
+            this.nScreenings = THREE_PROJECTIONS;
         } else {
             if (filmLength > FILM_LENGTH_150 && filmLength < FILM_LENGTH_300) {
-                nScreenings = TWO_PROJECTIONS;
+                this.nScreenings = TWO_PROJECTIONS;
             } else {
-                nScreenings = ONE_PROJECTION;
+                this.nScreenings = ONE_PROJECTION;
             }
         }
         setListMapScreening();
-        return nScreenings;
+        return this.nScreenings;
     }
 
     @Override
     public int getScreening() {
-        return nScreenings;
+        return this.nScreenings;
     }
 
     @Override
     public Map<Character, List<Boolean>> getLayoutRoom() {
-        return seatsDispositionMap;
+        return this.seatsDispositionMap;
     }
 
     @Override
     public int getSeats() {
-        return seats;
+        return this.seats;
     }
 
     @Override
     public void reset() {
         final List<Boolean> listOfSeatsForRow = new ArrayList<>();
-        for (int i = 0; i < seatsForRow; i++) {
+        for (int i = 0; i < this.seatsForRow; i++) {
             listOfSeatsForRow.add(true);
         }
-        seatsDispositionMap.forEach((k, v) -> seatsDispositionMap.replace(k, v, listOfSeatsForRow));
+        this.seatsDispositionMap.forEach((k, v) -> this.seatsDispositionMap.replace(k, v, listOfSeatsForRow));
     }
 
     @Override
     public String getRoomName() {
-        return roomName;
+        return this.roomName;
     }
 
     @Override
     public void changeListMapScreening(final List<Map<Character, List<Boolean>>> maps) {
-        listMapScreening = maps;
+        this.listMapScreening = maps;
     }
 
     @Override
     public List<Map<Character, List<Boolean>>> getListMapScreening() {
-        return listMapScreening;
+        return this.listMapScreening;
     }
 
     public void setListMapScreening() {
-        listMapScreening = new ArrayList<>();
+        this.listMapScreening = new ArrayList<>();
         for (int i = 0; i < nScreenings; i++) {
-        	final Map<Character, List<Boolean>> map = this.seatsDispositionMap;
+        	final Map<Character, List<Boolean>> map = new HashMap<>();
+        	map.putAll(this.seatsDispositionMap);
             listMapScreening.add(map);
         }
     }
