@@ -47,14 +47,17 @@ public class ControllerImpl implements Controller {
     // They call methods of BookingController.
 
     @Override
-    public int searchRoom(final String filmTitle, final int nTickets, final int nUnder14) throws IllegalArgumentException {
+    public int searchRoom(final String filmTitle, final int nTickets, final int nUnder14)
+            throws IllegalArgumentException {
         try {
             bookingC.searchRoom(filmTitle);
             if (screeningC == null) {
                 addRoomList();
+                screeningC = new ScreeningControllerImpl();
             }
             if (nTickets < screeningC.emptySeats(CreateCinema.getCinema().getLayoutRoom(bookingC.getBookedRoom()))
-                    && (nUnder14 == 0 || !CreateCinema.getCinema().getFilmScreened(bookingC.getBookedRoom()).isOver14())) {
+                    && (nUnder14 == 0
+                            || !CreateCinema.getCinema().getFilmScreened(bookingC.getBookedRoom()).isOver14())) {
                 final int[] array = addRoomList().stream().filter(r -> r.equals(bookingC.getBookedRoom()))
                         .mapToInt(r -> CreateCinema.getCinema().getRoomList().indexOf(r)).toArray();
                 new SaveAndReadBalance().save();
@@ -147,6 +150,7 @@ public class ControllerImpl implements Controller {
     public List<Integer> getScreeningList() {
         if (screeningC == null) {
             addRoomList();
+            screeningC = new ScreeningControllerImpl();
         }
         return screeningC.getScreeningList();
     }
