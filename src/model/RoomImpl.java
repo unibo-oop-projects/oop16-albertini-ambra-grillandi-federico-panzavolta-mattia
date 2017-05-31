@@ -90,18 +90,12 @@ public class RoomImpl implements Room {
 
     @Override
     public void setFilm(final Film film) {
-        if (this.filmScreenedInThisRoom == null) {
-             this.filmScreenedInThisRoom = film;
-             this.nScreenings = setScreening(film.getLength());
-        }
+        this.filmScreenedInThisRoom = film;
+        this.nScreenings = setScreening(film.getLength());
     }
 
     @Override
     public int setScreening(final int filmLength) {
-        if (this.nScreenings != 0) {
-            final String msg = "You have just setted the number of times this film is screened";
-            throw new IllegalArgumentException(msg);
-        }
         if (filmLength < FILM_LENGTH_150) {
             this.nScreenings = THREE_PROJECTIONS;
         } else {
