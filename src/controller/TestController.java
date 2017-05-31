@@ -180,14 +180,14 @@ public class TestController {
         assertTrue(cont.checkDiscount(1, 0, 0));
 
         try {
-            pos = cont.searchRoom("Title", 1);
+            pos = cont.searchRoom("Title", 1, 0);
             assertEquals(pos, 0);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
         }
         // Testing the exception.
         try {
-            pos = cont.searchRoom("AAA", 1);
+            pos = cont.searchRoom("AAA", 1, 0);
             fail("It had to throw an IllegalArgumentException because this film does not exist");
         } catch (final IllegalArgumentException e) {
             testCinema.getFilmList().forEach(film -> {
@@ -204,7 +204,7 @@ public class TestController {
         // Testing checkDiscount().
         assertTrue(cont.checkDiscount(1, 0, 1));
         try {
-            pos = cont.searchRoom(TITLE_TEST_1, 2);
+            pos = cont.searchRoom(TITLE_TEST_1, 2, 0);
             assertEquals(pos, 2);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
@@ -218,8 +218,8 @@ public class TestController {
         // Testing checkDiscount().
         assertTrue(cont.checkDiscount(1, 1, 0));
         try {
-            pos = cont.searchRoom(TITLE_TEST_1, 2);
-            assertEquals(pos, 2);
+            pos = cont.searchRoom(TITLE_TEST_1, 2, 1);
+            assertEquals(pos, -1);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
         }
@@ -232,8 +232,8 @@ public class TestController {
         // Testing checkDiscount().
         assertTrue(cont.checkDiscount(2, 1, 1));
         try {
-            pos = cont.searchRoom(TITLE_TEST_1, 2);
-            assertEquals(pos, 2);
+            pos = cont.searchRoom(TITLE_TEST_1, 2, 1);
+            assertEquals(pos, -1);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
         }
@@ -248,7 +248,7 @@ public class TestController {
         // Testing checkDiscount().
         assertTrue(cont.checkDiscount(3, 0, 2));
         try {
-            pos = cont.searchRoom(TITLE_TEST_2, 3);
+            pos = cont.searchRoom(TITLE_TEST_2, 3, 0);
             assertEquals(pos, 1);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
@@ -264,7 +264,7 @@ public class TestController {
         // Testing checkDiscount().
         assertTrue(cont.checkDiscount(3, 2, 0));
         try {
-            pos = cont.searchRoom(TITLE_TEST_2, 3);
+            pos = cont.searchRoom(TITLE_TEST_2, 3, 2);
             assertEquals(pos, 1);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
@@ -280,7 +280,7 @@ public class TestController {
         // Testing checkDiscount().
         assertTrue(cont.checkDiscount(4, 2, 2));
         try {
-            pos = cont.searchRoom(TITLE_TEST_2, 3);
+            pos = cont.searchRoom(TITLE_TEST_2, 3, 2);
             assertEquals(pos, 1);
         } catch (final IllegalArgumentException e) {
             fail(errorStr);
