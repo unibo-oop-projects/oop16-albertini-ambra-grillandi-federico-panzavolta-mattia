@@ -6,16 +6,15 @@ import java.util.Map;
 import utilities.Genre;
 
 /**
- * 
+ *
  * This is an implementation of {@link model.Model}.
- * 
+ *
  */
 public class ModelImpl implements Model {
 
-   /**
-    * @value MAX_TICKETS
-    *          max number of tickets that you can book at time
-    */
+    /**
+     * @value MAX_TICKETS max number of tickets that you can book at time
+     */
     public static final int MAX_TICKETS = 20;
 
     private final Balance balance;
@@ -24,20 +23,21 @@ public class ModelImpl implements Model {
 
     /**
      * Builds a new {@link ModelImpl}.
-     * 
+     *
      * @param nRooms
-     *           true if you want to buy the tickets online
+     *            true if you want to buy the tickets online
      * @param ticketCost
-     *           the price of the ticket
+     *            the price of the ticket
      */
     public ModelImpl(final int nRooms, final double ticketCost) {
-        this.cinema = new CinemaImpl(nRooms);
-        this.balance = new BalanceImpl(ticketCost);
-        this.owner = new OwnerImpl();
+        cinema = new CinemaImpl(nRooms);
+        balance = new BalanceImpl(ticketCost);
+        owner = new OwnerImpl();
     }
 
     @Override
-    public Film createFilm(final String name, final int length, final Genre genre, final boolean over14, final boolean threeDimensional) {
+    public Film createFilm(final String name, final int length, final Genre genre, final boolean over14,
+            final boolean threeDimensional) {
         return new FilmImpl(name, length, genre, over14, threeDimensional);
     }
 
@@ -58,57 +58,57 @@ public class ModelImpl implements Model {
 
     @Override
     public Balance getBalance() {
-        return this.balance;
+        return balance;
     }
 
     @Override
     public Cinema getCinema() {
-        return this.cinema;
+        return cinema;
     }
 
     @Override
     public Owner getOwner() {
-        return this.owner;
+        return owner;
     }
 
     // Balance
 
     @Override
     public double getExpense() {
-        return this.balance.getExpense();
+        return balance.getExpense();
     }
 
     @Override
     public void setExpense(final double expense) {
-        this.balance.setExpense(expense);
+        balance.setExpense(expense);
     }
 
     @Override
     public double getBudget() {
-        return this.balance.getBudget();
+        return balance.getBudget();
     }
 
     @Override
     public void setBudget(final double budget) {
-        this.balance.setBudget(budget);
+        balance.setBudget(budget);
     }
 
     @Override
     public double getBoxOffice() {
-        return this.balance.getBoxOffice();
+        return balance.getBoxOffice();
     }
 
     @Override
     public void setBoxOffice(final double boxOffice) {
-        this.balance.setBoxOffice(boxOffice);
+        balance.setBoxOffice(boxOffice);
     }
 
     @Override
     public double getTicketCost() {
-        return this.balance.getTicketCost();
+        return balance.getTicketCost();
     }
 
-    //Booking
+    // Booking
 
     @Override
     public void setRoomForBooking(final Booking booking, final Room room) {
@@ -125,34 +125,34 @@ public class ModelImpl implements Model {
         return booking.computePrice(discount, balance);
     }
 
-    //Cinema
+    // Cinema
 
     @Override
     public List<Film> getFilmList() {
-        return this.cinema.getFilmList();
+        return cinema.getFilmList();
     }
 
     @Override
     public List<Room> getRoomList() {
-        return this.cinema.getRoomList();
+        return cinema.getRoomList();
     }
 
     @Override
     public void buyFilm(final Film filmM) {
-        this.cinema.buyFilm(filmM, this.balance);
+        cinema.buyFilm(filmM, balance);
     }
 
     @Override
     public void addRoom(final Room room) {
-        this.cinema.addRoom(room);
+        cinema.addRoom(room);
     }
 
     @Override
     public void removeFilm(final Film film) {
-        this.cinema.removeFilm(film);
+        cinema.removeFilm(film);
     }
 
-    //Film
+    // Film
 
     @Override
     public String getName(final Film filmM) {
@@ -179,29 +179,29 @@ public class ModelImpl implements Model {
         return filmM.is3D();
     }
 
-    //Owner
+    // Owner
 
     @Override
     public String getOwnerPassword() {
-        return this.owner.getOwnerPassword();
+        return owner.getOwnerPassword();
     }
 
     @Override
     public void setOwnerPassword(final String ownerPassword) {
-        this.owner.setOwnerPassword(ownerPassword);
+        owner.setOwnerPassword(ownerPassword);
     }
 
     @Override
     public void setStaffPassword(final String staffPassword) {
-        this.owner.setStaffPassword(staffPassword);
+        owner.setStaffPassword(staffPassword);
     }
 
     @Override
     public String getStaffPassword() {
-        return this.owner.getStaffPassword();
+        return owner.getStaffPassword();
     }
 
-    //Room
+    // Room
 
     @Override
     public int getScreening(final Room roomM) {
@@ -237,12 +237,14 @@ public class ModelImpl implements Model {
     public void setFilm(final Film film, final Room room) {
         room.setFilm(film);
     }
-    
-    public void setListMapScreening(final Room room) {
-    	room.setListMapScreening();
+
+    @Override
+    public void changeListMapScreening(final Room room, final Map<Character, List<Boolean>> map, final int screening) {
+        room.changeListMapScreening(map, screening);
     }
-    
+
+    @Override
     public List<Map<Character, List<Boolean>>> getListMapScreening(final Room room) {
-    	return room.getListMapScreening();
+        return room.getListMapScreening();
     }
 }

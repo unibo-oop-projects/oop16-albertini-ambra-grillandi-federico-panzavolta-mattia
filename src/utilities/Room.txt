@@ -1,10 +1,10 @@
 N. ROOMS: 4
 ROOM: SALA0
 N .SEATS: 200
-FILM :over
+FILM :qqq
 ROOM: SALA1
 N .SEATS: 200
-FILM :over
+FILM :prova
 ROOM: SALA2
 N .SEATS: 200
 FILM :prova
