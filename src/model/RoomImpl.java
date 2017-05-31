@@ -149,10 +149,11 @@ public class RoomImpl implements Room {
         return listMapScreening;
     }
 
-    private void setListMapScreening() {
+    public void setListMapScreening() {
         listMapScreening = new ArrayList<>();
         for (int i = 0; i < nScreenings; i++) {
-            listMapScreening.add(seatsDispositionMap);
+        	final Map<Character, List<Boolean>> map = this.seatsDispositionMap;
+            listMapScreening.add(map);
         }
     }
 }

@@ -138,8 +138,8 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public void buyFilm(final Film filmM) {
-        cinema.buyFilm(filmM, balance);
+    public void buyFilm(final Film film) {
+        this.cinema.buyFilm(film, this.balance);
     }
 
     @Override
@@ -155,28 +155,28 @@ public class ModelImpl implements Model {
     // Film
 
     @Override
-    public String getName(final Film filmM) {
-        return filmM.getName();
+    public String getName(final Film film) {
+        return film.getName();
     }
 
     @Override
-    public int getLength(final Film filmM) {
-        return filmM.getLength();
+    public int getLength(final Film film) {
+        return film.getLength();
     }
 
     @Override
-    public Genre getGenre(final Film filmM) {
-        return filmM.getGenre();
+    public Genre getGenre(final Film film) {
+        return film.getGenre();
     }
 
     @Override
-    public Boolean isOver14(final Film filmM) {
-        return filmM.isOver14();
+    public Boolean isOver14(final Film film) {
+        return film.isOver14();
     }
 
     @Override
-    public Boolean is3D(final Film filmM) {
-        return filmM.is3D();
+    public Boolean is3D(final Film film) {
+        return film.is3D();
     }
 
     // Owner
@@ -204,8 +204,8 @@ public class ModelImpl implements Model {
     // Room
 
     @Override
-    public int getScreening(final Room roomM) {
-        return roomM.getScreening();
+    public int getScreening(final Room room) {
+        return room.getScreening();
     }
 
     @Override

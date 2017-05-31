@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 FILM0:
 TITLE: Title
 LENGTH: 120
@@ -28,3 +29,29 @@ LENGTH: 120
 GENRE: HORROR
 OVER 14: true
 3D: false
+=======
+FILM0:
+TITLE: Ciao
+LENGTH: 123
+GENRE: ADVENTURE
+OVER 14: true
+3D: false
+FILM1:
+TITLE: ehi
+LENGTH: 123
+GENRE: ADVENTURE
+OVER 14: false
+3D: false
+FILM2:
+TITLE: eee
+LENGTH: 123
+GENRE: ADVENTURE
+OVER 14: false
+3D: false
+FILM3:
+TITLE: mamma
+LENGTH: 121
+GENRE: ACTION
+OVER 14: false
+3D: false
+>>>>>>> 21d9766dc97bf06c34a9bee582d439f2f48ac68a
