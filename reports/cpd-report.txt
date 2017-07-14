@@ -1,0 +1,247 @@
+Found a 17 line (102 tokens) duplication in the following files: 
+Starting at line 35 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/OwnerMenu.java
+Starting at line 36 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/StartingView.java
+
+    public OwnerMenu() {
+        super();
+
+        //Set dimension of the window
+        final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        this.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
+
+        //Set background color for the panel
+        this.panel.setBackground(Color.WHITE);
+
+        //Set border of my panel
+        final Border b2 = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.black),
+                TEXT, TitledBorder.CENTER, TitledBorder.TOP);
+        this.panel.setBorder(b2);
+
+        //Add the buttons to panel
+        this.panel.add(this.roomManagment);
+=====================================================================
+Found a 17 line (95 tokens) duplication in the following files: 
+Starting at line 35 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/OwnerMenu.java
+Starting at line 46 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/SelectFilm.java
+Starting at line 36 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/StartingView.java
+
+    public OwnerMenu() {
+        super();
+
+        //Set dimension of the window
+        final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        this.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
+
+        //Set background color for the panel
+        this.panel.setBackground(Color.WHITE);
+
+        //Set border of my panel
+        final Border b2 = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.black),
+                TEXT, TitledBorder.CENTER, TitledBorder.TOP);
+        this.panel.setBorder(b2);
+
+        //Add the buttons to panel
+        this.panel.add(this.roomManagment);
+=====================================================================
+Found a 15 line (78 tokens) duplication in the following files: 
+Starting at line 343 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/controller/TestController.java
+Starting at line 382 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/controller/TestController.java
+
+        assertFalse(cont.checkOwnerPassword());
+        assertFalse(cont.checkStaffPassword());
+        try {
+            cont.insertPasswordForOwner(ownerPassword);
+            assertEquals(testCinema.getOwnerPassword(), ownerPassword);
+        } catch (final PasswordException e) {
+            fail("It throws a PasswordException but owner's password is correct");
+        }
+
+        try {
+            cont.insertPasswordForStaff(staffPassword);
+            assertEquals(testCinema.getStaffPassword(), staffPassword);
+        } catch (final PasswordException e) {
+            fail("It throws a PasswordException but staff's password is correct");
+        }
+=====================================================================
+Found a 17 line (73 tokens) duplication in the following files: 
+Starting at line 44 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/SetPasswordImpl.java
+Starting at line 39 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/VerifyPasswordImpl.java
+
+    public SetPasswordImpl() {
+        super();
+
+        //Create a panel and add the submit button to it
+        final JPanel panel = new JPanel();
+        panel.add(this.submit);
+
+        //Set layout and background color for the dialog
+        this.setLayout(new BorderLayout());
+        this.setBackground(Color.WHITE);
+
+        //Add component to dialog
+        this.getContentPane().add(this.centralPanel(), BorderLayout.CENTER);
+        this.getContentPane().add(panel, BorderLayout.SOUTH);
+
+        //Fix last setting
+        this.setModalityType(JDialog.DEFAULT_MODALITY_TYPE);
+=====================================================================
+Found a 11 line (71 tokens) duplication in the following files: 
+Starting at line 92 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/SetPasswordImpl.java
+Starting at line 119 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/SetPasswordImpl.java
+
+    public void listenerForOwner() {
+        this.submit.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(final ActionEvent arg0) {
+                final String pass = new String(password.getPassword());
+
+                if (!pass.isEmpty() && pass.equals(new String(verifyPassword.getPassword()))) {
+                    try {
+                        //Set the owner password and this GUI not visible
+                        ViewImpl.getController().insertPasswordForOwner(new String(password.getPassword()));
+=====================================================================
+Found a 10 line (69 tokens) duplication in the following files: 
+Starting at line 36 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/controller/SetOwner.java
+Starting at line 35 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/controller/SetStaff.java
+
+            w.newLine();
+        } catch (final IOException e) {
+            System.err.println("ERRORE " + e.getMessage());
+        }
+    }
+
+    @Override
+    public String read() {
+        try (BufferedReader r = new BufferedReader(new FileReader(FILE))) {
+            final String[] list = r.lines().filter(l -> l.contains(OWNER_STR)).toArray(String[]::new);
+=====================================================================
+Found a 10 line (66 tokens) duplication in the following files: 
+Starting at line 223 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/controller/TestController.java
+Starting at line 237 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/controller/TestController.java
+
+        assertTrue(cont.checkDiscount(1, 1, 0));
+        try {
+            pos = cont.searchRoom(TITLE_TEST_1, 2, 1);
+            assertEquals(pos, 2);
+        } catch (final IllegalArgumentException e) {
+            fail(errorStr);
+        }
+        assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(2));
+        // Testing booking().
+        price = cont.booking(true);
+=====================================================================
+Found a 14 line (64 tokens) duplication in the following files: 
+Starting at line 72 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/OwnerMenu.java
+Starting at line 162 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/SetDiscounts.java
+
+        });
+
+        this.mainMenu.addActionListener(e -> {
+            this.setVisible(false);
+            ViewImpl.getView().startingView();
+        });
+
+        //Fix last setting
+        this.setTitle(TITLE);
+        this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+        this.getContentPane().add(this.panel);
+        this.setLocationRelativeTo(null);
+        this.setVisible(true);
+    }
+=====================================================================
+Found a 9 line (55 tokens) duplication in the following files: 
+Starting at line 211 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/controller/TestController.java
+Starting at line 225 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/controller/TestController.java
+
+            pos = cont.searchRoom(TITLE_TEST_1, 2, 0);
+            assertEquals(pos, 2);
+        } catch (final IllegalArgumentException e) {
+            fail(errorStr);
+        }
+        assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(2));
+        // Testing booking().
+        price = cont.booking(true);
+        assertEquals(price, E_P_1_STUDENT_ONLINE);
+=====================================================================
+Found a 9 line (53 tokens) duplication in the following files: 
+Starting at line 35 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/OwnerMenu.java
+Starting at line 71 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/RoomManagement.java
+Starting at line 36 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/StartingView.java
+
+    public OwnerMenu() {
+        super();
+
+        //Set dimension of the window
+        final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        this.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
+
+        //Set background color for the panel
+        this.panel.setBackground(Color.WHITE);
+=====================================================================
+Found a 9 line (52 tokens) duplication in the following files: 
+Starting at line 71 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/RoomManagement.java
+Starting at line 46 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/SelectFilm.java
+
+    public RoomManagement() {
+        super();
+
+        //Set dimension of the window
+        final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        this.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
+
+        //Set layout and background color for the panel
+        this.panel.setLayout(new BorderLayout());
+=====================================================================
+Found a 8 line (51 tokens) duplication in the following files: 
+Starting at line 211 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/controller/TestController.java
+Starting at line 239 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/controller/TestController.java
+
+            pos = cont.searchRoom(TITLE_TEST_1, 2, 0);
+            assertEquals(pos, 2);
+        } catch (final IllegalArgumentException e) {
+            fail(errorStr);
+        }
+        assertEquals(cont.getBookingC().getBookedRoom(), testCinema.getRoomList().get(2));
+        // Testing booking().
+        price = cont.booking(true);
+=====================================================================
+Found a 9 line (51 tokens) duplication in the following files: 
+Starting at line 30 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/CinemaBalance.java
+Starting at line 35 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/OwnerMenu.java
+Starting at line 71 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/RoomManagement.java
+Starting at line 36 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/StartingView.java
+
+    public CinemaBalance() {
+        super();
+
+        //Set dimension of the window
+        final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        this.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
+
+        //Set layout and add components to it
+        this.setBalanceVariable();
+=====================================================================
+Found a 9 line (50 tokens) duplication in the following files: 
+Starting at line 30 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/CinemaBalance.java
+Starting at line 46 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/SelectFilm.java
+
+    public CinemaBalance() {
+        super();
+
+        //Set dimension of the window
+        final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        this.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
+
+        //Set layout and add components to it
+        this.setBalanceVariable();
+=====================================================================
+Found a 5 line (50 tokens) duplication in the following files: 
+Starting at line 75 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/RoomManagement.java
+Starting at line 70 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-albertini-ambra-grillandi-federico-panzavolta-mattia/src/view/SetDiscounts.java
+
+        final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        this.setSize((int) (screenSize.getWidth() * WIDTH_PERC), (int) (screenSize.getHeight() * HEIGHT_PERC));
+
+        //Set layout and background color for the panel
+        this.panel.setLayout(new BorderLayout());
